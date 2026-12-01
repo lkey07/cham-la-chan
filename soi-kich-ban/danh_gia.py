@@ -21,7 +21,7 @@ THU_MUC = Path(__file__).resolve().parent
 sys.path.insert(0, str(THU_MUC))
 from prompt import GOC  # noqa: E402
 from che_thong_tin import che  # noqa: E402
-from soi import EFFORT, MODEL, NHA_CUNG_CAP, LoiSoi, soi  # noqa: E402
+from soi import MODEL, LoiSoi, soi  # noqa: E402
 
 # Cặp thẻ chồng lấn tự nhiên: đoán thẻ này cho ca của thẻ kia vẫn tính đúng ở mức "nới".
 THE_TUONG_DUONG = [
@@ -29,11 +29,6 @@ THE_TUONG_DUONG = [
     {"dt_lam_quen_dau_tu", "dt_san_dau_tu_ao"},
 ]
 
-# USD / 1 triệu token. Claude Opus 5.5: ghi cache = 1,25 × input. Gemini: tính 0 vì dùng gói miễn phí.
-GIA = {
-    "claude": {"input": 4.00, "cache_write": 5.00, "cache_read": 0.20, "output": 20.00},
-    "gemini": {"input": 0.0, "cache_write": 0.0, "cache_read": 0.0, "output": 0.0},
-}[NHA_CUNG_CAP]
 
 
 def doc_tap(tap: str) -> list:
@@ -120,11 +115,9 @@ def cham(ket_qua: list):
     print(f"  Trích đúng nguyên văn        {ty_le(sum(bc['khop_nguyen_van'] for bc in tong_bc), len(tong_bc))}")
     print(f"  Phủ bằng chứng của nhãn      {ty_le(phu, tong_vang)}")
 
-    u = {k: sum(r["du_doan"]["_usage"][k] for r in xong) for k in GIA}
-    usd = sum(u[k] * GIA[k] / 1e6 for k in GIA)
-    print("\n══ CHI PHÍ ══")
-    print(f"  Token: input {u['input']:,} · ghi cache {u['cache_write']:,} · đọc cache {u['cache_read']:,} · output {u['output']:,}")
-    print(f"  ≈ ${usd:.2f} tổng · ${usd / max(len(xong), 1):.3f}/ca")
+    u = {k: sum(r["du_doan"]["_usage"].get(k, 0) for r in xong) for k in ("input", "cache_read", "output")}
+    print("\n══ TOKEN ══ (Gemini gói miễn phí)")
+    print(f"  input {u['input']:,} · đọc cache {u['cache_read']:,} · output {u['output']:,}")
     du_phong = sorted({r["du_doan"]["_model"] for r in xong} - {MODEL})
     if du_phong:
         print(f"  Có ca chạy trên model dự phòng: {', '.join(du_phong)}")
@@ -142,8 +135,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tap", choices=["dev", "test"], default="dev")
     ap.add_argument("--chot", action="store_true", help="bắt buộc khi chạy tập test")
-    ap.add_argument("--effort", default=EFFORT)
-    ap.add_argument("--song-song", type=int, default=2 if NHA_CUNG_CAP == "gemini" else 4)
+    ap.add_argument("--song-song", type=int, default=2)
     ap.add_argument("--gioi-han", type=int, help="chỉ chạy N ca đầu")
     ap.add_argument("--cham-lai", help="chấm lại một file .jsonl đã có, không gọi API")
     a = ap.parse_args()
@@ -159,13 +151,13 @@ def main():
     cas = doc_tap(a.tap)[: a.gioi_han]
     ra = THU_MUC / "ket-qua" / f"{a.tap}-{datetime.now():%Y%m%d-%H%M%S}.jsonl"
     ra.parent.mkdir(exist_ok=True)
-    print(f"Chạy {len(cas)} ca tập {a.tap} trên {NHA_CUNG_CAP}/{MODEL}, {a.song_song} luồng → {ra.relative_to(GOC)}")
+    print(f"Chạy {len(cas)} ca tập {a.tap} trên gemini/{MODEL}, {a.song_song} luồng → {ra.relative_to(GOC)}")
 
     def chay(ca):
         bat_dau = time.time()
         goc = {"id": ca["id"], "nguon": ca["nguon"], "nhan": ca["nhan"]}
         try:
-            goc["du_doan"] = soi(ca["hoi_thoai"], ca.get("kenh"), a.effort)
+            goc["du_doan"] = soi(ca["hoi_thoai"], ca.get("kenh"))
         except (LoiSoi, json.JSONDecodeError) as e:
             goc["loi"] = str(e)
         goc["giay"] = round(time.time() - bat_dau, 1)

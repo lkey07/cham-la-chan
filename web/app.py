@@ -1,7 +1,7 @@
 """Web demo "Soi kịch bản".
 
 Chạy thử trên máy:   uvicorn web.app:app --reload        (từ thư mục gốc dự án)
-Biến môi trường:     GEMINI_API_KEY (hoặc đặt trong soi-kich-ban/.env), NHA_CUNG_CAP
+Biến môi trường:     GEMINI_API_KEY (hoặc đặt trong soi-kich-ban/.env)
 
 Máy chủ KHÔNG lưu và KHÔNG ghi log nội dung đoạn chat. Thông tin cá nhân được che trước khi gửi AI.
 """

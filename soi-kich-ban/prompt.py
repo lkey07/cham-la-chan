@@ -101,11 +101,6 @@ def system_text() -> str:
     return f"{HUONG_DAN}\n# Kho kịch bản\n\n<kho_kich_ban>\n{the}\n</kho_kich_ban>"
 
 
-def system_prompt() -> list[dict]:
-    """Dạng khối cho Claude. Cache cả khối cố định: các lần gọi sau chỉ trả phí đọc cache."""
-    return [{"type": "text", "text": system_text(), "cache_control": {"type": "ephemeral"}}]
-
-
 TEN_KENH = {
     "zalo": "Zalo", "messenger": "Messenger", "sms": "SMS", "cuoc_goi": "cuộc gọi (lời thoại)",
     "telegram": "Telegram", "email": "email", "facebook": "Facebook", "khac": "khác",

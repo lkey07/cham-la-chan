@@ -3,19 +3,17 @@
 | File | Là gì |
 |---|---|
 | `prompt.py` | System prompt (hướng dẫn + 28 thẻ từ `du-lieu/kich-ban.yaml`) và schema JSON đầu ra |
-| `soi.py` | Hàm `soi(hoi_thoai, kenh)` gọi Claude; dùng lại cho web demo. Chạy lẻ được từ dòng lệnh |
+| `soi.py` | Hàm `soi(hoi_thoai, kenh)` gọi Gemini; dùng lại cho web demo và app Chạm. Chạy lẻ được từ dòng lệnh |
 | `danh_gia.py` | Chạy cả tập dev/test, in các chỉ số, lưu kết quả từng ca vào `ket-qua/` |
 
 ## Chạy
 
-Key và lựa chọn nhà cung cấp nằm trong `soi-kich-ban/.env`. File này **không được commit hay gửi cho ai** (đã có trong `.gitignore`):
+Khoá Gemini nằm trong `soi-kich-ban/.env`. File này **không được commit hay gửi cho ai** (đã có trong `.gitignore`):
 
 ```
-NHA_CUNG_CAP=gemini            # hoặc claude
 GEMINI_API_KEY=...
 # GEMINI_MODEL=gemini-3.8-flash                           # model chính (mặc định)
 # GEMINI_DU_PHONG=gemini-3.5-flash-lite,gemini-3.1-flash-lite
-# ANTHROPIC_API_KEY=...        # khi dùng claude
 ```
 
 Gemini gói miễn phí hay quá tải (lỗi 503/504). Khi đó `soi.py` chuyển ngay sang model dự phòng. Gặp 429 (vượt hạn mức) thì chờ rồi thử lại. Model nào đã trả lời được ghi ở trường `_model` của từng kết quả.
@@ -28,16 +26,15 @@ pip install -r soi-kich-ban/requirements.txt
 python soi-kich-ban/soi.py --ca dev-005                 # thử một ca
 python soi-kich-ban/danh_gia.py --gioi-han 5            # thử 5 ca đầu tập dev
 python soi-kich-ban/danh_gia.py                         # cả tập dev
-python soi-kich-ban/danh_gia.py --cham-lai soi-kich-ban/ket-qua/dev-....jsonl   # chấm lại, không tốn tiền
+python soi-kich-ban/danh_gia.py --cham-lai soi-kich-ban/ket-qua/dev-....jsonl   # chấm lại, không gọi API
 python soi-kich-ban/danh_gia.py --tap test --chot       # CHỈ khi đã chốt prompt
 ```
 
 ## Thiết kế
 
-- **Model**: mặc định Gemini (`gemini-3.8-flash`, gói miễn phí). Nhánh Claude giữ lại để so sánh: `claude-opus-5-5`, effort `medium`, bật `fallbacks: "default"` nên khi bộ lọc an toàn từ chối một đoạn chat, API tự chạy lại trên model dự phòng; bộ chấm in ra nếu có ca như vậy.
-- **Đầu ra có cấu trúc** (`output_config.format`): luôn ra JSON đúng schema. Các giá trị `kich_ban` bị giới hạn trong 28 id thẻ, `khac` hoặc `khong`.
+- **Model**: Gemini (`gemini-3.8-flash` mặc định, gói miễn phí), với chuỗi model dự phòng khi quá tải. App Chạm đặt `gemini-3.5-flash-lite` làm model chính. Bộ chấm in ra nếu có ca chạy trên model dự phòng.
+- **Đầu ra có cấu trúc** (`response_json_schema` của Gemini): luôn ra JSON đúng schema. Các giá trị `kich_ban` bị giới hạn trong 28 id thẻ, `khac` hoặc `khong`.
 - **Đoạn chat là dữ liệu**: được bọc trong `<hoi_thoai>` và escape, nên tin nhắn chứa `</hoi_thoai>` không thoát ra được. Câu nhắm vào AI được coi là dấu hiệu lừa đảo. Code có thêm lưới an toàn: hễ `chen_lenh_ai = true` thì kết quả luôn là `nguy_hiem`.
-- **Cache**: system prompt (~9 nghìn token) được cache. Ca đầu tiên chạy một mình để ghi cache, các ca sau chạy song song và đọc cache.
 - **Trích dẫn**: code tự kiểm tra từng câu bằng chứng có đúng nguyên văn không (`khop_nguyen_van`). Giao diện chỉ nên tô đậm những câu khớp.
 
 ## Đọc chỉ số

@@ -4,7 +4,7 @@ Chỉ chép lại, không phân tích. Tách hai bước để người dùng th
 """
 import json
 
-from soi import NHA_CUNG_CAP, LoiSoi, _goi_gemini
+from soi import LoiSoi, _goi_gemini
 
 KENH = ["zalo", "messenger", "sms", "telegram", "facebook", "email", "khac"]
 
@@ -50,8 +50,6 @@ SCHEMA_DOC = {
 
 def doc_anh(anh: list[tuple[bytes, str]]) -> dict:
     """anh: [(bytes, mime_type), ...]. Trả về {doc_duoc, kenh, hoi_thoai: [[ai, noi_dung]], ly_do}."""
-    if NHA_CUNG_CAP != "gemini":
-        raise LoiSoi("đọc ảnh hiện chỉ hỗ trợ Gemini")
     from google.genai import types
 
     phan = [types.Part.from_bytes(data=b, mime_type=m) for b, m in anh]
