@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Chạm</title>
+<meta name="description" content="Chạm: nhắn tin với bạn bè, có Lá chắn tự nhận ra dấu hiệu lừa đảo trong cuộc trò chuyện.">
+<meta name="theme-color" content="#9d0a5b">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/app.css?v=3">
+</head>
+<body>
+
+<!-- Đăng nhập / đăng ký -->
+<section id="man-dang-nhap" class="auth" hidden>
+  <div class="auth-the">
+    <div class="logo"><img src="/static/icon.svg" alt=""><span>Chạm</span></div>
+    <p class="auth-mo-ta">Nhắn tin với bạn bè. Có <b>Lá chắn</b> đi kèm, tự nhận ra dấu hiệu lừa đảo trong cuộc trò chuyện.</p>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-dn" aria-selected="true">Đăng nhập</button>
+      <button type="button" role="tab" id="tab-dk" aria-selected="false">Tạo tài khoản</button>
+    </div>
+    <form id="form-auth" autocomplete="on">
+      <label>Số điện thoại
+        <input name="so_dien_thoai" type="tel" inputmode="tel" required minlength="9" maxlength="20" autocomplete="tel" placeholder="vd. 0901 234 567">
+      </label>
+      <label class="chi-dk" hidden>Tên hiển thị
+        <input name="ten_hien_thi" maxlength="40" autocomplete="name" placeholder="vd. Minh Anh">
+      </label>
+      <label>Mật khẩu
+        <input name="mat_khau" type="password" required minlength="6" maxlength="100" autocomplete="current-password" placeholder="ít nhất 6 ký tự">
+      </label>
+      <p class="chi-dk ghi-chu-dk" hidden>Bản thử nghiệm: chưa xác minh số điện thoại bằng mã OTP.</p>
+      <p class="loi" id="loi-auth" role="alert"></p>
+      <button class="nut chinh rong" type="submit" id="nut-auth">Đăng nhập</button>
+    </form>
+    <div class="hoac"><span>hoặc</span></div>
+    <button type="button" class="nut-thu" id="nut-khach">
+      <span class="nut-thu-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></span>
+      <span><b>Dùng thử ngay, không cần đăng ký</b><small>Vào ngay, vài tài khoản mẫu đóng vai kẻ lừa sẽ nhắn cho bạn: xem Lá chắn cảnh báo ra sao</small></span>
+    </button>
+  </div>
+</section>
+
+<!-- Ứng dụng -->
+<div id="ung-dung" class="app" hidden>
+  <aside class="cot-trai">
+    <header class="dau-trai">
+      <button type="button" class="toi" id="nut-cai-dat" aria-label="Cài đặt">
+        <span class="anh-dai-dien" id="toi-avatar"></span>
+        <span class="toi-ten"><b id="toi-ten"></b><small id="toi-la-chan"></small></span>
+      </button>
+      <button type="button" class="nut-icon" id="nut-cai-dat-2" aria-label="Cài đặt">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+    </header>
+    <nav class="tab-trai" role="tablist" aria-label="Mục">
+      <button type="button" role="tab" data-tab="tin" aria-selected="true">Tin nhắn</button>
+      <button type="button" role="tab" data-tab="ban" aria-selected="false">Bạn bè<span class="so-moi" id="so-loi-moi" hidden></span></button>
+    </nav>
+    <div class="tim" id="khung-tim">
+      <input id="o-tim" type="search" placeholder="Tìm bạn bằng số điện thoại…" inputmode="tel" autocomplete="off" aria-label="Tìm bạn bằng số điện thoại">
+      <div id="kq-tim" class="kq-tim" hidden></div>
+    </div>
+    <ul id="ds-hoi-thoai" class="ds-hoi-thoai" aria-label="Cuộc trò chuyện"></ul>
+    <p id="ds-trong" class="ds-trong" hidden></p>
+    <div id="khung-ban" class="khung-ban" hidden></div>
+  </aside>
+
+  <main class="cot-phai">
+    <div id="chua-chon" class="chua-chon">
+      <img src="/static/icon.svg" alt="">
+      <p>Chọn một cuộc trò chuyện để bắt đầu nhắn tin.</p>
+    </div>
+
+    <section id="khung-chat" class="khung-chat" hidden>
+      <header class="dau-chat">
+        <button type="button" class="nut-icon quay-lai" id="nut-quay-lai" aria-label="Quay lại">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="anh-dai-dien" id="chat-avatar"></span>
+        <button type="button" class="chat-ten" id="nut-ho-so" aria-label="Xem trang cá nhân"><b id="chat-ten"></b><small id="chat-user"></small></button>
+        <button type="button" class="chip-la-chan" id="chip-la-chan" aria-haspopup="dialog"></button>
+        <button type="button" class="nut-icon" id="nut-menu-chat" aria-label="Tuỳ chọn cuộc trò chuyện" aria-haspopup="menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+        </button>
+      </header>
+      <div id="menu-chat" class="menu" role="menu" hidden></div>
+
+      <div id="thanh-qh" class="thanh-qh" hidden></div>
+
+      <div id="bang-canh-bao" class="bang-canh-bao" hidden></div>
+
+      <div id="ds-tin" class="ds-tin" aria-live="polite"></div>
+
+      <div id="goi-y" class="goi-y" hidden></div>
+
+      <form id="form-gui" class="soan">
+        <textarea id="o-soan" rows="1" maxlength="2000" placeholder="Nhập tin nhắn…" aria-label="Nhập tin nhắn"></textarea>
+        <button type="submit" class="nut-gui" aria-label="Gửi">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5L4 12Z" fill="currentColor"/></svg>
+        </button>
+      </form>
+      <div id="khoa-soan" class="khoa-soan" hidden></div>
+    </section>
+  </main>
+</div>
+
+<!-- Chi tiết Lá chắn -->
+<div id="ngan-chi-tiet" class="ngan" hidden>
+  <div class="ngan-nen" data-dong></div>
+  <section class="ngan-the" role="dialog" aria-modal="true" aria-labelledby="ct-tieu-de">
+    <header class="ngan-dau">
+      <h2 id="ct-tieu-de">Lá chắn</h2>
+      <button type="button" class="nut-icon" data-dong aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </header>
+    <div id="ct-noi-dung" class="ngan-than"></div>
+  </section>
+</div>
+
+<!-- Cài đặt -->
+<div id="ngan-cai-dat" class="ngan" hidden>
+  <div class="ngan-nen" data-dong></div>
+  <section class="ngan-the" role="dialog" aria-modal="true" aria-labelledby="cd-tieu-de">
+    <header class="ngan-dau">
+      <h2 id="cd-tieu-de">Cài đặt</h2>
+      <button type="button" class="nut-icon" data-dong aria-label="Đóng"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </header>
+    <div id="cd-noi-dung" class="ngan-than"></div>
+  </section>
+</div>
+
+<!-- Hộp thoại chung -->
+<div id="hop-thoai" class="hop" hidden>
+  <div class="ngan-nen" data-dong></div>
+  <section class="hop-the" role="dialog" aria-modal="true" aria-labelledby="hop-tieu-de">
+    <h2 id="hop-tieu-de"></h2>
+    <div id="hop-noi-dung"></div>
+  </section>
+</div>
+
+<div id="thong-bao" class="thong-bao" role="status" hidden></div>
+
+<script src="/static/app.js?v=3"></script>
+</body>
+</html>

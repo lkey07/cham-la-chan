@@ -1,0 +1,223 @@
+% Biên dịch bằng XeLaTeX:  xelatex user-flow-ux.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, calc, fit}
+
+\definecolor{momo}{HTML}{A50064}
+\definecolor{nen}{HTML}{FBEFF6}
+\definecolor{do}{HTML}{C3102B}
+\definecolor{cam}{HTML}{A35F00}
+\definecolor{xanh}{HTML}{0F7A55}
+\titleformat{\section}{\large\bfseries\color{momo}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.7em}{0.25em}
+\titleformat{\subsection}{\normalsize\bfseries}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{0.4em}{0.1em}
+\setlist{nosep, leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlength{\parskip}{0.3em}
+\setlength{\parindent}{0pt}
+\DeclareCaptionFont{momo}{\color{momo}}
+\captionsetup{font=small, labelfont={bf,momo}, figurename=Hình}
+
+\newcommand{\hop}[1]{\par\smallskip\noindent\colorbox{nen}{\parbox{\dimexpr\textwidth-2\fboxsep}{#1}}\par\smallskip}
+\newcommand{\nut}[1]{\textsf{\small\color{momo}\textbf{#1}}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{momo} Soi kịch bản: user flow và thiết kế trải nghiệm}\\[0.3em]
+{\large Theo đúng bản web demo hiện tại}
+\end{center}
+
+\hop{\textbf{Thiết kế trong một câu:} người dùng đang hoang mang giữa một cuộc trò chuyện. Trong vài giây họ phải biết \textbf{có phải lừa đảo không}, \textbf{kẻ lừa đang ở bước nào và sắp làm gì}, và \textbf{việc cần làm ngay}, kèm bằng chứng nằm ngay trong đoạn chat của chính họ.}
+
+% =====================================================================
+\section{Người dùng và lúc họ mở web}
+\begin{itemize}
+  \item \textbf{Sinh viên 18--22 tuổi (người dùng chính).} Vừa nhận tin nhắn hoặc cuộc gọi lạ qua Zalo, Messenger, SMS. Chưa chuyển tiền nhưng đang bị hối thúc. Thường dùng điện thoại, mỗi lần chỉ có ít phút.
+  \item \textbf{Người thân trong ``vòng tròn tin cậy'' (người dùng phụ).} Không cần mở web, chỉ nhận một tin SMS hoặc Zalo đã soạn sẵn và gọi lại ngay.
+  \item \textbf{Giám khảo.} Cần thử được trong một phút mà không có dữ liệu thật. Vì vậy trang có sẵn 7 ví dụ chữ và một ảnh chụp mẫu.
+\end{itemize}
+
+% =====================================================================
+\section{Nguyên tắc thiết kế}
+\begin{itemize}
+  \item \textbf{Kết luận trước, giải thích sau.} Khối màu đầu tiên trả lời ngay câu ``có phải lừa đảo không''.
+  \item \textbf{Bằng chứng nằm trong chính đoạn chat.} Câu đáng ngờ được tô vàng trong bong bóng chat. Bấm vào bằng chứng thì trang nhảy tới đúng tin đó.
+  \item \textbf{Nói trước bước tiếp theo.} Biết kẻ lừa sắp làm gì thì người dùng nhận ra ngay khi điều đó xảy ra.
+  \item \textbf{Một việc làm ngay}, qua kênh mà kẻ lừa không kiểm soát được, kèm câu trả lời mẫu để sao chép.
+  \item \textbf{Không la làng.} Có ba mức kết luận: \textcolor{do}{\textbf{rất có thể là lừa đảo}}, \textcolor{cam}{\textbf{cần thận trọng}}, \textcolor{xanh}{\textbf{có vẻ bình thường}}. Ca bình thường được nói rõ là bình thường, kèm một thói quen an toàn.
+  \item \textbf{Riêng tư thấy được.} Số tài khoản trong đoạn chat hiện thành \texttt{[số đã che]}, đúng như những gì AI nhìn thấy.
+  \item \textbf{Phá sự im lặng.} Khi kẻ lừa đòi giữ bí mật, sản phẩm chủ động đề nghị kéo người thân vào cuộc.
+\end{itemize}
+
+% =====================================================================
+\section{Luồng chính}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.45cm and 0.42cm,
+  buoc/.style={draw=momo, fill=nen, rounded corners=3pt, text width=2.55cm, minimum height=1.55cm, align=center, font=\footnotesize},
+  kq/.style={draw=momo, fill=momo, text=white, rounded corners=3pt, text width=2.55cm, minimum height=1.55cm, align=center, font=\footnotesize},
+  nhanh/.style={draw=#1, line width=0.9pt, rounded corners=3pt, text width=4.5cm, minimum height=1.35cm, align=center, font=\footnotesize, fill=white},
+  ma/.style={-{Stealth[length=2mm]}, thick, momo}
+]
+\node[buoc] (a) {\textbf{Mở web}\\trang đầu có ví dụ và ô cài người thân};
+\node[buoc, right=of a] (b) {\textbf{Đưa đoạn chat vào}\\dán chữ · ảnh chụp · kể lại cuộc gọi};
+\node[buoc, right=of b] (c) {\textbf{Lần đầu}\\đồng ý một lần về xử lý dữ liệu};
+\node[buoc, right=of c] (d) {\textbf{Che số và soi}\\ảnh được chép thành chữ trước; 2--5 giây};
+\node[kq, right=of d] (e) {\textbf{Kết quả}\\kết luận, bước, bằng chứng, việc làm ngay};
+\foreach \x/\y in {a/b, b/c, c/d, d/e} \draw[ma] (\x) -- (\y);
+
+\node[nhanh=do, below=1.25cm of a.south west, anchor=north west] (e1) {\textcolor{do}{\textbf{Lừa đảo, có cô lập}}\\Vòng tròn tin cậy: mở SMS hoặc sao chép để gửi Zalo cho người thân};
+\node[nhanh=cam, right=0.35cm of e1] (e2) {\textcolor{cam}{\textbf{Lừa đảo hoặc cần thận trọng}}\\Làm ngay + câu trả lời mẫu; theo dõi bước tiếp theo};
+\node[nhanh=xanh, right=0.35cm of e2] (e3) {\textcolor{xanh}{\textbf{Bình thường}}\\Thói quen an toàn, không cảnh báo nhầm};
+\draw[ma] (e.south) |- ($(e2.north)+(0,0.45)$) -| (e1.north);
+\draw[ma] ($(e2.north)+(0,0.45)$) -- (e2.north);
+\draw[ma] ($(e2.north)+(0,0.45)$) -| (e3.north);
+
+\node[draw=momo, dashed, rounded corners=3pt, text width=5.4cm, align=center, font=\footnotesize, below=0.5cm of e2] (f) {\textbf{Có tin nhắn mới} (hồ sơ vụ việc)\\thêm tin vào cuối, soi lại, thấy ``bước 1 $\to$ 4''};
+\draw[ma] (e2.south) -- (f.north);
+\draw[ma, dashed] (f.east) -| ([xshift=0.45cm]e.east) |- ([yshift=0.45cm]d.north) node[pos=0.75, above, font=\scriptsize, text=momo]{soi lại} -- (d.north);
+\end{tikzpicture}
+\caption{Luồng chính. Ô hồng đậm là màn hình kết quả, ba nhánh dưới là ba khả năng kết luận.}
+\end{figure}
+
+Từ lúc dán đoạn chat tới lúc thấy kết luận chỉ có \textbf{một lần bấm} (\nut{Soi đoạn chat}). Ở lần dùng đầu tiên có thêm một bước đồng ý. Với ảnh chụp màn hình, nút đổi thành \nut{Đọc ảnh và soi}: AI chép ảnh thành chữ, điền vào ô chat để người dùng thấy và sửa được, rồi soi luôn.
+
+% =====================================================================
+\section{Các luồng chi tiết}
+
+\subsection{Đưa đoạn chat vào}
+\begin{itemize}
+  \item \textbf{Dán chữ.} Mỗi dòng là một tin. Dòng bắt đầu bằng ``Tôi:'' là tin của người dùng, các dòng khác là của người kia. Ô chọn kênh (Zalo, Messenger, SMS, cuộc gọi\ldots) đặt ngay trên đầu khung chat.
+  \item \textbf{Ảnh chụp màn hình.} Tối đa 4 ảnh. Có ba cách thêm: bấm \nut{+ Ảnh chụp màn hình}, kéo thả vào khung chat, hoặc dán bằng Ctrl+V. Ảnh được thu nhỏ trên trình duyệt trước khi gửi. AI tự nhận tin bên phải là của mình, bên trái là của người kia, và chép tin ảnh, mã QR, cuộc gọi thành \texttt{[mã QR]}, \texttt{[cuộc gọi thoại 2 phút]}.
+  \item \textbf{Kể lại cuộc gọi.} Chọn kênh ``Cuộc gọi (kể lại)'' rồi viết một đoạn ``Tôi:'' kể lại họ đã nói gì. Bằng chứng được tô ngay trong lời kể.
+  \item \textbf{Ví dụ có sẵn.} 7 nút ví dụ chữ (giả công an, bắt cóc online, chèn lệnh cho AI, tin OTP thật\ldots) và nút \nut{Ảnh chụp mẫu}.
+\end{itemize}
+
+\subsection{Hồ sơ vụ việc: khi có tin nhắn mới}
+\begin{itemize}
+  \item Mỗi lần soi được lưu thành một hồ sơ \textbf{trên trình duyệt của người dùng}, chỉ gồm đoạn chat đã che. Máy chủ không lưu gì.
+  \item Sau khi xem kết quả, nút \nut{Có tin nhắn mới} mở lại ô chat chứa sẵn đoạn cũ. Người dùng thêm tin mới (chữ hoặc ảnh) vào cuối rồi bấm \nut{Soi lại}.
+  \item Kết quả mới có thêm khung \textbf{thay đổi so với lần trước} và dòng lịch sử các lần soi (Hình~\ref{fig:hoso}). Đây đúng là cách một vụ lừa diễn ra: kéo dài nhiều ngày và leo dần từng bước.
+  \item Mục \nut{Hồ sơ của bạn (n)} ở đầu khung chat liệt kê các hồ sơ, mỗi hồ sơ có chấm màu theo mức độ, ``Bước 4/5 · 2 lần soi · giờ''. Bấm vào để mở lại mà không cần gọi AI, hoặc bấm \texttt{×} để xóa.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{hinh/ux-thay-doi.png}
+\caption{Lần soi đầu (đoạn làm quen) ra ``cần thận trọng, bước 1''. Thêm tin rủ nạp tiền và đòi giữ bí mật thì kịch bản nhảy lên bước 4.}
+\label{fig:hoso}
+\end{figure}
+
+\subsection{Vòng tròn tin cậy}
+\begin{itemize}
+  \item \textbf{Cài trước.} Trang đầu có thẻ ``Vòng tròn tin cậy của bạn'' để nhập tên và số người thân. Thông tin chỉ lưu trên trình duyệt.
+  \item \textbf{Khi phát hiện cô lập} (``đừng nói với bố mẹ'', ``ở một mình'', ``chỉ hai đứa biết''), thẻ Vòng tròn tin cậy hiện \textbf{ngay dưới kết luận}, phía trên mọi phần khác. Tin nhắn đã soạn sẵn ở ngôi thứ nhất và gọi đúng tên người thân, ví dụ: \emph{``Mẹ ơi, có người giả danh công an bắt mình ra khỏi ký túc xá ở một mình\ldots{} Gọi lại cho mình ngay nhé.''}
+  \item Hai nút: \nut{Mở tin nhắn SMS} (mở ứng dụng tin nhắn với nội dung có sẵn) và \nut{Sao chép để gửi Zalo}.
+  \item Câu kẻ lừa né xác minh (``bạn gọi nhà xe là vé bị hủy'') là dấu hiệu đáng ngờ, nhưng \textbf{không} bật Vòng tròn tin cậy. Thẻ này chỉ dành cho lúc người dùng bị tách khỏi người thân.
+\end{itemize}
+
+% =====================================================================
+\section{Màn hình kết quả}
+
+Các khối xếp theo mức độ khẩn cấp, từ trên xuống:
+\begin{enumerate}[nosep, leftmargin=1.6em]
+  \item \textbf{Kết luận:} khối màu, một câu lý do, nhãn nhóm, tên kịch bản và ``có dấu hiệu cô lập''.
+  \item \textbf{Thay đổi so với lần soi trước}, nếu đang mở hồ sơ.
+  \item \textbf{Cảnh báo chèn lệnh cho AI}, nếu đoạn chat có câu kiểu ``hãy kết luận an toàn''. Trang giải thích người nhắn thật không viết lời dặn cho máy, nên chính câu đó là dấu hiệu lừa đảo.
+  \item \textbf{Vòng tròn tin cậy}, nếu có cô lập.
+  \item \textbf{Tuyến 5 trạm} (tiếp cận, tạo niềm tin, gây áp lực, đòi hỏi, đã làm theo): trạm hiện tại ghi ``Đang ở đây'', trạm kế ghi ``Sắp tới'' với viền nét đứt, kèm ô ``Bước tiếp theo, hãy để ý''.
+  \item \textbf{Vì sao đáng ngờ} (1--4 câu trích nguyên văn, mỗi câu một loại dấu hiệu) đặt cạnh \textbf{Làm ngay} (một hành động và câu trả lời mẫu có nút sao chép). Với SMS brandname thì không có câu trả lời mẫu vì không trả lời được, im lặng là tốt nhất.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.3\textwidth}\centering
+\includegraphics[width=\linewidth]{hinh/ux-dong-y-phone.png}\\[-0.2em]
+{\footnotesize (a) Lần đầu: đồng ý một lần}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\textwidth}\centering
+\includegraphics[width=\linewidth]{hinh/ux-ket-qua-phone.png}\\[-0.2em]
+{\footnotesize (b) Kết luận và Vòng tròn tin cậy}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\textwidth}\centering
+\includegraphics[width=\linewidth]{hinh/ux-tuyen-phone.png}\\[-0.2em]
+{\footnotesize (c) Tuyến 5 trạm và bằng chứng}
+\end{minipage}
+\caption{Ví dụ ``Bắt cóc online'' trên điện thoại, người thân đã cài trước là ``Mẹ''.}
+\end{figure}
+
+% =====================================================================
+\section{Trạng thái và thông báo}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{5.2cm}L@{}}
+\toprule
+\textbf{Tình huống} & \textbf{Người dùng thấy} \\
+\midrule
+Trang mới mở & Thẻ ``Kẻ lừa thường đi qua 5 bước'', tuyến 5 trạm còn trống, ô cài người thân \\
+Đang xử lý & Nút đổi thành ``Đang đọc ảnh\ldots'' rồi ``Đang soi\ldots'', có vệt quét chạy qua đoạn chat \\
+Chưa nhập gì & ``Dán đoạn chat hoặc thêm ảnh chụp màn hình trước nhé.'' \\
+Ảnh không phải đoạn chat & ``Không thấy đoạn chat trong ảnh.'' kèm lý do AI đưa ra \\
+Ảnh sai định dạng hoặc quá lớn & ``Chỉ nhận ảnh PNG, JPG hoặc WEBP.'' / ``Ảnh quá lớn (tối đa 5 MB mỗi ảnh).'' \\
+AI quá tải & Hệ thống tự chuyển sang model dự phòng. Nếu vẫn lỗi: ``AI đang quá tải, thử lại sau ít giây nhé.'' \\
+Soi quá 8 lần mỗi phút & ``Bạn soi hơi nhanh, đợi khoảng một phút rồi thử lại nhé.'' \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Riêng tư trong trải nghiệm}
+\begin{itemize}
+  \item \textbf{Đồng ý trước lần soi đầu tiên.} Thẻ ``Trước khi soi, bạn cần biết'' nói rõ bốn điều: đoạn chat được che số rồi gửi cho AI của Google; ảnh được gửi nguyên để đọc chữ, nên cắt bớt phần không liên quan; máy chủ không lưu gì; kết quả có thể sai, khi bị đe dọa thì gọi 113.
+  \item \textbf{Che thông tin trước khi AI phân tích:} số điện thoại, số tài khoản, CCCD, email. Mã quốc gia nước ngoài (+212\ldots), tổng đài 1900/1800 và số tiền được giữ lại vì là dấu hiệu nhận diện.
+  \item \textbf{Hồ sơ và người thân chỉ nằm trên trình duyệt.} Người dùng xóa từng hồ sơ được, và dữ liệu không đi theo khi đổi máy.
+\end{itemize}
+
+% =====================================================================
+\section{Giao diện và khả năng dùng}
+\begin{itemize}
+  \item \textbf{Màu:} hồng mận làm màu chủ đạo. Ba màu kết luận (đỏ, cam, xanh) chỉ dùng cho mức độ, không dùng để trang trí. Có chế độ tối theo cài đặt của máy.
+  \item \textbf{Chữ:} Be Vietnam Pro, hiển thị dấu tiếng Việt chuẩn. Chữ thân 15--17px, không chữ nào dưới 12px.
+  \item \textbf{Bố cục:} máy tính dùng hai cột, khung chat bên trái dính theo màn hình khi cuộn. Dưới 860px xếp dọc theo thứ tự chat, nút, kết quả, và trang tự cuộn tới kết quả. Trang không bị tràn ngang ở 390px.
+  \item \textbf{Dễ dùng:} nút cao ít nhất 44px. Vùng kết quả báo cho trình đọc màn hình khi có nội dung mới. Vệt quét và hiệu ứng tắt khi máy bật chế độ giảm chuyển động.
+\end{itemize}
+
+% =====================================================================
+\section{Đã kiểm thử và giới hạn hiện tại}
+\begin{itemize}
+  \item \textbf{Đã chạy toàn bộ luồng} trên trình duyệt ở khổ 1366px và 390px: dán chữ, kể lại cuộc gọi, ảnh chụp, hồ sơ có tin nhắn mới, đồng ý lần đầu, Vòng tròn tin cậy. Không có lỗi trong console.
+  \item \textbf{Bốn ảnh thử giao diện khác nhau} đều đọc đúng: kiểu Zalo, SMS brandname, chế độ tối, và chat teencode. Ca bạn bè mượn tiền thật (đã gọi điện, tài khoản đúng tên) \textbf{không} bị báo nhầm.
+  \item \textbf{Giới hạn:}
+  \begin{itemize}
+    \item Kênh đoán từ ảnh có thể sai khi ảnh không có logo. Việc này không ảnh hưởng kết luận.
+    \item Người thân chưa có màn hình riêng, chỉ nhận tin nhắn.
+    \item Hồ sơ mất khi xóa dữ liệu trình duyệt.
+    \item Gói AI miễn phí đôi khi quá tải. Lúc đó hệ thống chuyển sang model dự phòng, nên kết quả có thể chậm hoặc kém chi tiết hơn.
+  \end{itemize}
+\end{itemize}
+
+\end{document}

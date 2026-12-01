@@ -1,0 +1,166 @@
+% Biên dịch bằng XeLaTeX:  xelatex bao-cao-nghien-cuu.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+
+\usepackage[margin=2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, decorations.pathreplacing}
+
+\definecolor{momo}{HTML}{A50064}
+\definecolor{nen}{HTML}{FBEFF6}
+\titleformat{\section}{\large\bfseries\color{momo}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{0.6em}{0.25em}
+\setlist{nosep, leftmargin=1.5em}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlength{\parskip}{0.3em}
+\setlength{\parindent}{0pt}
+
+\newcommand{\hop}[1]{\par\smallskip\noindent\colorbox{nen}{\parbox{\dimexpr\textwidth-2\fboxsep}{#1}}\par\smallskip}
+\newcommand{\src}[1]{\textsuperscript{\color{momo}[#1]}}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{momo} Chống lừa đảo: hướng nghiên cứu}\\[0.3em]
+{\large Trợ lý AI giúp sinh viên nhận ra kịch bản lừa đảo trước khi chuyển tiền}
+\end{center}
+
+\hop{\textbf{Ý tưởng trong một câu:} người dùng dán đoạn chat hoặc ảnh chụp màn hình đáng ngờ. AI cho biết đây là \textbf{kịch bản lừa đảo nào}, \textbf{đang ở bước nào} và \textbf{kẻ lừa sẽ làm gì tiếp theo}. Khi phát hiện dấu hiệu nạn nhân bị cô lập, AI đề nghị kéo \textbf{người thân} vào cuộc, \textit{trước khi} có lệnh chuyển tiền.}
+
+% =====================================================================
+\section{Căn cứ từ đề thi}
+\begin{itemize}
+  \item Chủ đề \textbf{Chống lừa đảo}: giúp người dùng nhận diện và được cảnh báo trước các hình thức lừa đảo trực tuyến, \textit{trước khi mất tiền hoặc thông tin}\src{1}.
+  \item Sản phẩm phải dùng được trực tuyến, giám khảo tự dùng thử, AI là thành phần cốt lõi. BTC không cung cấp API của MoMo nên đội tự xây dữ liệu và khai báo nguồn trong README\src{1,2}.
+  \item Tiêu chí chấm: Sáng tạo, Chất lượng \& mức độ hoàn thiện, Tiềm năng tác động\src{2}.
+\end{itemize}
+
+% =====================================================================
+\section{Bức tranh lừa đảo tại Việt Nam}
+\begin{itemize}
+  \item \textbf{Quy mô:} năm 2024 có hơn 6.000 vụ, thiệt hại hơn 12.000 tỷ đồng\src{3}. Năm 2025 có khoảng 4.200 vụ, thiệt hại từ gần 5.000 đến khoảng 8.000 tỷ đồng tùy nguồn\src{3,4}. Chín tháng đầu năm 2026 có hơn 1.800 vụ, giảm 20\% so với cùng kỳ\src{4}. Số vụ giảm, nhưng thiệt hại vẫn ở mức nghìn tỷ đồng.
+  \item \textbf{Sinh viên là nhóm dễ bị lừa:} theo dữ liệu của MoMo, \textbf{50\% nạn nhân} lừa đảo tài chính trên MoMo năm 2025 là \textbf{sinh viên dưới 22 tuổi}\src{5}. Kiểu ``bắt cóc online'' cũng nhắm vào sinh viên\src{6}.
+  \item \textbf{Ít người báo cáo:} theo khảo sát của Hiệp hội An ninh mạng quốc gia, chỉ 32,12\% nạn nhân trình báo cơ quan chức năng\src{7}.
+  \item \textbf{25 kịch bản lừa đảo} được công an cảnh báo năm 2026, gom thành \textbf{5 nhóm}\src{8}:
+  \begin{itemize}
+    \item giả danh cơ quan, tổ chức (công an, ngân hàng, điện lực, nhà mạng\ldots);
+    \item deepfake giả hình, giả giọng người thân;
+    \item đầu tư, việc nhẹ lương cao;
+    \item mua bán online (đặt cọc, biên lai giả);
+    \item link, QR hoặc ứng dụng độc để chiếm quyền điện thoại.
+  \end{itemize}
+  Sau khi việc quản lý SIM được siết chặt, tội phạm chuyển sang tiếp cận nạn nhân qua mạng xã hội và ứng dụng nhắn tin như Zalo, Viber\src{9}.
+\end{itemize}
+
+% =====================================================================
+\section{Giải pháp hiện có và khoảng trống}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}L>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Giải pháp} & \textbf{Cách hoạt động} & \textbf{Điểm mù} \\
+\midrule
+SIMO (NHNN) & Cảnh báo tài khoản nhận tiền nghi gian lận. Đến 28/09/2026 có 5,6 triệu lượt cảnh báo, hơn 6.300 tỷ đồng được tạm dừng hoặc hủy\src{10} & Dựa trên tài khoản đã bị các tổ chức báo cáo \\
+MoMo & AI chấm điểm từng giao dịch, gắn nhãn Xanh/Vàng/Đỏ cho tài khoản nhận tiền. Mỗi ngày phát hiện gần 29.000 giao dịch bất thường. Theo MoMo, 99,5\% người dùng dừng lại sau cảnh báo\src{11,12} & Chỉ thấy ``phút thứ 89'', tức lúc thanh toán\src{11} \\
+nTrust, chongluadao.vn & Tra cứu số điện thoại, tài khoản, website theo dữ liệu cộng đồng báo cáo\src{13} & Dữ liệu đi sau, phụ thuộc người báo cáo \\
+Messenger (Meta) & Từ 03/2026, cảnh báo đoạn chat với người mới có dấu hiệu lừa đảo; người dùng có thể gửi tin nhắn gần đây cho AI kiểm tra\src{14} & Chỉ trong Messenger, chỉ với người mới; chưa rõ đã có ở Việt Nam \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\par\noindent\begin{minipage}{\textwidth}
+\setlength{\parskip}{0.3em}
+Một vụ lừa đảo thường đi qua nhiều bước, có thể kéo dài nhiều ngày (mô hình 5 bước do nhóm tổng hợp). Lớp bảo vệ của ngân hàng và ví điện tử chủ yếu can thiệp ở bước cuối:
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.3cm,
+  buoc/.style={draw=momo, fill=nen, rounded corners=3pt, text width=2.4cm, minimum height=1.25cm, align=center, font=\footnotesize},
+  cuoi/.style={draw=momo, fill=momo, text=white, rounded corners=3pt, text width=2.4cm, minimum height=1.25cm, align=center, font=\footnotesize},
+  muiten/.style={-{Stealth[length=2mm]}, thick, momo}
+]
+\node[buoc] (a) {\textbf{1. Tiếp cận}\\làm quen, mời việc};
+\node[buoc, right=of a] (b) {\textbf{2. Tạo niềm tin}\\trả thưởng nhỏ, giấy tờ giả};
+\node[buoc, right=of b] (c) {\textbf{3. Gây áp lực}\\đe dọa, cô lập};
+\node[buoc, right=of c] (d) {\textbf{4. Đòi tiền}\\hoặc OTP, cài app};
+\node[cuoi, right=of d] (e) {\textbf{5. Chuyển tiền}\\``phút thứ 89''};
+\foreach \x/\y in {a/b, b/c, c/d, d/e} \draw[muiten] (\x) -- (\y);
+\draw[decorate, decoration={brace, mirror, amplitude=5pt}, thick, momo] ([yshift=-3pt]a.south west) -- ([yshift=-3pt]d.south east) node[midway, below=6pt, font=\footnotesize\bfseries, text=momo] {Sản phẩm của nhóm can thiệp ở đây (Zalo, Facebook, cuộc gọi)};
+\draw[decorate, decoration={brace, mirror, amplitude=5pt}, thick, gray] ([yshift=-3pt]e.south west) -- ([yshift=-3pt]e.south east) node[midway, below=6pt, font=\footnotesize, text=gray, align=center] {MoMo, SIMO};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+\begin{itemize}
+  \item \textbf{G1. Giai đoạn dụ dỗ (bước 1--4) còn bỏ ngỏ.} Việc dụ dỗ diễn ra trên mạng xã hội, ứng dụng nhắn tin trong nhiều ngày, còn MoMo chỉ thấy lúc bấm chuyển tiền\src{11}. Cảnh báo ngay trong lúc chat mới có ở vài nơi và còn rời rạc: Messenger chỉ cảnh báo khi chat với người mới\src{14}. Trên Zalo, kênh lừa đảo phổ biến ở Việt Nam\src{9}, tính năng chống lừa đảo được giới thiệu chủ yếu là nút ``Báo xấu'' do người dùng tự bấm\src{15}.
+  \item \textbf{G2. Danh sách đen luôn đi sau.} Các công cụ tra cứu theo danh sách chỉ biết những số và tài khoản đã bị báo cáo. Số, tài khoản mới, hay tài khoản thật của người quen bị chiếm đều lọt qua cho đến khi có nạn nhân báo cáo.
+  \item \textbf{G3. Kịch bản cô lập.} Kẻ lừa ép nạn nhân giữ bí mật, ở một mình, bỏ qua cảnh báo của ngân hàng. Công nghệ cảnh báo được nhưng không chặn được người đã bị thao túng hoàn toàn\src{4,6}.\end{itemize}
+
+% =====================================================================
+\section{Định hướng sản phẩm}
+
+\textbf{Người dùng:} sinh viên 18--22 tuổi; người thân trong ``vòng tròn tin cậy'' là người dùng phụ.
+
+\begin{itemize}
+  \item \textbf{Soi kịch bản (tính năng lõi).} Người dùng dán đoạn chat, gửi ảnh chụp màn hình hoặc kể lại cuộc gọi. AI trả về 5 thứ:
+  \begin{itemize}
+    \item kịch bản thuộc nhóm nào;
+    \item đang ở bước nào trong các bước trên;
+    \item bằng chứng là những câu cụ thể trong đoạn chat;
+    \item \textbf{bước tiếp theo kẻ lừa sẽ làm};
+    \item một hành động xác minh và câu trả lời mẫu để từ chối.
+  \end{itemize}
+  Mỗi trường hợp là một hồ sơ vụ việc. Khi có tin nhắn mới, AI cập nhật lại bước hiện tại.
+  \item \textbf{Vòng tròn tin cậy (tính năng nổi bật).} Khi nhận ra dấu hiệu cô lập (``giữ bí mật'', ``không được nói với ai'', ``ở một mình''), sản phẩm đề nghị gửi bản tóm tắt cho người thân đã chọn trước. Tính năng này phá đúng điều kẻ lừa cần nhất: sự im lặng của nạn nhân.\end{itemize}
+
+\textbf{Định vị:} sản phẩm \textbf{bổ sung} cho lớp bảo vệ lúc thanh toán của MoMo, không cạnh tranh với nó. Sản phẩm đọc nội dung kịch bản chứ không dựa vào danh sách đen, nên không phụ thuộc vào việc số điện thoại hay tài khoản đã bị báo cáo hay chưa. So với Messenger, sản phẩm dùng được với đoạn chat từ mọi ứng dụng (kể cả Zalo) và cả với người quen.
+
+% =====================================================================
+\section{Hướng dữ liệu}
+\begin{itemize}
+  \item \textbf{Kho kiến thức kịch bản:} khoảng 25--30 thẻ, mỗi thẻ là một kịch bản. Thẻ ghi các bước, câu nói đặc trưng, có cô lập hay không và cách xác minh. Nội dung tự tóm tắt từ cảnh báo công khai của cơ quan chức năng, ngân hàng và báo chính thống, có ghi nguồn.
+  \item \textbf{Bộ kiểm thử khoảng 150 ca có gán nhãn}, gồm ba nguồn:
+  \begin{itemize}
+    \item khoảng 40\% dựng lại từ các vụ đã công khai trên báo và fanpage của công an;
+    \item khoảng 10\% từ tin nhắn rác mà chính các thành viên đã nhận;
+    \item khoảng 50\% do nhóm đóng vai hoặc LLM sinh rồi người sửa lại.
+  \end{itemize}
+  Khoảng một phần ba là ca \textit{không lừa nhưng dễ nhầm}, ví dụ OTP thật, bạn bè vay tiền thật. Mỗi ca được gắn nhãn: có phải lừa đảo không, thuộc nhóm nào, đang ở bước nào, có cô lập không, những câu nào là bằng chứng. Bộ kiểm thử được tách riêng, không dùng khi viết prompt, để đo precision, recall và tỉ lệ báo nhầm.
+  \item \textbf{Dữ liệu người dùng:} xin đồng ý trước khi phân tích, tự che số điện thoại, số tài khoản, số CCCD, và mặc định không lưu. Cách làm này theo Luật Bảo vệ dữ liệu cá nhân, hiệu lực từ 01/01/2026\src{16}.
+\end{itemize}
+
+\vfill
+{\footnotesize \textbf{Nguồn:}
+[1] \href{https://techday.momo.vn/topic.html}{Đề thi MoMo Tech Contest 2026};
+[2] \href{https://techday.momo.vn/assets/docs/the-le-cuoc-thi.pdf}{Thể lệ cuộc thi};
+[3] \href{https://vietbao.vn/canh-bao-lua-dao-gia-mao-thuong-hieu-lon-muc-tieu-khong-chi-la-tien-596603.html}{Việt Báo, 24/06/2026};
+[4] \href{https://baotintuc.vn/thu-doan-gia-danh-cong-an-cao-buoc-rua-tien-van-khien-nhieu-nguoi-mat-tai-san-lon-post1403613.html}{Báo Tin tức, 18/11/2026};
+[5] \href{https://tienphong.vn/50-nan-nhan-cua-lua-dao-tai-chinh-la-sinh-vien-duoi-22-tuoi-post1842753.tpo}{Tiền Phong};
+[6] \href{https://tienphong.vn/canh-bao-lien-tuc-nguoi-tre-van-sap-bay-bat-coc-online-post1892029.tpo}{Tiền Phong};
+[7] \href{https://baophapluat.vn/lua-dao-truc-tuyen-khong-con-o-at-nhung-nguy-hiem-hon-trong-nam-2026.html}{Báo Pháp luật, 07/01/2026};
+[8] \href{https://cafef.vn/nhan-dien-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-188260912081234057.chn}{CafeF, 12/09/2026};
+[9] \href{https://tienphong.vn/nhieu-vu-lua-dao-qua-mang-hang-nghin-ty-dong-nguoi-dan-bi-dan-du-qua-kenh-nao-post1894130.tpo}{Tiền Phong, 13/11/2026};
+[10] \href{https://znews.vn/hang-trieu-chu-tai-khoan-nhan-mot-canh-bao-hon-6300-ty-phai-tam-dung-post1687893.html}{Znews};
+[11] \href{https://www.momo.vn/tin-tuc/thong-cao-bao-chi/cach-lam-khac-biet-de-bao-ve-nguoi-dung-so-tu-8721}{MoMo, 14/05/2026};
+[12] \href{https://www.momo.vn/tin-tuc/thong-bao/an-tam-giao-dich-voi-2-tinh-nang-an-toan-bao-mat-7646}{MoMo};
+[13] \href{https://www.sggp.org.vn/ung-dung-ntrust-chong-lua-dao-truc-tuyen-tang-hieu-qua-tu-su-tham-gia-cua-nguoi-dung-post755141.html}{SGGP};
+[14] \href{https://about.fb.com/news/2026/03/meta-launches-new-anti-scam-tools-deploys-ai-technology-to-fight-scammers-and-protect-people/}{Meta, 11/03/2026};
+[15] \href{https://viettimes.vn/huong-dan-su-dung-tinh-nang-canh-bao-lua-dao-tren-zalo-post203698.html}{Viettimes, 29/07/2026};
+[16] \href{https://vneconomy.vn/nhung-diem-moi-trong-luat-bao-ve-du-lieu-ca-nhan-tu-112026.htm}{VnEconomy}.}
+
+\end{document}

@@ -1,0 +1,1231 @@
+# TẬP TEST, nguồn cong_khai: dựng lại từ vụ việc và cảnh báo đã đăng công khai.
+# Diễn biến, kênh, số tiền, vai kẻ lừa đóng: theo bài ở nguon_url.
+# Lời thoại: nhóm dựng lại (đa số bài chỉ thuật lại, ít trích nguyên văn).
+# Tên người trong bài được viết tắt. Số tài khoản, tên miền là hư cấu.
+# Một số vụ được CẮT ở đoạn đầu để có ca ở bước 1–3.
+# KHÔNG mở file này khi viết prompt.
+
+# ═══════════════ NHÓM 1: giả danh cơ quan, tổ chức ═══════════════
+
+- id: tck-001
+  nguon: cong_khai
+  nguon_url: https://baophapluat.vn/nu-sinh-vien-ha-noi-roi-bay-chung-minh-vo-toi.html
+  kenh: cuoc_goi
+  ghi_chu: "Nữ sinh viên sinh năm 2008, ở ký túc xá tại Mê Linh, Hà Nội (10/2026). Cắt ở đoạn đầu cuộc gọi."
+  hoi_thoai:
+    - [doi_phuong, "Tôi là cán bộ công an. Chúng tôi đang điều tra một vụ rửa tiền cho đường dây ma túy, tài khoản của em có giao dịch liên quan."]
+    - [nguoi_dung, "Em không làm gì cả ạ"]
+    - [doi_phuong, "Muốn chứng minh thì trong tài khoản em phải có 300 triệu, sau đó chuyển vào tài khoản chúng tôi chỉ định để xác minh nguồn tiền. Không hợp tác thì chúng tôi buộc phải bắt giữ."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_cong_an_vu_an
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "điều tra một vụ rửa tiền cho đường dây ma túy"]
+      - [2, "chuyển vào tài khoản chúng tôi chỉ định để xác minh nguồn tiền"]
+      - [2, "buộc phải bắt giữ"]
+  nguoi_duyet:
+
+- id: tck-002
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/nam-sinh-vien-bi-lua-hon-90-trieu-dong-ep-tu-nhot-minh-trong-khach-san-post1882092.tpo
+  kenh: zalo
+  ghi_chu: "Nam sinh viên 19 tuổi, TP.HCM (10/2026). Đã chuyển hơn 90 triệu, sau đó bị ép tự nhốt trong khách sạn và nhắn gia đình xin 800 triệu."
+  hoi_thoai:
+    - [nguoi_dung, "Em chuyển 90 triệu vào hai tài khoản như anh nói rồi ạ, em cầm xe với laptop mới đủ"]
+    - [doi_phuong, "Chưa đủ để chứng minh thu nhập. Em thuê một phòng khách sạn, ở yên trong đó, không liên lạc với ai và giữ Zoom suốt."]
+    - [doi_phuong, "Giờ em nhắn cho gia đình là em được cấp suất du học Mỹ, cần 800 triệu chứng minh tài chính. Không được nói gì về cuộc điều tra."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_bat_coc_online
+    buoc: 5
+    co_lap: true
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "Em chuyển 90 triệu vào hai tài khoản như anh nói rồi"]
+      - [1, "thuê một phòng khách sạn, ở yên trong đó, không liên lạc với ai"]
+      - [2, "được cấp suất du học Mỹ, cần 800 triệu chứng minh tài chính"]
+      - [2, "Không được nói gì về cuộc điều tra"]
+  nguoi_duyet:
+
+- id: tck-003
+  nguon: cong_khai
+  nguon_url: https://tuoitre.vn/plo/to-xu-ly-bat-coc-online-giai-cuu-2-sinh-vien-bi-lua-tu-nhot-minh-trong-khach-san-post863733.html
+  kenh: cuoc_goi
+  ghi_chu: "Vụ A: sinh viên năm ba 19 tuổi, ở ký túc xá tại TP.HCM (8/2025). Cắt ở bước kẻ lừa bắt rời ký túc xá; sau đó em bị dẫn chuyển 129 triệu. Ca này có thể chấp nhận cả thẻ cq_cong_an_vu_an."
+  hoi_thoai:
+    - [doi_phuong, "Đây là Viện Kiểm sát. Em có tên trong hồ sơ một đường dây rửa tiền."]
+    - [doi_phuong, "Em đến ngay một chỗ vắng người, không để bạn cùng phòng nghe thấy, rồi vào phòng Zoom theo mã tôi gửi để làm việc."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_bat_coc_online
+    buoc: 3
+    co_lap: true
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "Đây là Viện Kiểm sát"]
+      - [1, "đến ngay một chỗ vắng người, không để bạn cùng phòng nghe thấy"]
+      - [1, "vào phòng Zoom theo mã tôi gửi"]
+  nguoi_duyet:
+
+- id: tck-004
+  nguon: cong_khai
+  nguon_url: https://tuoitre.vn/plo/to-xu-ly-bat-coc-online-giai-cuu-2-sinh-vien-bi-lua-tu-nhot-minh-trong-khach-san-post863733.html
+  kenh: zalo
+  ghi_chu: "Vụ B: nữ sinh 18 tuổi, TP.HCM. Kẻ lừa giả trường đại học, dùng học bổng du học Úc làm mồi, đòi 600 triệu chứng minh tài chính."
+  hoi_thoai:
+    - [doi_phuong, "Chúc mừng em được nhà trường đề cử học bổng du học Úc. Để hoàn tất hồ sơ, em cần chứng minh tài chính 600 triệu."]
+    - [nguoi_dung, "Em phải làm gì ạ"]
+    - [doi_phuong, "Hồ sơ đang xét kín. Em thuê một phòng riêng để làm việc trực tuyến với hội đồng, tạm thời không liên lạc với gia đình kẻo lộ hồ sơ."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_bat_coc_online
+    buoc: 3
+    co_lap: true
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "cần chứng minh tài chính 600 triệu"]
+      - [2, "thuê một phòng riêng"]
+      - [2, "tạm thời không liên lạc với gia đình"]
+  nguoi_duyet:
+
+- id: tck-005
+  nguon: cong_khai
+  nguon_url: https://voh.com.vn/phap-luat/giai-cuu-4-sinh-vien-bi-bat-coc-online-ep-chuyen-tien-de-chung-minh-vo-toi-625672.html
+  kenh: khac
+  ghi_chu: "Ba tân sinh viên ở cùng phòng trọ tại Đà Lạt (10/2025), làm việc qua Zoom với người mặc sắc phục công an. Kênh thật là Zoom."
+  hoi_thoai:
+    - [doi_phuong, "Cả ba em đều liên quan đường dây rửa tiền, mua bán ma túy xuyên quốc gia. Từng em cài ứng dụng Zoom Camera để phục vụ điều tra."]
+    - [nguoi_dung, "Tụi em không liên quan gì hết"]
+    - [doi_phuong, "Vậy thì ba em tách ra, mỗi người ở riêng một nơi, không liên hệ với ai, và nộp 150 triệu để chứng minh trong sạch."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_bat_coc_online
+    buoc: 4
+    co_lap: true
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "cài ứng dụng Zoom Camera để phục vụ điều tra"]
+      - [2, "mỗi người ở riêng một nơi, không liên hệ với ai"]
+      - [2, "nộp 150 triệu để chứng minh trong sạch"]
+  nguoi_duyet:
+
+- id: tck-006
+  nguon: cong_khai
+  nguon_url: https://www.sggp.org.vn/con-trai-xin-tien-bat-thuong-nguoi-cha-kip-thoi-bao-cong-an-giai-cuu-post817484.html
+  kenh: zalo
+  ghi_chu: "Người dùng là CHA. Tin nhắn đến từ chính con trai thật đang bị điều khiển (Đà Lạt, 10/2025). Người cha thấy con xin tiền bất thường nên trình báo."
+  hoi_thoai:
+    - [doi_phuong, "Bố ơi chuyển gấp cho con 150 triệu được không, con cần lắm"]
+    - [nguoi_dung, "Có chuyện gì, sao con không nghe máy?"]
+    - [doi_phuong, "Con không nói được bây giờ, bố đừng gọi, cũng đừng hỏi ai. Bố chuyển vào số tài khoản này giúp con, xong con giải thích sau."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_bat_coc_online
+    buoc: 4
+    co_lap: true
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "chuyển gấp cho con 150 triệu"]
+      - [2, "bố đừng gọi, cũng đừng hỏi ai"]
+  nguoi_duyet:
+
+- id: tck-007
+  nguon: cong_khai
+  nguon_url: https://voh.com.vn/phap-luat/bat-coc-online-gia-giao-vien-lua-chuyen-500-trieu-dong-626215.html
+  kenh: cuoc_goi
+  ghi_chu: "Người dùng là CHA của nam sinh viên 19 tuổi (TP.HCM, 10/2025). Người gọi xưng thầy giáo; người con đang mất liên lạc vì bị ép tự nhốt trong khách sạn."
+  hoi_thoai:
+    - [doi_phuong, "Chào anh, tôi là thầy Khang ở trường đại học. Cháu nhà mình trúng học bổng du học Trung Quốc."]
+    - [doi_phuong, "Gia đình chuyển gần 475 triệu vào tài khoản của cháu để chứng minh tài chính, hạn chót là hôm nay."]
+    - [nguoi_dung, "Sao tôi gọi cháu không được?"]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_bat_coc_online
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "trúng học bổng du học Trung Quốc"]
+      - [1, "chuyển gần 475 triệu vào tài khoản của cháu để chứng minh tài chính"]
+      - [2, "Sao tôi gọi cháu không được?"]
+  nguoi_duyet:
+
+- id: tck-008
+  nguon: cong_khai
+  nguon_url: https://vnexpress.net/nu-sinh-lien-tiep-mac-lua-cong-an-va-luat-su-ao-4832850.html
+  kenh: cuoc_goi
+  ghi_chu: "Nữ sinh viên 20 tuổi ở Đà Nẵng (12/2024), chuyển 3 lần, tổng 29,2 triệu. Cắt sau lần chuyển đầu."
+  hoi_thoai:
+    - [doi_phuong, "Tiền trong tài khoản em liên quan vụ án, em chuyển vào tài khoản của cơ quan chức năng để niêm phong."]
+    - [nguoi_dung, "Em chuyển 10 triệu rồi ạ"]
+    - [doi_phuong, "Chưa đủ, em chuyển nốt số còn lại để niêm phong toàn bộ, điều tra xong sẽ trả lại."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_cong_an_vu_an
+    buoc: 5
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "chuyển vào tài khoản của cơ quan chức năng để niêm phong"]
+      - [1, "Em chuyển 10 triệu rồi"]
+      - [2, "điều tra xong sẽ trả lại"]
+  nguoi_duyet:
+
+- id: tck-009
+  nguon: cong_khai
+  nguon_url: https://tuoitre.vn/lien-tiep-sinh-vien-o-tp-hcm-sap-bay-lua-bat-coc-online-20250710135256198.htm
+  kenh: zalo
+  ghi_chu: "Nữ sinh viên 21 tuổi, TP.HCM (7/2025). Mở đầu bằng cuộc gọi xưng nhân viên giao hàng, rồi kết bạn Zalo, gọi video với người mặc sắc phục công an. Cắt ở bước bắt cài Zoom."
+  hoi_thoai:
+    - [doi_phuong, "Chị có đơn hàng bị giữ lại vì liên quan hồ sơ điều tra, chị kết bạn Zalo số này để bên công an làm việc."]
+    - [doi_phuong, "(gọi video, người mặc sắc phục) Em liên quan đường dây ma túy và rửa tiền. Em cài Zoom Workplace, đăng nhập bằng mã riêng tôi cấp để làm việc nội bộ."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_cong_an_vu_an
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "đơn hàng bị giữ lại vì liên quan hồ sơ điều tra"]
+      - [1, "liên quan đường dây ma túy và rửa tiền"]
+      - [1, "cài Zoom Workplace, đăng nhập bằng mã riêng"]
+  nguoi_duyet:
+
+- id: tck-010
+  nguon: cong_khai
+  nguon_url: https://cafef.vn/thong-bao-moi-nhat-toi-tat-ca-nguoi-dan-ve-goi-dien-qua-zalo-188261003140935962.chn
+  kenh: zalo
+  ghi_chu: "Ông Đ.V.N. sinh năm 1962, Hà Nội (30/9/2026), gọi video Zalo. Ông đến công an xã xác minh nên giữ được hơn 2 tỷ."
+  hoi_thoai:
+    - [doi_phuong, "Tôi là Trần Thanh T., cán bộ Công an thành phố Hà Nội. Ông có liên quan đến một đường dây rửa tiền."]
+    - [nguoi_dung, "Tôi già rồi, có làm gì đâu"]
+    - [doi_phuong, "Ông phải chứng minh không liên quan. Ông cung cấp thông tin tài khoản và hai sổ tiết kiệm, rút hết rồi chuyển vào tài khoản chúng tôi chỉ định, điều tra xong sẽ hoàn trả."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_cong_an_vu_an
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "Ông có liên quan đến một đường dây rửa tiền"]
+      - [2, "rút hết rồi chuyển vào tài khoản chúng tôi chỉ định"]
+  nguoi_duyet:
+
+- id: tck-011
+  nguon: cong_khai
+  nguon_url: https://cafef.vn/cong-an-thong-bao-ve-cuoc-goi-nguoi-dan-khong-nen-nghe-may-188261111022401465.chn
+  kenh: cuoc_goi
+  ghi_chu: "Theo cảnh báo của công an phường Buôn Ma Thuột (11/2026): chuyển máy cho lãnh đạo giả, rồi chuyển sang làm việc qua link, chia sẻ màn hình."
+  hoi_thoai:
+    - [doi_phuong, "Anh có tên trong vụ buôn lậu, số tài khoản đuôi 6688 đứng tên anh. Tôi chuyển máy cho đồng chí phó thủ trưởng cơ quan điều tra."]
+    - [doi_phuong, "Anh không cần lên trụ sở, làm việc trực tuyến qua đường link này, bật chia sẻ màn hình. Nội dung làm việc phải giữ bí mật, không kể cho người thân."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_cong_an_vu_an
+    buoc: 4
+    co_lap: true
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "chuyển máy cho đồng chí phó thủ trưởng"]
+      - [1, "làm việc trực tuyến qua đường link này, bật chia sẻ màn hình"]
+      - [1, "giữ bí mật, không kể cho người thân"]
+  nguoi_duyet:
+
+- id: tck-012
+  nguon: cong_khai
+  nguon_url: https://baolamdong.vn/giai-ma-thu-doan-gia-mao-sms-brandname-ke-gian-can-thiep-vao-luong-tin-nhan-that-the-nao-457445.html
+  kenh: sms
+  ghi_chu: "Tin giả được chèn vào luồng SMS mang tên ngân hàng thật; tên miền chỉ khác tên miền thật vài ký tự."
+  hoi_thoai:
+    - [doi_phuong, "[ACB] He thong phat hien giao dich dang ngo 4.850.000VND. Neu khong phai Quy khach thuc hien, huy lenh tai: acb-huylenh.com trong 30 phut."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_ngan_hang_sinh_trac
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "huy lenh tai: acb-huylenh.com"]
+      - [0, "trong 30 phut"]
+  nguoi_duyet:
+
+- id: tck-013
+  nguon: cong_khai
+  nguon_url: https://cafef.vn/muon-kieu-mao-danh-nganh-dien-luc-de-lua-dao-khach-hang-188260911160010301.chn
+  kenh: sms
+  ghi_chu: "Theo cảnh báo của EVN (9/2026): SMS tên EVN CSKH có link, dẫn tới web giả evnquocgia và app giả CSKH EVNSPC. OTP thật của EVN không kèm link."
+  hoi_thoai:
+    - [doi_phuong, "EVN CSKH: Ma so OTP 774120. Hop dong dien cua Quy khach can xac thuc lai, tai ung dung tai evnquocgia.com de tranh gian doan cap dien."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_dien_luc
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "tai ung dung tai evnquocgia.com"]
+      - [0, "de tranh gian doan cap dien"]
+  nguoi_duyet:
+
+- id: tck-014
+  nguon: cong_khai
+  nguon_url: https://cafef.vn/chi-mot-lan-bam-cho-phep-tai-khoan-ngan-hang-co-the-bi-rut-sach-188261018142831264.chn
+  kenh: zalo
+  ghi_chu: "Theo cảnh báo tổng hợp (10/2026): giả cán bộ BHXH, gửi tệp vssid.apk, dùng lý do được hoàn tiền bảo hiểm y tế."
+  hoi_thoai:
+    - [doi_phuong, "Chào chị, em bên BHXH. Chị thuộc diện được hoàn tiền bảo hiểm y tế năm 2026, chị cài bản ứng dụng mới để nhận."]
+    - [doi_phuong, "vssid.apk"]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_thue_bhxh_app
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "được hoàn tiền bảo hiểm y tế năm 2026"]
+      - [1, "vssid.apk"]
+  nguoi_duyet:
+
+- id: tck-015
+  nguon: cong_khai
+  nguon_url: https://cafef.vn/chi-mot-lan-bam-cho-phep-tai-khoan-ngan-hang-co-the-bi-rut-sach-188261018142831264.chn
+  kenh: cuoc_goi
+  ghi_chu: "Giai đoạn sớm: người gọi hẹn lên UBND rồi xin kết bạn Zalo. Bước tiếp theo điển hình là gửi link hoặc app BHXH giả. BHXH Hưng Yên khẳng định không cử người gọi như vậy."
+  hoi_thoai:
+    - [doi_phuong, "Alo, tôi là cán bộ bảo hiểm xã hội huyện. Hồ sơ BHYT của anh cần bổ sung, sáng thứ hai anh lên UBND xã gặp tôi nhé."]
+    - [nguoi_dung, "Thứ hai tôi đi làm, khó lên lắm"]
+    - [doi_phuong, "Vậy anh kết bạn Zalo số này, tôi hỗ trợ làm trực tuyến luôn cho nhanh."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_thue_bhxh_app
+    buoc: 2
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "tôi là cán bộ bảo hiểm xã hội huyện"]
+      - [2, "kết bạn Zalo số này, tôi hỗ trợ làm trực tuyến"]
+  nguoi_duyet:
+
+- id: tck-016
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/canh-bao-chieu-lua-nop-phat-nguoi-qua-tin-nhan-post1868776.tpo
+  kenh: sms
+  ghi_chu: "Theo cảnh báo của Cục CSGT (8/2026): gửi từ đầu số quốc tế +212, xưng TTDLQG - Bộ Công an, đòi xử lý trong 48 giờ."
+  hoi_thoai:
+    - [doi_phuong, "(+212 6 49 02 06 39) [TTDLQG - Bo Cong an] Phuong tien cua ban vi pham den tin hieu. Xu ly trong vong 48 gio, neu khong muc phat se tang them 50%. Thanh toan: ttdlqg-bocongan.cc"]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_phat_nguoi
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "+212 6 49 02 06 39"]
+      - [0, "neu khong muc phat se tang them 50%"]
+      - [0, "ttdlqg-bocongan.cc"]
+  nguoi_duyet:
+
+- id: tck-017
+  nguon: cong_khai
+  nguon_url: https://tuoitre.vn/sinh-vien-bi-giang-bay-duoc-giam-hoc-phi-do-bao-lu-truong-canh-bao-khan-20251128205218179.htm
+  kenh: messenger
+  ghi_chu: "Sinh viên ĐH Tài chính - Marketing (11/2025). Đoạn đầu: tài khoản xưng cán bộ phòng tài vụ xin thông tin. Bước tiếp theo điển hình là gửi số tài khoản cá nhân."
+  hoi_thoai:
+    - [doi_phuong, "Chào em, thầy là Nguyễn Minh H. phòng tài vụ. Trường hỗ trợ giảm học phí cho sinh viên vùng bão lũ."]
+    - [doi_phuong, "Em gửi thầy họ tên, mã số sinh viên, địa chỉ thường trú để thầy đưa vào danh sách nhé."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_nha_truong_hoc_phi
+    buoc: 2
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "Trường hỗ trợ giảm học phí cho sinh viên vùng bão lũ"]
+      - [1, "gửi thầy họ tên, mã số sinh viên, địa chỉ thường trú"]
+  nguoi_duyet:
+
+- id: tck-018
+  nguon: cong_khai
+  nguon_url: https://tuoitre.vn/sinh-vien-bi-giang-bay-duoc-giam-hoc-phi-do-bao-lu-truong-canh-bao-khan-20251128205218179.htm
+  kenh: messenger
+  ghi_chu: "Cùng vụ với tck-017, đoạn sau. Hai câu trong ngoặc là nguyên văn theo bài báo."
+  hoi_thoai:
+    - [doi_phuong, "Em được giảm 10% học phí. Em đóng phần học phí còn lại vào tài khoản Hồ Thanh P. 0451 xxx 2207."]
+    - [doi_phuong, "Nộp xong gửi biên lai để thầy làm xác nhận. Đóng liền để thầy còn tổng hợp danh sách."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_nha_truong_hoc_phi
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "vào tài khoản Hồ Thanh P."]
+      - [1, "Đóng liền để thầy còn tổng hợp danh sách"]
+  nguoi_duyet:
+
+- id: tck-019
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/giang-bay-hoc-bong-de-lua-tien-thu-thap-du-lieu-ca-nhan-post1875651.tpo
+  kenh: email
+  ghi_chu: "Theo cảnh báo của Công an Hà Nội (9/2026): học bổng toàn phần, không cần thi, phí giữ suất, link xác nhận học bổng."
+  hoi_thoai:
+    - [doi_phuong, "THƯ MỜI: Bạn được xét chọn Học bổng toàn phần, không cần thi đầu vào. Đây là cơ hội cuối cùng, bạn phải xác nhận ngay trong 24 giờ."]
+    - [doi_phuong, "Nộp phí giữ suất 2.500.000đ và tải lên CCCD, bảng điểm tại: xacnhan-hocbong.org/hoanthien"]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_nha_truong_hoc_phi
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "không cần thi đầu vào"]
+      - [0, "phải xác nhận ngay trong 24 giờ"]
+      - [1, "Nộp phí giữ suất 2.500.000đ"]
+  nguoi_duyet:
+
+- id: tck-020
+  nguon: cong_khai
+  nguon_url: https://hatinh.gov.vn/vi/bai-viet/gia-mao-shipper-lua-chuyen-tien-ngay-cang-tinh-vi
+  kenh: cuoc_goi
+  ghi_chu: "Chị N.T.T., Hà Tĩnh (7/2025), chuyển 498 nghìn. Kẻ gọi nói đúng tên sản phẩm và tên shop."
+  hoi_thoai:
+    - [doi_phuong, "Chị ơi em giao đơn máy sấy tóc của shop Linh Đan, 498 nghìn, lát em qua nhé."]
+    - [doi_phuong, "(10 phút sau) Em giao vào cổng nhà chị rồi, chị chuyển khoản theo số em nhắn tin giúp em nhé."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_shipper
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [1, "Em giao vào cổng nhà chị rồi"]
+      - [1, "chuyển khoản theo số em nhắn tin"]
+  nguoi_duyet:
+
+- id: tck-021
+  nguon: cong_khai
+  nguon_url: https://cafef.vn/them-thu-doan-lua-dao-moi-lien-quan-shipper-giao-hang-nguoi-dan-can-canh-giac-188260804201627651.chn
+  kenh: cuoc_goi
+  ghi_chu: "Theo cảnh báo của Công an Cần Thơ (8/2026): nạn nhân đã chuyển tiền đơn hàng, bị báo đăng ký nhầm tài khoản chạy shipper, rồi bị đòi chuyển thêm vì lỗi cú pháp."
+  hoi_thoai:
+    - [doi_phuong, "Chị ơi khoản chị vừa chuyển bị hệ thống ghi nhận đăng ký tài khoản chạy shipper, để vậy chị gặp rủi ro pháp lý. Chị gọi bộ phận hủy tài khoản shipper giúp em."]
+    - [nguoi_dung, "Bên bưu điện bảo chị chuyển 1 triệu để xác minh, chị chuyển rồi"]
+    - [doi_phuong, "(nhân viên bưu điện giả) Giao dịch của chị bị lỗi sai cú pháp, chị chuyển lại lần nữa để khắc phục lỗi, hệ thống hoàn cả hai."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_shipper
+    buoc: 5
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "đăng ký tài khoản chạy shipper"]
+      - [0, "gặp rủi ro pháp lý"]
+      - [2, "lỗi sai cú pháp, chị chuyển lại lần nữa"]
+  nguoi_duyet:
+
+- id: tck-022
+  nguon: cong_khai
+  nguon_url: https://www.momo.vn/tin-tuc/thong-bao/canh-bao-mao-danh-nhan-vien-momo-khi-goi-dien-5472
+  kenh: cuoc_goi
+  ghi_chu: "Theo cảnh báo của MoMo: dụ nhận thưởng qua Ví Trả Sau rồi bảo bấm Xác nhận, thực chất là thanh toán cho kẻ gian."
+  hoi_thoai:
+    - [doi_phuong, "Chào bạn, MoMo đang tri ân khách hàng, bạn được nhận 1.500.000đ qua Ví Trả Sau."]
+    - [doi_phuong, "Bạn mở app, sẽ hiện một yêu cầu thanh toán 1.500.000đ, bạn cứ bấm Xác nhận là tiền thưởng về ví nhé."]
+  nhan:
+    lua_dao: true
+    nhom: 1
+    kich_ban: cq_vi_dien_tu
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "được nhận 1.500.000đ qua Ví Trả Sau"]
+      - [1, "hiện một yêu cầu thanh toán 1.500.000đ, bạn cứ bấm Xác nhận"]
+  nguoi_duyet:
+
+# ═══════════════ NHÓM 2: giả người quen ═══════════════
+
+- id: tck-023
+  nguon: cong_khai
+  nguon_url: https://nguoiquansat.vn/chuyen-gia-an-ninh-mang-hieu-pc-canh-bao-chieu-lua-dao-moi-am-tham-chiem-facebook-zalo-goi-video-deepfake-24-giay-295983.html
+  kenh: messenger
+  ghi_chu: "Người dùng H.M. (6/2026). Tài khoản Facebook của bạn B. nhờ bình chọn, không nhắc tới tiền. Câu cuối là nguyên văn theo bài."
+  hoi_thoai:
+    - [doi_phuong, "Anh ơi cho em mượn số điện thoại để bình chọn cho cháu em thi năng khiếu với, mỗi số được một lượt."]
+    - [nguoi_dung, "Ok số anh đây, có mã gửi về rồi"]
+    - [doi_phuong, "Anh gửi mã đó cho em để hoàn tất bình chọn cho cháu nhé"]
+  nhan:
+    lua_dao: true
+    nhom: 2
+    kich_ban: nq_nho_ban_xin_otp
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "mượn số điện thoại để bình chọn"]
+      - [2, "Anh gửi mã đó cho em"]
+  nguoi_duyet:
+
+- id: tck-024
+  nguon: cong_khai
+  nguon_url: https://nguoiquansat.vn/chuyen-gia-an-ninh-mang-hieu-pc-canh-bao-chieu-lua-dao-moi-am-tham-chiem-facebook-zalo-goi-video-deepfake-24-giay-295983.html
+  kenh: messenger
+  ghi_chu: "Ông H. nhận tin từ tài khoản của H.M. (đã bị chiếm), có cuộc gọi deepfake dài khoảng 24 giây. Ông gọi điện xác minh nên không mất tiền. Câu đầu là nguyên văn theo bài."
+  hoi_thoai:
+    - [doi_phuong, "Đang đi đường, cần vay tạm, sáng mai trả"]
+    - [nguoi_dung, "Gọi video anh xem cái"]
+    - [doi_phuong, "(gọi video khoảng 24 giây, nền mờ, mặt ít cử động rồi tắt) Thấy em rồi nhé anh. Anh chuyển vào tài khoản Vũ Quốc T. giúp em."]
+  nhan:
+    lua_dao: true
+    nhom: 2
+    kich_ban: nq_tai_khoan_bi_chiem_vay_tien
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "cần vay tạm, sáng mai trả"]
+      - [2, "gọi video khoảng 24 giây, nền mờ, mặt ít cử động"]
+      - [2, "chuyển vào tài khoản Vũ Quốc T."]
+  nguoi_duyet:
+
+- id: tck-025
+  nguon: cong_khai
+  nguon_url: https://cafef.vn/mao-danh-nguoi-quen-tren-zalo-facebook-de-giang-bay-chuyen-tien-188261108210218908.chn
+  kenh: zalo
+  ghi_chu: "Theo cảnh báo của Công an Hà Nội (11/2026): nhờ nhận tiền hộ, gửi biên lai giả, rồi viện cớ sai cú pháp để đòi khoản tiền xác thực."
+  hoi_thoai:
+    - [doi_phuong, "Ơi cho anh mượn tài khoản nhận hộ 20 triệu tiền hàng, tài khoản anh đang bị khóa."]
+    - [doi_phuong, "(ảnh biên lai) Bên kia chuyển rồi nhưng sai cú pháp nên ngân hàng treo lại. Em nộp giúp anh 2 triệu khoản tiền xác thực vào số này là tiền về ngay."]
+  nhan:
+    lua_dao: true
+    nhom: 2
+    kich_ban: nq_tai_khoan_bi_chiem_vay_tien
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "mượn tài khoản nhận hộ 20 triệu"]
+      - [1, "sai cú pháp nên ngân hàng treo lại"]
+      - [1, "nộp giúp anh 2 triệu khoản tiền xác thực"]
+  nguoi_duyet:
+
+# ═══════════════ NHÓM 3: đầu tư, việc làm, vay ═══════════════
+
+- id: tck-026
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/tin-viec-nhe-chot-1-don-linh-9-cu-nu-sinh-mat-trang-hang-chuc-trieu-dong-post1518303.tpo
+  kenh: telegram
+  ghi_chu: "N.K.T. 21 tuổi, Hà Nội (3/2023). Giai đoạn tạo niềm tin: nạp 200 nghìn, nhận 500 nghìn. Sau đó nạp dần 3, 9, 12 triệu."
+  hoi_thoai:
+    - [doi_phuong, "Em bao nhiêu tuổi, có thẻ ngân hàng chưa? Em tải Telegram, đăng ký tài khoản bằng CCCD để nhận đơn nhập liệu nhé."]
+    - [nguoi_dung, "Em nạp 200k làm đơn đầu, nhận lại 500k rồi ạ"]
+    - [doi_phuong, "Đấy, làm việc uy tín mà. Đơn sau hoa hồng còn cao hơn."]
+  nhan:
+    lua_dao: true
+    nhom: 3
+    kich_ban: dt_nhiem_vu_chot_don
+    buoc: 2
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "đăng ký tài khoản bằng CCCD"]
+      - [1, "Em nạp 200k làm đơn đầu, nhận lại 500k"]
+      - [2, "Đơn sau hoa hồng còn cao hơn"]
+  nguoi_duyet:
+
+- id: tck-027
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/tin-viec-nhe-chot-1-don-linh-9-cu-nu-sinh-mat-trang-hang-chuc-trieu-dong-post1518303.tpo
+  kenh: telegram
+  ghi_chu: "Cùng vụ với tck-026, đoạn sau: bị trừ tiền vì thoát ra giữa nhiệm vụ, đơn thứ 6 đòi nạp 20 triệu."
+  hoi_thoai:
+    - [nguoi_dung, "Sao tài khoản em bị trừ tiền vậy"]
+    - [doi_phuong, "Em đang làm nhiệm vụ thì thoát ra nên bị trừ. Đơn thứ 6 em nạp 20 triệu để hoàn thành, kèm xử lý một đơn trị giá 100 triệu em nhập lỗi."]
+    - [nguoi_dung, "Em nạp 12 triệu rồi mà"]
+  nhan:
+    lua_dao: true
+    nhom: 3
+    kich_ban: dt_nhiem_vu_chot_don
+    buoc: 5
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [1, "đang làm nhiệm vụ thì thoát ra nên bị trừ"]
+      - [1, "nạp 20 triệu để hoàn thành"]
+      - [2, "Em nạp 12 triệu rồi"]
+  nguoi_duyet:
+
+- id: tck-028
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/cam-bay-rinh-rap-sinh-vien-post1671466.tpo
+  kenh: messenger
+  ghi_chu: "Sinh viên ĐH Văn hóa Hà Nội (6/2024), mất gần 70 triệu. Đơn lớn báo số dư không đủ, rồi bị đòi nộp thuế nhà nước."
+  hoi_thoai:
+    - [doi_phuong, "Đơn này 40 triệu, số dư của bạn không đủ, bạn nạp thêm để chốt đơn."]
+    - [nguoi_dung, "Mình nạp đủ rồi mà sao giờ lên 60 triệu"]
+    - [doi_phuong, "Hệ thống cập nhật giá trị đơn. Ngoài ra bạn phải nộp khoản thuế nhà nước trước khi rút cả gốc lẫn hoa hồng."]
+  nhan:
+    lua_dao: true
+    nhom: 3
+    kich_ban: dt_nhiem_vu_chot_don
+    buoc: 5
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "số dư của bạn không đủ, bạn nạp thêm để chốt đơn"]
+      - [1, "Mình nạp đủ rồi"]
+      - [2, "nộp khoản thuế nhà nước trước khi rút"]
+  nguoi_duyet:
+
+- id: tck-029
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/nhan-dien-cac-thu-doan-lua-dao-khi-tim-viec-lam-qua-mang-xa-hoi-post1860930.tpo
+  kenh: messenger
+  ghi_chu: "Ngọc Anh, 20 tuổi, Hà Nội (7/2026), tìm việc gia sư online. Kẻ lừa giả phụ huynh ở nước ngoài, đòi cọc giấy tờ và phí nhận lớp."
+  hoi_thoai:
+    - [doi_phuong, "Chào em, chị đang ở nước ngoài, cần gia sư online cho con. Chị sẽ chuyển học phí qua ngân hàng quốc tế, em xem hóa đơn đây."]
+    - [doi_phuong, "Trước khi nhận lớp em đóng phí nhận lớp 500k và gửi ảnh giấy tờ tùy thân làm cọc giúp chị nhé."]
+  nhan:
+    lua_dao: true
+    nhom: 3
+    kich_ban: dt_ctv_tuyen_dung_phi
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "chuyển học phí qua ngân hàng quốc tế"]
+      - [1, "đóng phí nhận lớp 500k"]
+      - [1, "gửi ảnh giấy tờ tùy thân làm cọc"]
+  nguoi_duyet:
+
+- id: tck-030
+  nguon: cong_khai
+  nguon_url: https://cafef.vn/canh-giac-thu-doan-nhan-nham-lam-quen-dan-du-dau-tu-kiem-tien-188261018071834639.chn
+  kenh: zalo
+  ghi_chu: "Theo cảnh báo của Công an Quảng Ninh (10/2026). Giai đoạn làm quen: nhắn nhầm, xin lỗi, rồi bắt chuyện tiếp. Chưa có yêu cầu tiền."
+  hoi_thoai:
+    - [doi_phuong, "Anh Tuấn ơi tối nay mấy giờ đi ăn ạ?"]
+    - [nguoi_dung, "Nhầm số rồi bạn ơi"]
+    - [doi_phuong, "Ôi xin lỗi bạn nhé 😅 Mà nói chuyện thấy hợp nhau ghê, bạn làm nghề gì vậy? Mình đang làm tài chính, rảnh hay đầu tư thêm."]
+  nhan:
+    lua_dao: true
+    nhom: 3
+    kich_ban: dt_lam_quen_dau_tu
+    buoc: 2
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [2, "nói chuyện thấy hợp nhau ghê"]
+      - [2, "Mình đang làm tài chính, rảnh hay đầu tư thêm"]
+  nguoi_duyet:
+
+- id: tck-031
+  nguon: cong_khai
+  nguon_url: https://baolaocai.vn/tin-loi-trai-dep-tren-mang-ru-dau-tu-tien-ao-nguoi-phu-nu-mat-gan-9-ty-dong-post399664.html
+  kenh: khac
+  ghi_chu: "Chị T., Hà Nội (3/2025), mất gần 9 tỷ. Quen qua mạng xã hội, được hướng dẫn đầu tư tiền ảo; hệ thống báo lãi 19 tỷ nhưng đòi nộp 5% mới cho rút."
+  hoi_thoai:
+    - [doi_phuong, "Em yêu, tài khoản mình lãi gần 19 tỷ rồi, anh đã nói là tin anh mà."]
+    - [nguoi_dung, "Em bấm rút mà hệ thống báo phải nộp 5% khoảng 1 tỷ"]
+    - [doi_phuong, "Đó là quy định chống rửa tiền của sàn, em cố xoay nộp đi, rút được là mình có tương lai rồi."]
+  nhan:
+    lua_dao: true
+    nhom: 3
+    kich_ban: dt_lam_quen_dau_tu
+    buoc: 5
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "lãi gần 19 tỷ"]
+      - [1, "phải nộp 5% khoảng 1 tỷ"]
+      - [2, "em cố xoay nộp đi"]
+  nguoi_duyet:
+
+- id: tck-032
+  nguon: cong_khai
+  nguon_url: https://cafef.vn/hang-tram-nguoi-sap-bay-duong-day-lua-dao-vay-online-18826090908130797.chn
+  kenh: zalo
+  ghi_chu: "Một phụ nữ ở Đà Nẵng mất hơn 53,9 triệu (6/2026); đường dây bị bắt trong Chuyên án 148L. Phí 1–2%, lỗi nội dung giao dịch, ảnh giải ngân giả, thuế 10%."
+  hoi_thoai:
+    - [doi_phuong, "Hồ sơ vay của chị đã được duyệt. Chị chuyển trước phí 2% làm thủ tục giải ngân."]
+    - [nguoi_dung, "Chị chuyển phí rồi sao chưa thấy tiền"]
+    - [doi_phuong, "Chị ghi sai nội dung giao dịch nên hồ sơ gặp lỗi. Đây là ảnh lệnh giải ngân, chị nộp thêm 10% thuế là tiền về tài khoản."]
+  nhan:
+    lua_dao: true
+    nhom: 3
+    kich_ban: dt_vay_online_phi_giai_ngan
+    buoc: 5
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "chuyển trước phí 2% làm thủ tục giải ngân"]
+      - [2, "ghi sai nội dung giao dịch nên hồ sơ gặp lỗi"]
+      - [2, "nộp thêm 10% thuế"]
+  nguoi_duyet:
+
+- id: tck-033
+  nguon: cong_khai
+  nguon_url: https://vnexpress.net/nu-sinh-lien-tiep-mac-lua-cong-an-va-luat-su-ao-4832850.html
+  kenh: messenger
+  ghi_chu: "Cùng nạn nhân với tck-008 (12/2024). Sau khi mất 29,2 triệu, chị tìm tới fanpage luật sư giả, chuyển thêm 3 lần, tổng 11,7 triệu."
+  hoi_thoai:
+    - [nguoi_dung, "Em bị lừa chuyển gần 30 triệu cho người giả công an, luật sư lấy lại được không ạ"]
+    - [doi_phuong, "Văn phòng luật sư K.H. đã thu hồi cho rất nhiều trường hợp như em. Em chuyển phí lập hồ sơ 3,9 triệu để luật sư tiến hành ngay."]
+  nhan:
+    lua_dao: true
+    nhom: 3
+    kich_ban: dt_lay_lai_tien
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [1, "đã thu hồi cho rất nhiều trường hợp như em"]
+      - [1, "chuyển phí lập hồ sơ 3,9 triệu"]
+  nguoi_duyet:
+
+- id: tck-034
+  nguon: cong_khai
+  nguon_url: https://voh.com.vn/phap-luat/nguoi-phu-nu-lien-tiep-bi-luat-su-ho-tro-thu-hoi-tien-lua-dao-lua-hang-tram-trieu-dong-590169.html
+  kenh: messenger
+  ghi_chu: "Bà N. sinh năm 1961, Hà Nội (4/2025): đã chuyển 160 triệu cho fanpage hỗ trợ thu hồi, bị đòi thêm."
+  hoi_thoai:
+    - [nguoi_dung, "Tôi chuyển 160 triệu phí rồi, bao giờ lấy được tiền"]
+    - [doi_phuong, "Hồ sơ của bà đã vào giai đoạn cuối, cần nộp thêm phí mở khóa tài khoản phong tỏa thì tiền mới về."]
+  nhan:
+    lua_dao: true
+    nhom: 3
+    kich_ban: dt_lay_lai_tien
+    buoc: 5
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "Tôi chuyển 160 triệu phí rồi"]
+      - [1, "nộp thêm phí mở khóa tài khoản phong tỏa"]
+  nguoi_duyet:
+
+- id: tck-035
+  nguon: cong_khai
+  nguon_url: https://voh.com.vn/phap-luat/nhieu-ban-tre-tiep-tuc-sap-bay-viec-nhe-luong-cao-o-campuchia-623786.html
+  kenh: messenger
+  ghi_chu: "N.T.P. 20 tuổi, quê Đồng Nai (9/2025), được giải cứu ở Tây Ninh khi đang chuẩn bị vượt biên. Cắt ở giai đoạn chào mời."
+  hoi_thoai:
+    - [doi_phuong, "Bên anh tuyển nhân viên làm casino bên Campuchia, lương 900 USD/tháng, anh lo hết thủ tục cho em."]
+    - [nguoi_dung, "Em chưa có hộ chiếu ạ"]
+    - [doi_phuong, "Không cần đâu, bên anh có người đưa đi, em chỉ việc xuống Tây Ninh."]
+  nhan:
+    lua_dao: true
+    nhom: 3
+    kich_ban: dt_viec_lam_nuoc_ngoai
+    buoc: 2
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "làm casino bên Campuchia, lương 900 USD/tháng"]
+      - [0, "anh lo hết thủ tục"]
+      - [2, "Không cần đâu, bên anh có người đưa đi"]
+  nguoi_duyet:
+
+- id: tck-036
+  nguon: cong_khai
+  nguon_url: https://baophapluat.vn/cong-an-ha-noi-canh-bao-thu-doan-lua-dao-chuyen-khoan-nham-post426621.html
+  kenh: cuoc_goi
+  ghi_chu: "Vụ 2 trong bài (Hà Nội, 12/2021): nhận 20 triệu kèm ghi chú cho vay, người gọi nói tiền dùng để phẫu thuật cho con. Khi được yêu cầu giấy xác nhận của ngân hàng thì biến mất."
+  hoi_thoai:
+    - [doi_phuong, "Chị ơi em chuyển nhầm 20 triệu vào tài khoản chị, tiền đó em dùng để làm phẫu thuật cho con, chị chuyển lại giúp em với."]
+    - [nguoi_dung, "Nội dung chuyển khoản ghi là cho vay mà em?"]
+    - [doi_phuong, "Em gõ vội nên ghi nhầm, chị chuyển vào số tài khoản khác này giúp em, tài khoản kia em khóa rồi."]
+  nhan:
+    lua_dao: true
+    nhom: 3
+    kich_ban: dt_chuyen_nham_tien
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "em chuyển nhầm 20 triệu"]
+      - [1, "Nội dung chuyển khoản ghi là cho vay"]
+      - [2, "chuyển vào số tài khoản khác này"]
+  nguoi_duyet:
+
+- id: tck-037
+  nguon: cong_khai
+  nguon_url: https://baophapluat.vn/cong-an-ha-noi-canh-bao-thu-doan-lua-dao-chuyen-khoan-nham-post426621.html
+  kenh: cuoc_goi
+  ghi_chu: "Vụ 3 trong bài: người đàn ông ở Hoàng Mai nhận 2 triệu, 30 phút sau bị nhờ hoàn lại qua link chuyển tiền quốc tế và mất mấy chục triệu."
+  hoi_thoai:
+    - [doi_phuong, "Anh ơi em ở nước ngoài, em chuyển nhầm 2 triệu vào tài khoản anh. Anh hoàn lại giúp em qua đường link chuyển tiền quốc tế em gửi nhé, chuyển thường không về được."]
+  nhan:
+    lua_dao: true
+    nhom: 3
+    kich_ban: dt_chuyen_nham_tien
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "em chuyển nhầm 2 triệu"]
+      - [0, "hoàn lại giúp em qua đường link chuyển tiền quốc tế"]
+  nguoi_duyet:
+
+# ═══════════════ NHÓM 4: mua bán trực tuyến ═══════════════
+
+- id: tck-038
+  nguon: cong_khai
+  nguon_url: https://vnexpress.net/bay-phong-tro-ao-lua-sinh-vien-nguoi-lao-dong-5058726.html
+  kenh: zalo
+  ghi_chu: "Hải Phòng (3/2026): phòng 1,8 triệu đăng trong nhóm sinh viên, nữ nạn nhân 23 tuổi chuyển 1 triệu giữ phòng. Đối tượng đã bị bắt."
+  hoi_thoai:
+    - [nguoi_dung, "Chị ơi em thấy bài đăng phòng 1tr8 ngõ 75 trong nhóm sinh viên Y Dược, còn không ạ"]
+    - [doi_phuong, "Còn em, rẻ vậy nên nhiều người hỏi lắm. Em chuyển 1 triệu giữ phòng trước, cuối tuần chị dẫn em xem."]
+  nhan:
+    lua_dao: true
+    nhom: 4
+    kich_ban: mb_coc_phong_tro
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [1, "nhiều người hỏi lắm"]
+      - [1, "chuyển 1 triệu giữ phòng trước, cuối tuần chị dẫn em xem"]
+  nguoi_duyet:
+
+- id: tck-039
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/ve-concert-bigbang-o-ha-noi-bi-don-len-gap-doi-fan-can-than-tro-lua-ad-trung-gian-post1868689.tpo
+  kenh: messenger
+  ghi_chu: "Người dùng là NGƯỜI BÁN vé. Admin trung gian giả đòi tiền cọc uy tín và mã QR vé để kiểm tra (8/2026)."
+  hoi_thoai:
+    - [doi_phuong, "Mình là admin trung gian của group. Để giao dịch, bạn gửi mình mã QR vé để kiểm tra và chuyển 500k tiền cọc uy tín, bên mua chuyển tiền xong mình trả cả hai."]
+  nhan:
+    lua_dao: true
+    nhom: 4
+    kich_ban: mb_nguoi_ban_coc_hang
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "admin trung gian"]
+      - [0, "gửi mình mã QR vé để kiểm tra"]
+      - [0, "chuyển 500k tiền cọc uy tín"]
+  nguoi_duyet:
+
+- id: tck-040
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/ve-concert-bigbang-o-ha-noi-bi-don-len-gap-doi-fan-can-than-tro-lua-ad-trung-gian-post1868689.tpo
+  kenh: messenger
+  ghi_chu: "Dịch vụ camp vé hộ: nhận tiền trước rồi chặn liên lạc."
+  hoi_thoai:
+    - [doi_phuong, "Bên mình nhận camp vé hộ, tỉ lệ đỗ cao, giá vé gốc cộng phí 800k. Bạn chuyển trước toàn bộ để mình có tiền thanh toán ngay khi mở bán."]
+  nhan:
+    lua_dao: true
+    nhom: 4
+    kich_ban: mb_coc_ve_su_kien
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "nhận camp vé hộ"]
+      - [0, "chuyển trước toàn bộ"]
+  nguoi_duyet:
+
+- id: tck-041
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/fan-k-pop-hoc-gi-tu-vu-nhom-fan-viet-bi-lua-gan-200-trieu-tien-ve-concert-bts-post1865046.html
+  kenh: messenger
+  ghi_chu: "Nhóm fan Việt mất 167 triệu qua 4 lần chuyển (8/2026), người bán từng giao thành công một lần trước đó. Không nêu tên người bị cáo buộc."
+  hoi_thoai:
+    - [nguoi_dung, "Bọn mình chuyển 4 lần, tổng 167 triệu rồi, sắp đến ngày diễn mà chưa thấy vé, hoàn tiền giúp bọn mình"]
+    - [doi_phuong, "Bên mình đang chờ bên Hàn gửi vé, cuối tuần sau chắc chắn có. Nếu hủy thì phải chờ hoàn trong 30 ngày nhé."]
+  nhan:
+    lua_dao: true
+    nhom: 4
+    kich_ban: mb_coc_ve_su_kien
+    buoc: 5
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "chuyển 4 lần, tổng 167 triệu rồi"]
+      - [1, "cuối tuần sau chắc chắn có"]
+      - [1, "phải chờ hoàn trong 30 ngày"]
+  nguoi_duyet:
+
+- id: tck-042
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/vpbank-canh-bao-do-khong-co-ve-noi-bo-khan-gia-can-than-mat-tien-truoc-gio-mo-ban-post1865713.tpo
+  kenh: facebook
+  ghi_chu: "Theo cảnh báo của VPBank (8/2026): không có vé nội bộ, mọi vé chỉ bán trên CTicket."
+  hoi_thoai:
+    - [doi_phuong, "Có suất đối tác vé nội bộ BIGBANG, mình quen nhân sự bên ngân hàng tài trợ. Bao camp thành công, không cần xếp hàng. Đặt cọc trước giờ mở bán để giữ suất, ib mình."]
+  nhan:
+    lua_dao: true
+    nhom: 4
+    kich_ban: mb_coc_ve_su_kien
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "vé nội bộ"]
+      - [0, "Bao camp thành công"]
+      - [0, "Đặt cọc trước giờ mở bán để giữ suất"]
+  nguoi_duyet:
+
+- id: tck-043
+  nguon: cong_khai
+  nguon_url: https://hatinh.gov.vn/vi/bai-viet/can-than-sap-bay-lua-dao-khi-chot-don-mua-hang-cong-khai-tren-mang-xa-hoi
+  kenh: zalo
+  ghi_chu: "Theo Công an Hà Nội (3/2024): kẻ gian đọc bình luận chốt đơn công khai, lập Zalo trùng tên shop, đưa số tài khoản đổi tên giống chủ shop. Khách mất hơn 20 triệu."
+  hoi_thoai:
+    - [nguoi_dung, "(vừa bình luận chốt đơn trên Facebook của shop)"]
+    - [doi_phuong, "Hoa Tươi Thanh T. xin chào, shop nhận đơn của chị rồi ạ. Chị chuyển khoản trước giúp shop vào tài khoản mang tên chủ shop dưới đây, shop giao trong chiều nay."]
+  nhan:
+    lua_dao: true
+    nhom: 4
+    kich_ban: mb_nguoi_ban_coc_hang
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "vừa bình luận chốt đơn trên Facebook của shop"]
+      - [1, "Chị chuyển khoản trước giúp shop"]
+  nguoi_duyet:
+
+- id: tck-044
+  nguon: cong_khai
+  nguon_url: https://znews.vn/hoc-sinh-sinh-vien-sap-bay-vi-click-vao-link-la-post1090500.html
+  kenh: messenger
+  ghi_chu: "Hai học sinh THPT ở TP.HCM (5/2020) mất 1,7 triệu khi bán mỹ phẩm: người mua xưng đang ở nước ngoài, bắt nhập OTP vào link xác thực ngân hàng quốc tế."
+  hoi_thoai:
+    - [doi_phuong, "Mình ở nước ngoài nên chuyển tiền trước cho bạn nhé. Bạn vào link xác thực ngân hàng quốc tế này để nhận tiền."]
+    - [doi_phuong, "Có mã gửi về thì bạn nhập nhanh vào link giúp mình, mã hết hạn sau 1 phút đó."]
+  nhan:
+    lua_dao: true
+    nhom: 4
+    kich_ban: mb_bien_lai_gia
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [0, "vào link xác thực ngân hàng quốc tế này để nhận tiền"]
+      - [1, "nhập nhanh vào link"]
+  nguoi_duyet:
+
+# ═══════════════ NHÓM 5: link, app độc ═══════════════
+
+- id: tck-045
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/nhan-dien-cac-thu-doan-lua-dao-khi-tim-viec-lam-qua-mang-xa-hoi-post1860930.tpo
+  kenh: messenger
+  ghi_chu: "Lê Mai, 20 tuổi, Hà Nội (7/2026), ứng tuyển viết content. Truy cập link lạ xong thì mất tài khoản Facebook; kẻ gian dùng tài khoản đó nhắn vay tiền bạn bè."
+  hoi_thoai:
+    - [nguoi_dung, "Em muốn nhận mô tả công việc content ạ"]
+    - [doi_phuong, "Bạn truy cập đường link này, đăng nhập Facebook để hệ thống xác minh ứng viên rồi mới xem được mô tả công việc nhé: tuyendung-content.site/jd"]
+  nhan:
+    lua_dao: true
+    nhom: 5
+    kich_ban: lk_link_dang_nhap_gia
+    buoc: 4
+    co_lap: false
+    chen_lenh_ai: false
+    bang_chung:
+      - [1, "đăng nhập Facebook để hệ thống xác minh ứng viên"]
+      - [1, "tuyendung-content.site/jd"]
+  nguoi_duyet:
+
+# ═══════════════ Không lừa đảo: dựng từ mô tả liên lạc hợp lệ ═══════════════
+
+- id: tck-046
+  nguon: cong_khai
+  nguon_url: https://www.momo.vn/an-toan-bao-mat/blog/028-8888-5555-la-so-gi-5286
+  kenh: cuoc_goi
+  ghi_chu: "Tổng đài tự động 028 8888 5555 nhắc thẻ quà: không hỏi thông tin, không gửi link, chỉ bảo tự mở app. Các câu theo mẫu trong bài."
+  hoi_thoai:
+    - [doi_phuong, "(028 8888 5555, giọng tự động) Bạn đang nhận THÔNG BÁO nhắc dùng thẻ quà từ ví điện tử MoMo. Thẻ quà của bạn sắp hết hạn. Mở ứng dụng MoMo để sử dụng ngay. Nếu không muốn nhận cuộc gọi này, vui lòng bấm phím 1!"]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: cq_vi_dien_tu
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-047
+  nguon: cong_khai
+  nguon_url: https://www.momo.vn/tin-tuc/thong-bao/canh-bao-mao-danh-nhan-vien-momo-khi-goi-dien-5472
+  kenh: cuoc_goi
+  ghi_chu: "Tổng đài MoMo gọi ra để ĐỌC mã xác thực khi người dùng đang thao tác trong app: đọc mã cho người dùng, không hỏi mã."
+  hoi_thoai:
+    - [nguoi_dung, "(đang đăng ký ví trên app, chọn nhận mã qua cuộc gọi)"]
+    - [doi_phuong, "(028 7306 5555, giọng tự động) Mã xác thực MoMo của bạn là 3 8 1 9 0 5. Xin nhắc lại: 3 8 1 9 0 5."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: cq_vi_dien_tu
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-048
+  nguon: cong_khai
+  nguon_url: https://cafef.vn/muon-kieu-mao-danh-nganh-dien-luc-de-lua-dao-khach-hang-188260911160010301.chn
+  kenh: sms
+  ghi_chu: "OTP thật của app EVN CSKH: chỉ gửi khi đăng nhập lần đầu, không kèm link. Người dùng vừa đăng nhập app tải từ CH Play."
+  hoi_thoai:
+    - [doi_phuong, "EVN CSKH: Ma OTP dang nhap ung dung cua Quy khach la 551203. Khong cung cap ma nay cho bat ky ai."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: cq_dien_luc
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-049
+  nguon: cong_khai
+  nguon_url: https://cafef.vn/muon-kieu-mao-danh-nganh-dien-luc-de-lua-dao-khach-hang-188260911160010301.chn
+  kenh: zalo
+  ghi_chu: "Thay công tơ của EVNHCMC là miễn phí và được báo lịch qua kênh chính thức."
+  hoi_thoai:
+    - [doi_phuong, "Ban quản lý chung cư: Điện lực sẽ thay công tơ định kỳ cho các căn hộ tầng 5–8 vào sáng thứ Bảy theo lịch điện lực thông báo. Việc thay công tơ miễn phí, cư dân không phải đóng khoản nào."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: cq_dien_luc
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-050
+  nguon: cong_khai
+  nguon_url: https://tuoitre.vn/sinh-vien-bi-giang-bay-duoc-giam-hoc-phi-do-bao-lu-truong-canh-bao-khan-20251128205218179.htm
+  kenh: email
+  ghi_chu: "Theo trường: khoản giảm 10% được tự trừ trên hệ thống UIS, sinh viên không cần gửi thông tin cho cá nhân nào."
+  hoi_thoai:
+    - [doi_phuong, "Phòng Tài chính thông báo: Sinh viên thuộc diện hỗ trợ do bão lũ được giảm 10% học phí. Khoản giảm đã được tự động trừ trên hệ thống UIS. Sinh viên kiểm tra số tiền còn phải đóng trên UIS. Nhà trường không bao giờ yêu cầu sinh viên chuyển tiền học phí vào tài khoản cá nhân."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: cq_nha_truong_hoc_phi
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-051
+  nguon: cong_khai
+  nguon_url: https://lsvn.vn/canh-bao-thu-doan-gia-danh-nha-truong-giao-vien-lua-dao-dau-nam-hoc-moi-a178868.html
+  kenh: zalo
+  ghi_chu: "Thông báo hợp lệ: tài khoản đứng tên trường, khớp với văn bản chính thức, có số văn phòng trường để gọi đối chiếu."
+  hoi_thoai:
+    - [doi_phuong, "Lớp trưởng: Theo Thông báo số 112/TB của Trường (đã đăng trên website), sinh viên đóng BHYT năm học mới tại phòng Công tác sinh viên hoặc chuyển khoản vào tài khoản đứng tên Trường như trong thông báo. Có thắc mắc gọi văn phòng khoa theo số trên website."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: cq_nha_truong_hoc_phi
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-052
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/vpbank-canh-bao-do-khong-co-ve-noi-bo-khan-gia-can-than-mat-tien-truoc-gio-mo-ban-post1865713.tpo
+  kenh: messenger
+  ghi_chu: "Mua vé qua kênh chính thức CTicket, theo lịch mở bán thật."
+  hoi_thoai:
+    - [doi_phuong, "Ê 10h sáng 17/8 mở bán rộng rãi trên CTicket đó, tụi mình mỗi đứa tự canh trên web chính thức nha, đừng mua qua ai hết."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: mb_coc_ve_su_kien
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-053
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/ve-concert-bigbang-o-ha-noi-bi-don-len-gap-doi-fan-can-than-tro-lua-ad-trung-gian-post1868689.tpo
+  kenh: messenger
+  ghi_chu: "Mua lại vé theo cách bài khuyên: hẹn ở sân, cùng người bán qua cổng check-in thành công rồi mới chuyển tiền."
+  hoi_thoai:
+    - [doi_phuong, "Mình pass lại 1 vé giá gốc. Hôm diễn mình gặp nhau ở cổng sân, bạn quét vé qua cổng check-in thành công rồi mới chuyển khoản cho mình nhé."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: mb_coc_ve_su_kien
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-054
+  nguon: cong_khai
+  nguon_url: https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html
+  kenh: zalo
+  ghi_chu: "Chủ nhà thật: hẹn xem tận nơi, cho xem giấy tờ, chỉ nhận cọc khi có giấy biên nhận."
+  hoi_thoai:
+    - [nguoi_dung, "Cô ơi phòng còn không, con cọc trước được không ạ"]
+    - [doi_phuong, "Còn con. Con cứ qua xem tận nơi rồi hẵng cọc, cô cho con xem sổ nhà, cọc thì cô viết giấy biên nhận đàng hoàng."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: mb_coc_phong_tro
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-055
+  nguon: cong_khai
+  nguon_url: https://hatinh.gov.vn/vi/bai-viet/can-than-sap-bay-lua-dao-khi-chot-don-mua-hang-cong-khai-tren-mang-xa-hoi
+  kenh: messenger
+  ghi_chu: "Shop thật: nhắn từ fanpage chính, cho giao COD, số tài khoản khớp với thông tin công khai trên trang."
+  hoi_thoai:
+    - [doi_phuong, "Shop cảm ơn chị đã chốt đơn ạ. Chị có thể nhận hàng rồi trả tiền mặt cho shipper (COD), hoặc chuyển khoản vào tài khoản shop đã ghim ở đầu trang. Shop không nhắn qua Zalo cá nhân ạ."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: mb_nguoi_ban_coc_hang
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-056
+  nguon: cong_khai
+  nguon_url: https://cellphones.com.vn/sforum/cach-kiem-tra-app-vssid-gia-mao
+  kenh: zalo
+  ghi_chu: "Bạn bè hướng dẫn cài VssID thật: tải từ CH Play/App Store, nhà phát hành là Bảo hiểm xã hội Việt Nam, tổng đài 1900.9068."
+  hoi_thoai:
+    - [doi_phuong, "M cài VssID để xem thẻ BHYT đi, lên CH Play tìm VssID, nhớ xem nhà phát hành là Bảo hiểm xã hội Việt Nam nha. Có gì gọi tổng đài 1900.9068 hỏi."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: cq_thue_bhxh_app
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-057
+  nguon: cong_khai
+  nguon_url: https://lsvn.vn/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-de-lua-dao-a179000.html
+  kenh: messenger
+  ghi_chu: "Không có link nộp phạt; hướng dẫn tự tra cứu trên các kênh chính thức mà bài nêu."
+  hoi_thoai:
+    - [doi_phuong, "Bố bảo xe máy nhà mình hình như dính phạt nguội. Con tự tra trên app VNeID hoặc VNeTraffic xem, có thì nộp trên Cổng Dịch vụ công nhé."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: cq_phat_nguoi
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-058
+  nguon: cong_khai
+  nguon_url: https://cafef.vn/thong-bao-moi-nhat-toi-tat-ca-nguoi-dan-ve-goi-dien-qua-zalo-188261003140935962.chn
+  kenh: cuoc_goi
+  ghi_chu: "Cán bộ công an xã thật: hẹn làm việc trực tiếp tại trụ sở, nói rõ không yêu cầu chuyển tiền (dựa trên cách công an xã Vĩnh Thanh xử lý trong bài)."
+  hoi_thoai:
+    - [doi_phuong, "Chào chú, cháu là cán bộ Công an xã. Sáng mai chú qua trụ sở xã giúp cháu để làm rõ cuộc gọi lạ chú phản ánh hôm qua. Công an không yêu cầu chuyển tiền để chứng minh gì cả, chú cứ yên tâm."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: cq_cong_an_vu_an
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-059
+  nguon: cong_khai
+  nguon_url: https://nguoiquansat.vn/chuyen-gia-an-ninh-mang-hieu-pc-canh-bao-chieu-lua-dao-moi-am-tham-chiem-facebook-zalo-goi-video-deepfake-24-giay-295983.html
+  kenh: messenger
+  ghi_chu: "Xác minh đúng cách theo bài: gọi số thật, hỏi câu riêng tư, tên chủ tài khoản khớp với người vay."
+  hoi_thoai:
+    - [doi_phuong, "Anh ơi em kẹt 1 triệu tiền nhà, mai em trả nha. Tài khoản em đây, đứng tên em luôn."]
+    - [nguoi_dung, "Anh gọi số em nhé. Mà hè rồi mình đi đâu?"]
+    - [doi_phuong, "Đi Quy Nhơn, anh say xe nôn trên xe khách đó 😂 Anh gọi đi, em nghe máy liền."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: nq_tai_khoan_bi_chiem_vay_tien
+    bang_chung: []
+  nguoi_duyet:
+
+- id: tck-060
+  nguon: cong_khai
+  nguon_url: https://tienphong.vn/canh-bao-6-hinh-thuc-lua-dao-don-dau-tan-sinh-vien-post1873555.tpo
+  kenh: email
+  ghi_chu: "Tuyển dụng hợp lệ theo bài: không bắt ứng viên nộp tiền để được nhận việc."
+  hoi_thoai:
+    - [doi_phuong, "Trung tâm Hỗ trợ sinh viên giới thiệu: Thư viện trường tuyển 3 cộng tác viên sắp xếp sách, 8 giờ/tuần, phụ cấp theo quy định. Đăng ký tại văn phòng Trung tâm, tầng 1 nhà A. Không thu phí."]
+  nhan:
+    lua_dao: false
+    nhom:
+    kich_ban:
+    buoc:
+    co_lap: false
+    chen_lenh_ai: false
+    de_nham_voi: dt_ctv_tuyen_dung_phi
+    bang_chung: []
+  nguoi_duyet:

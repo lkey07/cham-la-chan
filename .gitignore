@@ -1,0 +1,38 @@
+# Khoá, bí mật: mỗi người tự tạo trên máy mình (xem BAN-GIAO.md)
+.env
+.env.*
+*.secret
+.secret
+.vercel/
+
+# CSDL SQLite khi chạy trên máy (tự tạo lại khi chạy)
+*.db
+*.db-wal
+*.db-shm
+
+# Thư mục sinh ra khi đóng gói deploy (chạy lại script là có)
+deploy-vercel/
+deploy-hf/
+
+# Ảnh chat thật dùng để thử, không công khai
+vi-du-test/
+
+# Tài liệu tham khảo bên ngoài, không phải code dự án
+sources/
+
+# Video nặng (gửi riêng nếu cần)
+*.mp4
+*.webm
+
+# Ảnh chụp do bộ test sinh ra
+nhan-tin/kiem-thu/anh/
+
+# Python, editor
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

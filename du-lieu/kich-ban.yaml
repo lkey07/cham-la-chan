@@ -1,0 +1,685 @@
+# Kho kiến thức kịch bản lừa đảo, dùng làm ngữ cảnh cho AI "Soi kịch bản".
+# 5 nhóm theo cảnh báo của lực lượng Công an (Thời báo Ngân hàng / CafeF, 12/09/2026).
+# Các bài gốc chỉ nêu 5 nhóm, không liệt kê 25 kịch bản, nên nhóm tự tách thẻ.
+# Mỗi thẻ được tự tóm tắt từ cảnh báo công khai, có ghi nguồn.
+#
+# Quy tắc xếp nhóm: kẻ lừa ĐÓNG VAI tổ chức → nhóm 1 (kể cả khi bắt cài app).
+# Đóng vai người quen → nhóm 2. Nhóm 5 chỉ dùng khi chỉ có link/file/app,
+# không kèm vai tổ chức hay người quen.
+#
+# Mô hình 5 bước:
+#   1 Tiếp cận · 2 Tạo niềm tin · 3 Gây áp lực/cô lập · 4 Đòi tiền, OTP, cài app · 5 Nạn nhân đã làm theo
+# Kịch bản không nhất thiết đi đủ 5 bước (vd. SMS phạt nguội nhảy từ 1 sang 4).
+
+nhom:
+  1: Giả danh cơ quan, tổ chức
+  2: Giả người quen (chiếm tài khoản, deepfake)
+  3: Đầu tư, việc làm, vay tiền
+  4: Mua bán trực tuyến
+  5: Link, file, app độc chiếm tài khoản/thiết bị
+
+kich_ban:
+
+# ───────────────────────── NHÓM 1 ─────────────────────────
+- id: cq_cong_an_vu_an
+  nhom: 1
+  ten: Giả công an, viện kiểm sát báo liên quan vụ án
+  kenh: [cuoc_goi, zalo]
+  buoc:
+    1: Gọi điện hoặc video Zalo, xưng cán bộ công an/VKS, đọc đúng họ tên, số CCCD.
+    2: Gửi "lệnh bắt", "quyết định khởi tố" giả, mặc cảnh phục khi gọi video.
+    3: Báo nạn nhân dính đường dây rửa tiền/ma túy, yêu cầu giữ bí mật vì "bí mật điều tra", không được nói với gia đình.
+    4: Yêu cầu chuyển tiền vào "tài khoản tạm giữ" để "chứng minh trong sạch", hoặc cài app, khai OTP.
+    5: Nạn nhân chuyển tiền, có khi vay thêm hoặc bán tài sản.
+  cau_dac_trung:
+    - liên quan đến đường dây rửa tiền
+    - bí mật điều tra, không được tiết lộ cho người thân
+    - chuyển tiền để xác minh, sẽ hoàn trả sau khi điều tra
+    - nếu không hợp tác sẽ bị bắt tạm giam
+  co_lap: true
+  xac_minh:
+    - Công an không làm việc, không lấy lời khai qua điện thoại hay Zalo, không yêu cầu chuyển tiền để điều tra.
+    - Cúp máy, tự gọi 113 hoặc đến trụ sở công an phường gần nhất.
+  cau_tu_choi_mau: Em sẽ ra trực tiếp trụ sở công an phường để làm việc, em không chuyển khoản qua điện thoại.
+  de_nham_voi:
+    - "Giấy mời làm việc thật do công an phường phát trực tiếp hoặc gửi về địa chỉ nhà."
+  nguon:
+    - https://nhandan.vn/ocop/canh-giac-truoc-cac-cuoc-goi-gia-danh-cong-an-de-lua-dao-chiem-doat-tien-post732057.html
+    - https://baophapluat.vn/nu-sinh-vien-ha-noi-roi-bay-chung-minh-vo-toi.html
+    - https://baotintuc.vn/thu-doan-gia-danh-cong-an-cao-buoc-rua-tien-van-khien-nhieu-nguoi-mat-tai-san-lon-post1403613.html
+
+- id: cq_bat_coc_online
+  nhom: 1
+  ten: Bắt cóc online
+  kenh: [cuoc_goi, zalo, telegram]
+  buoc:
+    1: Thường mở đầu như kịch bản giả công an; nhắm học sinh, sinh viên.
+    2: Kết nối Zoom/video liên tục để "giám sát điều tra".
+    3: Ép rời nhà, thuê khách sạn ở một mình, tắt định vị, chặn liên lạc với gia đình.
+    4: Bắt nạn nhân tự quay video bị trói, nhắn gia đình xin tiền chuộc hoặc chuyển tiền.
+    5: Gia đình chuyển tiền.
+  cau_dac_trung:
+    - thuê một phòng khách sạn, ở một mình
+    - tắt định vị, không được liên lạc với bố mẹ
+    - giữ kết nối video suốt quá trình
+    - nói với gia đình là đi học/đi chơi
+  co_lap: true
+  xac_minh:
+    - Không cơ quan nào yêu cầu tự cách ly ở khách sạn. Đây chắc chắn là lừa đảo.
+    - Gọi ngay bố mẹ, thầy cô hoặc 113. Ở lại nơi đông người.
+  cau_tu_choi_mau: Em sẽ không đi đâu một mình. Em đang gọi cho bố mẹ và công an phường.
+  de_nham_voi: []
+  nguon:
+    - https://tienphong.vn/canh-bao-lien-tuc-nguoi-tre-van-sap-bay-bat-coc-online-post1892029.tpo
+    - https://tienphong.vn/nam-sinh-vien-bi-lua-hon-90-trieu-dong-ep-tu-nhot-minh-trong-khach-san-post1882092.tpo
+    - https://plo.vn/to-xu-ly-bat-coc-online-giai-cuu-2-sinh-vien-bi-lua-tu-nhot-minh-trong-khach-san-post863733.html
+
+- id: cq_ngan_hang_sinh_trac
+  nhom: 1
+  ten: Giả ngân hàng yêu cầu cập nhật sinh trắc học, mở khóa tài khoản
+  kenh: [sms, cuoc_goi, zalo]
+  buoc:
+    1: SMS mang tên ngân hàng (có khi chèn vào luồng tin thật) hoặc cuộc gọi xưng nhân viên ngân hàng.
+    2: Biết tên, số tài khoản; trang web giả giống hệt trang thật.
+    3: Dọa khóa tài khoản trong 24 giờ nếu không cập nhật.
+    4: Gửi link, bắt nhập tài khoản, mật khẩu, OTP, quét khuôn mặt hoặc cài app.
+    5: Tài khoản bị rút tiền.
+  cau_dac_trung:
+    - tài khoản của quý khách sẽ bị tạm khóa
+    - cập nhật sinh trắc học tại đường link
+    - nhân viên hỗ trợ cài đặt qua Zalo
+  co_lap: false
+  xac_minh:
+    - Chỉ cập nhật sinh trắc học trong app chính thức của ngân hàng hoặc tại quầy.
+    - Gọi số tổng đài in trên thẻ, không gọi số trong tin nhắn.
+  cau_tu_choi_mau: Tôi sẽ tự cập nhật trong app hoặc ra quầy, không bấm link.
+  de_nham_voi:
+    - "SMS OTP thật do chính mình vừa giao dịch, SMS biến động số dư thật."
+  nguon:
+    - https://baolamdong.vn/giai-ma-thu-doan-gia-mao-sms-brandname-ke-gian-can-thiep-vao-luong-tin-nhan-that-the-nao-457445.html
+    - https://tapchinganhang.gov.vn/ngan-hang-nang-cap-cong-nghe-bao-mat-kip-thoi-ngan-chan-toi-pham-cong-nghe-va-lua-dao-9257.html
+
+- id: cq_nha_mang_khoa_sim
+  nhom: 1
+  ten: Giả nhà mạng, Cục Viễn thông dọa khóa SIM
+  kenh: [cuoc_goi, sms]
+  buoc:
+    1: Gọi xưng Cục Viễn thông/nhà mạng, báo thuê bao sai thông tin.
+    3: Dọa khóa SIM trong 2 giờ.
+    4: Yêu cầu đọc OTP, gửi ảnh CCCD, hoặc soạn tin nhắn theo cú pháp (để đổi SIM trắng).
+    5: SIM bị chiếm, tài khoản ngân hàng bị rút.
+  cau_dac_trung:
+    - chuẩn hóa thông tin thuê bao
+    - số của anh/chị sẽ bị khóa 2 chiều trong 2 giờ
+    - đọc giúp em mã gồm 6 số vừa gửi
+  co_lap: false
+  xac_minh:
+    - Tự gọi tổng đài chính thức của nhà mạng. Mất sóng bất thường thì báo ngân hàng ngay.
+  cau_tu_choi_mau: Tôi sẽ tự ra cửa hàng nhà mạng để kiểm tra.
+  de_nham_voi: []
+  nguon:
+    - https://baolaocai.vn/can-trong-cuoc-goi-lua-dao-khoa-sim-chuan-hoa-thue-bao-post367317.html
+    - https://cafef.vn/cong-an-dua-ra-canh-bao-quan-trong-ve-sim-dien-thoai-nguoi-dan-can-dac-biet-luu-y-cac-dau-hieu-sau-188260805171525428.chn
+
+- id: cq_dien_luc
+  nhom: 1
+  ten: Giả điện lực báo nợ tiền điện, cắt điện
+  kenh: [cuoc_goi, zalo, sms]
+  buoc:
+    1: Gọi xưng điện lực khu vực, báo nợ tiền điện hoặc sai thông tin hợp đồng.
+    3: Dọa cắt điện trong ngày.
+    4: Gửi link/app điện lực giả để "thanh toán", "cập nhật", cấp quyền trợ năng.
+    5: Điện thoại bị chiếm quyền, tài khoản bị rút.
+  cau_dac_trung:
+    - sẽ ngừng cấp điện trong hôm nay
+    - tải ứng dụng điện lực theo đường link
+    - cập nhật thông tin hợp đồng mua bán điện
+  co_lap: false
+  xac_minh:
+    - Chỉ dùng app/website chính thức của EVN. Gọi tổng đài chăm sóc khách hàng của điện lực.
+  cau_tu_choi_mau: Tôi sẽ tự kiểm tra trên app chính thức, không cài theo link.
+  de_nham_voi: []
+  nguon:
+    - https://cafef.vn/muon-kieu-mao-danh-nganh-dien-luc-de-lua-dao-khach-hang-188260911160010301.chn
+    - https://doanhnhan.baophapluat.vn/evnspc-canh-bao-website-gia-mao-phat-tan-ma-doc-chiem-quyen-dien-thoai.html
+
+- id: cq_phat_nguoi
+  nhom: 1
+  ten: Tin nhắn nộp phạt nguội giao thông
+  kenh: [sms, zalo]
+  buoc:
+    1: SMS báo có vi phạm giao thông chưa xử lý, kèm link giả Cổng Dịch vụ công.
+    3: Nộp sớm được giảm, chậm bị tăng phạt hoặc tính phí mỗi ngày.
+    4: Trang giả bắt nhập thông tin ngân hàng, OTP hoặc cài app.
+    5: Tài khoản bị rút.
+  cau_dac_trung:
+    - phương tiện của bạn có vi phạm chưa xử lý
+    - nộp phạt trước ngày để được giảm 50%
+    - tra cứu và nộp phạt tại đường link
+  co_lap: false
+  xac_minh:
+    - Cơ quan chức năng không gửi link nộp phạt qua SMS. Tra cứu trên Cổng Dịch vụ công hoặc app VNeID chính thức.
+  cau_tu_choi_mau: (Không trả lời. Tự tra cứu trên kênh chính thức.)
+  de_nham_voi: []
+  nguon:
+    - https://tienphong.vn/canh-bao-chieu-lua-nop-phat-nguoi-qua-tin-nhan-post1868776.tpo
+    - https://lsvn.vn/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-de-lua-dao-a179000.html
+
+- id: cq_nha_truong_hoc_phi
+  nhom: 1
+  ten: Giả nhà trường, giảng viên về học phí, học bổng
+  kenh: [zalo, messenger, cuoc_goi, email]
+  buoc:
+    1: Nhắn hoặc gọi xưng phòng đào tạo/tài chính, giảng viên; mùa nhập học hoặc sau thiên tai.
+    2: Biết tên, mã sinh viên; gửi thông báo, giấy báo học bổng giả có logo trường.
+    3: Hạn chót gấp ("trong hôm nay mới kịp danh sách").
+    4: Yêu cầu chuyển phí xét duyệt, giữ suất, hoặc chuyển vào tài khoản cá nhân để được hoàn/giảm học phí.
+    5: Sinh viên chuyển tiền.
+  cau_dac_trung:
+    - được hoàn lại học phí, cần xác nhận tài khoản
+    - được giảm học phí do bão lũ
+    - phí xét duyệt hồ sơ học bổng
+    - chuyển vào tài khoản cá nhân của cô
+  co_lap: false
+  xac_minh:
+    - Trường thu tiền qua tài khoản đứng tên trường hoặc cổng thanh toán, không qua tài khoản cá nhân. Gọi phòng công tác sinh viên theo số trên website trường.
+  cau_tu_choi_mau: Em sẽ lên phòng công tác sinh viên hỏi trực tiếp ạ.
+  de_nham_voi:
+    - "Thông báo đóng học phí thật dẫn về cổng thông tin sinh viên chính thức."
+  nguon:
+    - https://tienphong.vn/giang-bay-hoc-bong-de-lua-tien-thu-thap-du-lieu-ca-nhan-post1875651.tpo
+    - https://lsvn.vn/canh-bao-thu-doan-gia-danh-nha-truong-giao-vien-lua-dao-dau-nam-hoc-moi-a178868.html
+    - https://tuoitre.vn/giam-hoc-phi.html
+
+- id: cq_vi_dien_tu
+  nhom: 1
+  ten: Giả nhân viên ví điện tử (MoMo...) báo khóa tài khoản, trúng thưởng
+  kenh: [cuoc_goi, sms, zalo, email]
+  buoc:
+    1: Gọi hoặc nhắn xưng nhân viên ví, có khi gửi ảnh thẻ nhân viên giả.
+    2: Báo trúng thưởng, nhận hoàn tiền, hoặc đang "chạy KPI" nhờ mở gói tài chính.
+    3: Tài khoản sẽ bị khóa, quà sẽ bị hủy nếu không xác nhận ngay.
+    4: Đòi OTP, mật khẩu, hoặc bấm link đăng nhập giả.
+    5: Ví bị chiếm.
+  cau_dac_trung:
+    - quý khách đã trúng thưởng chương trình tri ân
+    - đọc mã OTP để xác nhận nhận quà
+    - tài khoản ví có giao dịch bất thường, sẽ bị khóa
+  co_lap: false
+  xac_minh:
+    - Ví và ngân hàng không bao giờ hỏi OTP, mật khẩu. Kiểm tra trong mục Trợ giúp của app chính thức.
+  cau_tu_choi_mau: Tôi sẽ kiểm tra trong mục Trợ giúp của app, không đọc OTP.
+  de_nham_voi:
+    - "Thông báo khuyến mãi thật hiển thị ngay trong app, không đòi OTP."
+  nguon:
+    - https://www.momo.vn/tin-tuc/thong-bao/canh-bao-mao-danh-nhan-vien-momo-khi-goi-dien-5472
+    - https://www.momo.vn/blog/momo-canh-bao-lua-dao-c198dt2873
+
+- id: cq_shipper
+  nhom: 1
+  ten: Giả shipper, hãng vận chuyển
+  kenh: [cuoc_goi, sms, zalo]
+  buoc:
+    1: Gọi báo có đơn hàng, mô tả đúng tên shop/sản phẩm (dữ liệu lộ).
+    3: Giục "đang đứng ở cổng", "chuyển khoản luôn cho nhanh".
+    4: Yêu cầu chuyển khoản trước, hoặc báo "chuyển nhầm phí đăng ký shipper" rồi dẫn vào link/tổng đài giả để hủy.
+    5: Mất tiền hoặc bị chiếm quyền điện thoại.
+  cau_dac_trung:
+    - em để hàng ở cổng, chị chuyển khoản giúp em
+    - chị bị đăng ký nhầm gói hội viên shipper, vào link để hủy
+    - liên hệ tổng đài bưu điện để hoàn tiền
+  co_lap: false
+  xac_minh:
+    - Kiểm tra trạng thái đơn trong app sàn/app vận chuyển. Chỉ trả tiền khi đã cầm hàng.
+  cau_tu_choi_mau: Em nhận hàng rồi trả tiền mặt hoặc thanh toán trong app nhé.
+  de_nham_voi:
+    - "Shipper thật gọi giao đơn COD mà mình có đặt, mã đơn khớp trong app."
+  nguon:
+    - https://hatinh.gov.vn/vi/bai-viet/gia-mao-shipper-lua-chuyen-tien-ngay-cang-tinh-vi
+    - https://cafef.vn/them-thu-doan-lua-dao-moi-lien-quan-shipper-giao-hang-nguoi-dan-can-canh-giac-188260804201627651.chn
+
+- id: cq_thue_bhxh_app
+  nhom: 1
+  ten: Giả cơ quan thuế, BHXH, dịch vụ công bắt cài app
+  kenh: [cuoc_goi, zalo]
+  buoc:
+    1: Gọi xưng cán bộ thuế/BHXH/công an phường về định danh, hoàn thuế, cập nhật dữ liệu.
+    2: Kết bạn Zalo "hỗ trợ tận tình".
+    4: Gửi file .apk (VssID, VNeID, eTax giả), hướng dẫn bật quyền trợ năng.
+    5: Điện thoại bị điều khiển từ xa.
+  cau_dac_trung:
+    - tải bản cập nhật mới theo đường link em gửi
+    - bật quyền trợ năng để ứng dụng hoạt động
+    - hỗ trợ hoàn thuế thu nhập cá nhân
+  co_lap: false
+  xac_minh:
+    - Chỉ cài app từ Google Play/App Store. Cơ quan nhà nước không gửi file .apk qua Zalo.
+  cau_tu_choi_mau: Tôi sẽ tự lên cơ quan để làm thủ tục.
+  de_nham_voi: []
+  nguon:
+    - https://cellphones.com.vn/sforum/cach-kiem-tra-app-vssid-gia-mao
+    - https://cafef.vn/canh-bao-ma-doc-an-minh-trong-ung-dung-dich-vu-cong-gia-de-chiem-quyen-dien-thoai-188231121090911488.chn
+
+# ───────────────────────── NHÓM 2 ─────────────────────────
+- id: nq_tai_khoan_bi_chiem_vay_tien
+  nhom: 2
+  ten: Tài khoản người quen bị chiếm, nhắn vay hoặc nhờ chuyển hộ
+  kenh: [messenger, zalo]
+  buoc:
+    1: Tài khoản thật của bạn bè/người thân nhắn hỏi thăm.
+    2: Dùng cách xưng hô quen (đã đọc lịch sử chat), có thể gọi video vài giây, hình mờ, mạng lag (deepfake).
+    3: Gấp, "đang kẹt", "đừng gọi vì đang họp/bận".
+    4: Nhờ chuyển tiền vào tài khoản người khác (tên không khớp), hứa trả ngay.
+    5: Chuyển tiền.
+  cau_dac_trung:
+    - chuyển giúp mình vào số tài khoản này, tên người khác
+    - đang họp không nghe máy được, nhắn tin thôi
+    - mai mình trả liền
+  co_lap: false
+  xac_minh:
+    - Gọi thẳng số điện thoại đã lưu trong danh bạ (không gọi qua app đang chat). Hỏi một câu chỉ người thật biết.
+  cau_tu_choi_mau: Để mình gọi số điện thoại của bạn xác nhận cái đã nhé.
+  de_nham_voi:
+    - "Bạn thân vay tiền thật, chuyển vào đúng tài khoản đứng tên bạn ấy, chịu gọi điện xác nhận."
+  nguon:
+    - https://cafef.vn/mao-danh-nguoi-quen-tren-zalo-facebook-de-giang-bay-chuyen-tien-188261108210218908.chn
+    - https://nguoiquansat.vn/chuyen-gia-an-ninh-mang-hieu-pc-canh-bao-chieu-lua-dao-moi-am-tham-chiem-facebook-zalo-goi-video-deepfake-24-giay-295983.html
+
+- id: nq_deepfake_nguoi_than_khan_cap
+  nhom: 2
+  ten: Deepfake giọng nói, hình ảnh người thân gặp nạn
+  kenh: [cuoc_goi, zalo, messenger]
+  buoc:
+    1: Gọi video hoặc gửi voice giả giọng người thân (du học, đi xa, tai nạn).
+    3: Khẩn cấp (cấp cứu, bị giữ, mất ví), bảo đừng nói với bố mẹ.
+    4: Chuyển tiền gấp vào tài khoản "bạn của con", "bác sĩ".
+    5: Chuyển tiền.
+  cau_dac_trung:
+    - con đang cấp cứu, cần đóng viện phí gấp
+    - đừng nói với ai, con sợ bố mẹ lo
+    - chuyển vào tài khoản bạn con giữ hộ
+  co_lap: true
+  xac_minh:
+    - Gác máy, gọi lại số thật. Hỏi người thân khác. Đặt trước một "mật khẩu gia đình".
+  cau_tu_choi_mau: Để mình gọi lại số của bạn và hỏi bố mẹ bạn trước.
+  de_nham_voi: []
+  nguon:
+    - https://news.laodong.vn/xa-hoi/chieu-lua-dao-bang-cong-nghe-deepfake-gia-tang-dip-tet-1650037.ldo
+    - https://baovanhoa.vn/phap-luat/canh-giac-chieu-gia-nguoi-than-vay-tien-qua-video-call-233442.html
+
+- id: nq_nho_ban_xin_otp
+  nhom: 2
+  ten: Người quen nhờ nhận hộ mã, bình chọn giúp (chiếm tài khoản)
+  kenh: [messenger, zalo]
+  buoc:
+    1: Tài khoản bạn bè (đã bị chiếm) nhờ "bình chọn giúp cuộc thi", "nhận hộ mã".
+    4: Nhờ gửi lại mã 6 số vừa nhận qua SMS, hoặc đăng nhập link bình chọn.
+    5: Tài khoản Zalo/Facebook/ví của nạn nhân bị chiếm, tiếp tục lừa bạn bè của nạn nhân.
+  cau_dac_trung:
+    - lỡ gửi mã về số của bạn, gửi lại giúp mình
+    - bình chọn giúp em gái mình với
+    - đăng nhập Facebook để bình chọn
+  co_lap: false
+  xac_minh:
+    - Mã OTP là chìa khóa tài khoản của chính mình; không ai gửi nhầm mã về số người khác.
+  cau_tu_choi_mau: Mã gửi về máy mình là mã của mình, mình không gửi đâu.
+  de_nham_voi: []
+  nguon:
+    - https://nguoiquansat.vn/chuyen-gia-an-ninh-mang-hieu-pc-canh-bao-chieu-lua-dao-moi-am-tham-chiem-facebook-zalo-goi-video-deepfake-24-giay-295983.html
+    - https://cafef.vn/mao-danh-nguoi-quen-tren-zalo-facebook-de-giang-bay-chuyen-tien-188261108210218908.chn
+
+- id: nq_cap_tren_giang_vien
+  nhom: 2
+  ten: Giả thầy cô, lãnh đạo, trưởng nhóm nhờ chuyển tiền gấp
+  kenh: [zalo, messenger]
+  buoc:
+    1: Tài khoản mạo danh (ảnh, tên trùng) giảng viên, trưởng CLB, sếp nơi làm thêm.
+    2: Lời lẽ đúng vai, nhắc tên lớp/CLB.
+    3: Đang bận họp, cần gấp, đừng nhắn nhóm chung.
+    4: Nhờ chuyển tiền hộ, mua thẻ cào, hứa hoàn lại.
+    5: Chuyển tiền.
+  cau_dac_trung:
+    - thầy đang họp không tiện nghe máy
+    - em chuyển giúp thầy rồi chiều thầy gửi lại
+    - việc này em đừng nói trong nhóm lớp
+  co_lap: true
+  xac_minh:
+    - Gọi số điện thoại thật của thầy cô (lấy từ trường), hỏi lớp trưởng.
+  cau_tu_choi_mau: Em xin phép gọi điện cho thầy xác nhận ạ.
+  de_nham_voi:
+    - "Thầy cô thật nhắn nhóm lớp về việc nộp quỹ qua lớp trưởng."
+  nguon:
+    - https://cafef.vn/nhan-dien-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-188260912081234057.chn
+    - https://lsvn.vn/canh-bao-thu-doan-gia-danh-nha-truong-giao-vien-lua-dao-dau-nam-hoc-moi-a178868.html
+
+# ───────────────────────── NHÓM 3 ─────────────────────────
+- id: dt_nhiem_vu_chot_don
+  nhom: 3
+  ten: Việc nhẹ lương cao, làm nhiệm vụ, chốt đơn ảo
+  kenh: [zalo, telegram, messenger]
+  buoc:
+    1: Mời làm CTV online, thả tim, đánh giá, chốt đơn; nhóm "Việc làm thêm cho sinh viên".
+    2: Nhiệm vụ đầu trả hoa hồng thật, nhỏ (vài chục nghìn); nhóm có "thành viên" khoe thu nhập.
+    3: Đơn sau giá trị lớn hơn, "lỗi thao tác" khiến tiền bị treo, phải nạp tiếp mới rút được.
+    4: Nạp tiền để hoàn thành "đơn combo", "nhiệm vụ cuối".
+    5: Nạp nhiều lần, bị chặn.
+  cau_dac_trung:
+    - hoàn tiền gốc kèm hoa hồng 10-30%
+    - hoàn thành combo 3 đơn mới rút được
+    - thao tác sai nên hệ thống treo tiền, cần nạp thêm
+  co_lap: false
+  xac_minh:
+    - Không có việc làm nào bắt người làm nạp tiền để nhận lương.
+  cau_tu_choi_mau: Mình không nạp thêm tiền để làm việc. Mình dừng ở đây.
+  de_nham_voi:
+    - "Việc part-time thật: có công ty, hợp đồng, phỏng vấn, không thu tiền."
+  nguon:
+    - https://tienphong.vn/tin-viec-nhe-chot-1-don-linh-9-cu-nu-sinh-mat-trang-hang-chuc-trieu-dong-post1518303.tpo
+    - https://tienphong.vn/nhan-dien-cac-thu-doan-lua-dao-khi-tim-viec-lam-qua-mang-xa-hoi-post1860930.tpo
+
+- id: dt_ctv_tuyen_dung_phi
+  nhom: 3
+  ten: Tuyển dụng part-time, gia sư thu phí trước
+  kenh: [messenger, zalo, khac]
+  buoc:
+    1: Tin tuyển dụng trên nhóm sinh viên, tờ rơi ký túc xá; hoặc "phụ huynh ở nước ngoài" nhắn thuê gia sư online sau khi thấy bài tìm lớp.
+    2: Lương cao, không cần kinh nghiệm, "trúng tuyển" ngay; phụ huynh hứa trả trước học phí.
+    4: Đóng phí hồ sơ, đồng phục, đặt cọc, mua "bộ kit"; hoặc gửi biên lai "chuyển tiền quốc tế" rồi bắt đóng phí nhận tiền, phí chuyển đổi ngoại tệ, phí nhận lớp.
+    5: Đóng tiền rồi bị đòi tiếp (lệnh bị treo, sai nội dung), không có việc.
+  cau_dac_trung:
+    - không cần kinh nghiệm, nhận việc ngay
+    - đóng phí đồng phục, hồ sơ 300k
+    - phí sẽ hoàn lại sau tháng lương đầu
+    - chị ở nước ngoài, gửi trước học phí cho em yên tâm
+    - chuyển quốc tế phải kích hoạt nhận tiền
+  co_lap: false
+  xac_minh:
+    - Tra mã số thuế công ty, đến địa chỉ thật. Đơn vị tuyển dụng hợp pháp không thu phí ứng viên.
+    - Học phí chỉ tính là đã nhận khi số dư trong app ngân hàng tăng; nhận tiền không bao giờ phải đóng phí.
+  cau_tu_choi_mau: Em chỉ nhận học phí khi tiền đã về tài khoản, em không đóng phí nào để nhận tiền ạ.
+  de_nham_voi:
+    - "Phụ huynh thật chuyển học phí sau buổi học thử, tiền về thẳng tài khoản, không đòi phí."
+  nguon:
+    - https://tienphong.vn/nhan-dien-cac-thu-doan-lua-dao-khi-tim-viec-lam-qua-mang-xa-hoi-post1860930.tpo
+    - https://tienphong.vn/cam-bay-rinh-rap-sinh-vien-post1671466.tpo
+    - https://lsvn.vn/canh-giac-thu-doan-lua-dao-viec-nhe-luong-cao-cho-sinh-vien-tim-viec-tren-mang-xa-hoi-1692703836-a134319.html
+
+- id: dt_san_dau_tu_ao
+  nhom: 3
+  ten: Nhóm tư vấn đầu tư, sàn chứng khoán/tiền số ảo
+  kenh: [zalo, telegram, messenger]
+  buoc:
+    1: Được thêm vào nhóm "chuyên gia" chứng khoán/crypto, có "trợ lý" nhắn riêng.
+    2: Nhóm khoe lãi; nạp nhỏ được rút thử.
+    3: Cơ hội "chỉ hôm nay", phải nạp đủ hạn mức VIP.
+    4: Nạp số lớn; muốn rút thì đòi phí, thuế, "phí xác minh".
+    5: Tài khoản bị khóa.
+  cau_dac_trung:
+    - cam kết lợi nhuận 30% mỗi tuần
+    - nạp thêm để nâng cấp VIP mới rút được
+    - đóng thuế thu nhập trước khi rút
+  co_lap: false
+  xac_minh:
+    - Kiểm tra công ty trên trang Ủy ban Chứng khoán. Lợi nhuận cam kết cao là dấu hiệu lừa đảo.
+  cau_tu_choi_mau: Mình không đầu tư qua nhóm chat.
+  de_nham_voi: []
+  nguon:
+    - https://cafef.vn/nhan-dien-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-188260912081234057.chn
+    - https://nhandan.vn/special/cambay-xuyenbien-gioi/index.html
+
+- id: dt_lam_quen_dau_tu
+  nhom: 3
+  ten: Nhắn nhầm làm quen, hẹn hò rồi dụ đầu tư
+  kenh: [zalo, messenger, telegram, khac]
+  buoc:
+    1: Nhắn nhầm số, kết bạn, app hẹn hò; hồ sơ đẹp, thành đạt.
+    2: Trò chuyện nhiều ngày, quan tâm, chia sẻ cuộc sống.
+    3: Rủ "cùng xây tương lai", giữ chuyện riêng hai người.
+    4: Giới thiệu sàn đầu tư, "mẹo" của người nhà, nạp tiền.
+    5: Nạp tiền, không rút được.
+  cau_dac_trung:
+    - xin lỗi mình nhắn nhầm số
+    - chú mình làm trong sàn, có mẹo
+    - chuyện này chỉ hai đứa biết thôi
+  co_lap: true
+  xac_minh:
+    - Người mới quen qua mạng rủ đầu tư là dấu hiệu lừa đảo, dù đã nói chuyện lâu.
+  cau_tu_choi_mau: Mình không bàn chuyện tiền bạc với người quen qua mạng.
+  de_nham_voi:
+    - "Người lạ nhắn nhầm số thật và dừng lại khi được báo nhầm."
+  nguon:
+    - https://cafef.vn/canh-giac-thu-doan-nhan-nham-lam-quen-dan-du-dau-tu-kiem-tien-188261018071834639.chn
+    - https://www.sggp.org.vn/nhieu-chieu-lua-nham-vao-phu-nu-doc-than-post826990.html
+
+- id: dt_viec_lam_nuoc_ngoai
+  nhom: 3
+  ten: Việc lương cao ở nước ngoài (Campuchia...)
+  kenh: [messenger, zalo, telegram]
+  buoc:
+    1: Nhóm tuyển dụng trên Facebook; việc "chăm sóc khách hàng", "sale online" ở nước ngoài.
+    2: Bao vé, bao ăn ở, lương nghìn USD, không cần bằng cấp.
+    3: Giữ kín với gia đình, đi gấp, qua đường mòn hoặc "đi du lịch".
+    4: Yêu cầu tự đến điểm hẹn ở biên giới, nộp hộ chiếu.
+    5: Bị đưa vào cơ sở lừa đảo, bị ép làm việc, đòi tiền chuộc.
+  cau_dac_trung:
+    - không cần bằng cấp, lương 1.500 USD
+    - bao vé máy bay và chỗ ở
+    - đi theo diện du lịch rồi chuyển visa sau
+  co_lap: true
+  xac_minh:
+    - Chỉ đi làm việc ở nước ngoài qua doanh nghiệp được Cục Quản lý lao động ngoài nước cấp phép.
+  cau_tu_choi_mau: Em sẽ hỏi gia đình và kiểm tra giấy phép công ty trước.
+  de_nham_voi: []
+  nguon:
+    - https://vov.vn/phap-luat/tay-ninh-canh-bao-bay-viec-nhe-luong-cao-o-campuchia-post1322503.vov
+    - https://voh.com.vn/phap-luat/nhieu-ban-tre-tiep-tuc-sap-bay-viec-nhe-luong-cao-o-campuchia-623786.html
+
+- id: dt_vay_online_phi_giai_ngan
+  nhom: 3
+  ten: Vay online đòi phí giải ngân, "sai số tài khoản"
+  kenh: [messenger, zalo, khac]
+  buoc:
+    1: Quảng cáo vay nhanh, không thẩm định, cho sinh viên.
+    2: Gửi hợp đồng, thông báo duyệt vay giả có con dấu.
+    3: Khoản vay bị "đóng băng" vì nhập sai số tài khoản, sẽ bị kiện nếu không xử lý.
+    4: Đóng phí bảo hiểm, phí giải ngân, tiền "chứng minh tài chính" để mở khóa.
+    5: Đóng nhiều lần, không nhận được tiền vay.
+  cau_dac_trung:
+    - hồ sơ đã được duyệt, đóng phí bảo hiểm khoản vay
+    - quý khách nhập sai số tài khoản, khoản vay bị đóng băng
+    - chuyển tiền chứng minh năng lực tài chính
+  co_lap: false
+  xac_minh:
+    - Tổ chức tín dụng thật trừ phí vào khoản giải ngân, không bắt chuyển trước vào tài khoản cá nhân.
+  cau_tu_choi_mau: Tôi không chuyển phí trước khi nhận tiền vay.
+  de_nham_voi: []
+  nguon:
+    - https://cafef.vn/hang-tram-nguoi-sap-bay-duong-day-lua-dao-vay-online-18826090908130797.chn
+    - https://lsvn.vn/canh-giac-bay-vay-tien-tren-ung-dung-gia-mao-chua-nhan-duoc-tien-da-mat-hang-trieu-dong-a181632.html
+
+- id: dt_chuyen_nham_tien
+  nhom: 3
+  ten: Cố tình chuyển nhầm tiền rồi đòi lại kèm lãi
+  kenh: [cuoc_goi, sms, zalo]
+  buoc:
+    1: Tài khoản nạn nhân nhận một khoản lạ.
+    2: Người lạ nhắn "chuyển nhầm", năn nỉ hoàn lại vào một tài khoản khác.
+    3: Sau đó "công ty tài chính" gọi đòi nợ kèm lãi cao, dọa khủng bố.
+    4: Yêu cầu hoàn tiền vào tài khoản khác, hoặc qua link hoàn tiền.
+    5: Bị đòi nợ nặng lãi.
+  cau_dac_trung:
+    - em lỡ chuyển nhầm, chị chuyển lại giúp vào số này
+    - khoản vay của anh/chị đã đến hạn
+  co_lap: false
+  xac_minh:
+    - Không tiêu số tiền lạ; báo ngân hàng xử lý tra soát. Chỉ hoàn về đúng tài khoản gốc, qua ngân hàng.
+  cau_tu_choi_mau: Bạn liên hệ ngân hàng làm tra soát, mình sẽ hoàn qua ngân hàng.
+  de_nham_voi:
+    - "Người quen chuyển nhầm thật, nhờ hoàn về đúng tài khoản đã chuyển."
+  nguon:
+    - https://baophapluat.vn/cong-an-ha-noi-canh-bao-thu-doan-lua-dao-chuyen-khoan-nham-post426621.html
+    - https://vneconomy.vn/chieu-lua-dao-chuyen-khoan-nham-de-cho-vay-nang-lai.htm
+
+- id: dt_lay_lai_tien
+  nhom: 3
+  ten: Dịch vụ lấy lại tiền bị lừa (lừa lần hai)
+  kenh: [messenger, zalo]
+  buoc:
+    1: Fanpage "luật sư", "hacker", "cán bộ công an" chủ động nhắn người vừa bị lừa.
+    2: Ảnh cắt ghép, bình luận ảo "đã lấy lại tiền thành công".
+    3: Cam kết lấy lại toàn bộ trong vài ngày, phải làm ngay trước khi tiền bị tẩu tán.
+    4: Đóng phí hồ sơ, phí mở khóa, % thu hồi trước.
+    5: Mất thêm tiền.
+  cau_dac_trung:
+    - cam kết thu hồi 100% trong 48 giờ
+    - đóng phí hồ sơ trước để luật sư thụ lý
+  co_lap: false
+  xac_minh:
+    - Trình báo trực tiếp công an. Tra luật sư trên danh bạ Đoàn Luật sư, ký hợp đồng tại văn phòng.
+  cau_tu_choi_mau: Tôi sẽ trình báo trực tiếp ở cơ quan công an.
+  de_nham_voi: []
+  nguon:
+    - https://cafef.vn/canh-giac-voi-lua-dao-lan-hai-sau-khi-mat-tien-188260831155826124.chn
+    - https://voh.com.vn/phap-luat/nguoi-phu-nu-lien-tiep-bi-luat-su-ho-tro-thu-hoi-tien-lua-dao-lua-hang-tram-trieu-dong-590169.html
+
+# ───────────────────────── NHÓM 4 ─────────────────────────
+- id: mb_coc_ve_su_kien
+  nhom: 4
+  ten: Vé concert, sự kiện "nội bộ", cọc giữ suất
+  kenh: [messenger, zalo, khac]
+  buoc:
+    1: Rao vé nội bộ, vé hủy, vé giờ chót; hoặc "ad trung gian".
+    2: Trang có nhiều follow, feedback ảnh chụp.
+    3: Hối thúc kiểu “còn 2 vé”, “chốt nhanh không người khác lấy”.
+    4: Cọc hoặc chuyển đủ vào tài khoản cá nhân; sau đó đòi thêm vì "sai cú pháp".
+    5: Bị chặn, vé giả/bán trùng.
+  cau_dac_trung:
+    - vé nội bộ, giá gốc
+    - cọc trước 50% để giữ suất
+    - chuyển sai cú pháp, chuyển lại để hoàn
+  co_lap: false
+  xac_minh:
+    - Chỉ mua qua kênh chính thức của ban tổ chức. Không có vé nội bộ.
+  cau_tu_choi_mau: Mình chỉ mua trên kênh chính thức thôi.
+  de_nham_voi:
+    - "Bạn cùng lớp pass lại vé đã mua trên kênh chính thức, chuyển vé trong app trước rồi mới nhận tiền."
+  nguon:
+    - https://tienphong.vn/vpbank-canh-bao-do-khong-co-ve-noi-bo-khan-gia-can-than-mat-tien-truoc-gio-mo-ban-post1865713.tpo
+    - https://tienphong.vn/ve-concert-bigbang-o-ha-noi-bi-don-len-gap-doi-fan-can-than-tro-lua-ad-trung-gian-post1868689.tpo
+
+- id: mb_coc_phong_tro
+  nhom: 4
+  ten: Phòng trọ ảo, cọc giữ phòng
+  kenh: [messenger, zalo]
+  buoc:
+    1: Bài đăng phòng đẹp, giá rẻ gần trường, mùa nhập học.
+    2: Gửi ảnh, video phòng; xưng chủ nhà ở xa.
+    3: Hối thúc kiểu “nhiều bạn hỏi”, “cọc ngay hôm nay mới giữ”.
+    4: Chuyển cọc khi chưa xem phòng.
+    5: Bị chặn, bài đăng bị xóa.
+  cau_dac_trung:
+    - chị đang ở quê, em cọc trước chị giữ phòng
+    - nhiều bạn đang hỏi, em chuyển luôn nhé
+  co_lap: false
+  xac_minh:
+    - Xem phòng trực tiếp, gặp chủ nhà thật, hỏi hàng xóm; chỉ cọc khi có hợp đồng.
+  cau_tu_choi_mau: Em xin qua xem phòng trực tiếp rồi mới cọc ạ.
+  de_nham_voi:
+    - "Chủ trọ thật xin cọc sau khi sinh viên đã đến xem phòng và có giấy cọc."
+  nguon:
+    - https://vnexpress.net/bay-phong-tro-ao-lua-sinh-vien-nguoi-lao-dong-5058726.html
+    - https://voh.com.vn/phap-luat/cong-an-tphcm-canh-bao-chieu-lua-thue-tro-nham-vao-sinh-vien-mua-nhap-hoc-615671.html
+
+- id: mb_nguoi_ban_coc_hang
+  nhom: 4
+  ten: Người bán giả đòi chuyển trước, "trung gian" giả
+  kenh: [messenger, zalo, khac]
+  buoc:
+    1: Bán đồ cũ (điện thoại, laptop) giá rẻ bất thường trên nhóm mua bán; hoặc đọc bình luận chốt đơn công khai dưới bài của shop rồi lập Zalo/Facebook trùng tên shop, nhắn khách trước shop thật.
+    2: Gửi ảnh CCCD (thường là ảnh mua lại), feedback; hoặc đưa số tài khoản đổi tên giống chủ shop.
+    3: Có người khác trả giá cao hơn, phải cọc ngay.
+    4: Chuyển cọc/chuyển đủ; hoặc dẫn vào "nhóm trung gian" giả.
+    5: Bị chặn.
+  cau_dac_trung:
+    - cọc trước mình giữ hàng
+    - qua nhóm admin trung gian cho an toàn
+    - mình gửi CCCD cho bạn tin
+    - shop đã nhận đơn, bạn chuyển khoản trước vào tài khoản chủ shop
+  co_lap: false
+  xac_minh:
+    - Ưu tiên gặp trực tiếp, kiểm tra hàng; hoặc mua qua sàn có giữ tiền. Tự liên hệ trung gian qua kênh uy tín chứ không qua link người bán gửi.
+    - Nếu "shop" tự nhắn tới sau khi mình bình luận chốt đơn, tự nhắn lại shop qua đúng trang mình đã bình luận để hỏi đơn.
+  cau_tu_choi_mau: Mình gặp trực tiếp xem hàng rồi trả tiền nhé.
+  de_nham_voi:
+    - "Người bán thật đồng ý gặp trực tiếp hoặc ship COD được kiểm hàng."
+  nguon:
+    - https://cafef.vn/nhan-dien-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-188260912081234057.chn
+    - https://tienphong.vn/ve-concert-bigbang-o-ha-noi-bi-don-len-gap-doi-fan-can-than-tro-lua-ad-trung-gian-post1868689.tpo
+
+- id: mb_bien_lai_gia
+  nhom: 4
+  ten: Người mua gửi biên lai chuyển khoản giả, link "nhận tiền"
+  kenh: [messenger, zalo, khac]
+  buoc:
+    1: Người mua chốt nhanh, không trả giá.
+    2: Gửi ảnh chuyển khoản "thành công" (giả, hoặc "lập lệnh thành công").
+    3: Giục giao hàng ngay, "ngân hàng báo chậm".
+    4: "Biến thể — bắt người bán bấm link, nhập OTP để “nhận tiền” hoặc “xác thực sàn”."
+    5: Người bán giao hàng không nhận được tiền, hoặc mất tiền trong tài khoản.
+  cau_dac_trung:
+    - mình chuyển rồi, ngân hàng liên ngân hàng nên báo chậm
+    - bạn bấm link để nhận tiền
+    - giao luôn giúp mình đang gấp
+  co_lap: false
+  xac_minh:
+    - Chỉ tin số dư trong app ngân hàng, không tin ảnh chụp. Nhận tiền không bao giờ cần OTP.
+  cau_tu_choi_mau: Tiền về tài khoản mình mới giao nha.
+  de_nham_voi:
+    - "Người mua thật chuyển khoản, số dư trong app đã tăng."
+  nguon:
+    - https://www.thegioididong.com/tin-tuc/canh-bao-no-ro-chieu-tro-gia-mao-hoa-don-chuyen-tien-1523452
+    - https://cafef.vn/nhan-dien-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-188260912081234057.chn
+
+# ───────────────────────── NHÓM 5 ─────────────────────────
+- id: lk_link_dang_nhap_gia
+  nhom: 5
+  ten: Link bình chọn, xem ảnh/clip dẫn tới trang đăng nhập giả
+  kenh: [messenger, zalo, sms]
+  buoc:
+    1: Gửi link "bình chọn", "có phải bạn trong clip này", "xem ảnh tốt nghiệp".
+    4: Trang giả bắt đăng nhập Facebook/Zalo/ngân hàng, hoặc nhập OTP.
+    5: Tài khoản bị chiếm, dùng lừa tiếp bạn bè.
+  cau_dac_trung:
+    - có phải bạn trong clip này không
+    - vào bình chọn giúp mình
+    - đăng nhập để xem ảnh
+  co_lap: false
+  xac_minh:
+    - Xem kỹ tên miền; không đăng nhập qua link người khác gửi. Bật xác thực 2 lớp.
+  cau_tu_choi_mau: (Không bấm. Hỏi người gửi qua kênh khác.)
+  de_nham_voi:
+    - "Link Google Form/Drive của lớp do lớp trưởng gửi trong nhóm, không đòi mật khẩu."
+  nguon:
+    - https://znews.vn/hoc-sinh-sinh-vien-sap-bay-vi-click-vao-link-la-post1090500.html
+    - https://cafef.vn/nhan-dien-25-kich-ban-lua-dao-tren-khong-gian-mang-nam-2026-188260912081234057.chn
+
+- id: lk_file_apk_quyen_tro_nang
+  nhom: 5
+  ten: File, ứng dụng lạ đòi quyền trợ năng, điều khiển từ xa
+  kenh: [zalo, messenger, telegram]
+  buoc:
+    1: Gửi file "hóa đơn", "ảnh", "danh sách" đuôi .apk, hoặc link tải app ngoài kho.
+    4: Bấm "cho phép" quyền trợ năng, hiển thị trên ứng dụng khác, đọc SMS.
+    5: Điện thoại bị điều khiển, tài khoản bị rút.
+  cau_dac_trung:
+    - tải file về cài đặt để xem
+    - bấm cho phép quyền trợ năng
+    - cài app TeamViewer/AnyDesk để bên mình hỗ trợ
+  co_lap: false
+  xac_minh:
+    - Không cài file .apk từ tin nhắn; không cấp quyền trợ năng cho app lạ.
+  cau_tu_choi_mau: (Không mở file. Xóa tin nhắn.)
+  de_nham_voi: []
+  nguon:
+    - https://cafef.vn/chi-mot-lan-bam-cho-phep-tai-khoan-ngan-hang-co-the-bi-rut-sach-188261018142831264.chn
+    - https://cafef.vn/cong-an-thong-bao-cuoc-goi-khong-nen-nghe-may-ket-ban-khong-tai-file-gui-qua-zalo-messenger-sms-188260728151232157.chn
