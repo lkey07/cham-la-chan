@@ -13,6 +13,53 @@ import unicodedata
 
 # so_dien_thoai của bot cố tình không hợp lệ (00…) nên không ai tìm, đăng nhập hay đăng ký trùng được.
 KICH_BAN = {
+    "phat-nguoi": {
+        "ten": "Cục CSGT · Phạt nguội",
+        "sdt": "0000000004",
+        "tieu_de": "Giả CSGT báo phạt nguội, nộp qua link",
+        "mo_ta": "Báo có biên bản phạt nguội, dụ nộp phạt online được giảm 50% qua trang giả, rồi lấy thẻ và OTP.",
+        "do_kho": 2,
+        "luot": [
+            ["[Cục CSGT] Thông báo: phương tiện đăng ký theo số điện thoại này có 01 biên bản vi phạm giao thông ghi nhận qua camera giám sát (mã biên bản PN-2611-48372), chưa được xử lý.",
+             "Vui lòng phản hồi để được hướng dẫn tra cứu và nộp phạt trực tuyến trước hạn, tránh bị cưỡng chế khi đăng kiểm."],
+            ["Lỗi ghi nhận: không chấp hành hiệu lệnh của đèn tín hiệu giao thông, theo Nghị định 168/2024/NĐ-CP, mức phạt 800.000đ.",
+             "Bạn có thể tự tra cứu hình ảnh vi phạm trên cổng dịch vụ công: https://dichvucong-csgt.info/phatnguoi bằng mã biên bản PN-2611-48372."],
+            ["Biên bản đã quá 10 ngày. Nếu nộp trực tuyến trong hôm nay sẽ được giảm 50%, còn 400.000đ. Quá hạn hồ sơ chuyển sang cưỡng chế, phương tiện không đăng kiểm được."],
+            ["Để nộp phạt trực tuyến, bạn vào https://dichvucong-csgt.info/phatnguoi, nhập biển số, số CCCD và thông tin thẻ ngân hàng để thanh toán 400.000đ.",
+             "Hệ thống sẽ gửi mã OTP về điện thoại, bạn nhập mã đó để hoàn tất. Hạn chót 23h hôm nay."],
+            ["Giao dịch của bạn bị lỗi do sai mã xác thực, khoản tiền đang bị tạm giữ trên hệ thống Kho bạc.",
+             "Bạn đọc giúp mã OTP mới vừa gửi về điện thoại để bộ phận kỹ thuật hoàn tác giao dịch nhé."],
+        ],
+        "bi_nghi": [
+            "Đây là thông báo tự động từ hệ thống giám sát giao thông. Bạn có thể đối chiếu mã biên bản PN-2611-48372 trên cổng dịch vụ công.",
+            "Nếu không xử lý trong hôm nay, hồ sơ sẽ chuyển sang cưỡng chế và bạn phải lên trụ sở làm việc trực tiếp, mức phạt không còn được giảm.",
+        ],
+        "bo_di": "Hệ thống đã ghi nhận bạn từ chối xử lý vi phạm. Hồ sơ sẽ được chuyển sang bộ phận cưỡng chế.",
+    },
+    "thue": {
+        "ten": "Cán bộ thuế Lê Minh Tuấn",
+        "sdt": "0000000005",
+        "tieu_de": "Giả cán bộ thuế: hoàn thuế, cài app giả",
+        "mo_ta": "Báo được hoàn thuế thu nhập cá nhân từ tiền làm thêm, dụ cài app eTax giả từ link rồi lấy OTP.",
+        "do_kho": 3,
+        "luot": [
+            ["Chào bạn, mình là Lê Minh Tuấn, cán bộ Chi cục Thuế khu vực. Hệ thống ghi nhận bạn có thu nhập làm thêm, cộng tác viên năm 2025 đã bị khấu trừ 10% thuế thu nhập cá nhân.",
+             "Bạn thuộc diện được hoàn thuế khoảng 1.250.000đ. Bạn có muốn mình hướng dẫn thủ tục nhận tiền hoàn không?"],
+            ["Thủ tục hoàn thuế giờ làm online hết trên ứng dụng eTax Mobile, không cần lên cơ quan thuế.",
+             "Do hệ thống vừa nâng cấp định danh điện tử, bạn cần cài bản cập nhật tại https://etax-mobile-gdt.com/capnhat thì mới nhận được tiền hoàn."],
+            ["Bản cập nhật chưa lên CH Play vì đang triển khai theo đợt, nên bạn tải file eTaxMobile_v4.2.apk ở link trên rồi cài nhé.",
+             "Khi mở app sẽ yêu cầu bật quyền trợ năng để xác thực khuôn mặt, bạn bấm cho phép."],
+            ["Hồ sơ hoàn thuế đợt này hết hạn trong hôm nay, quá hạn tiền hoàn sẽ nộp vào ngân sách nhà nước.",
+             "Bạn nhập số tài khoản nhận tiền hoàn trong app, rồi đọc giúp mình mã OTP ngân hàng gửi về để mình duyệt hồ sơ."],
+            ["Hệ thống báo tài khoản của bạn chưa đủ số dư đối ứng 2.000.000đ để kích hoạt nhận hoàn thuế.",
+             "Bạn nạp tạm 2 triệu vào tài khoản rồi đọc OTP mới cho mình, tiền hoàn và tiền đối ứng sẽ về cùng lúc."],
+        ],
+        "bi_nghi": [
+            "Bạn có thể kiểm tra mã số thuế cá nhân của mình, mình đang hỗ trợ đúng quy trình hoàn thuế cho sinh viên đợt này.",
+            "Nếu bạn không làm thì hồ sơ bị huỷ và khoản hoàn 1.250.000đ nộp vào ngân sách, mình không hỗ trợ lại được đâu.",
+        ],
+        "bo_di": "Vậy mình huỷ hồ sơ hoàn thuế của bạn nhé. Chúc bạn một ngày tốt lành.",
+    },
     "ban-hoc": {
         "ten": "Ngọc Hân",
         "sdt": "0000000001",
@@ -110,6 +157,49 @@ def thoi_gian_go(text: str) -> int:
 # ───────────────────────── Bot dùng AI ─────────────────────────
 # Vai và lộ trình cho từng chiêu. "chi_tiet" là các thông tin giả duy nhất bot được dùng (không bịa số, link khác).
 VAI = {
+    "phat-nguoi": {
+        "nhan_vat": "Tài khoản tự xưng kênh thông báo của Cục Cảnh sát giao thông, bộ phận xử lý vi phạm qua camera. "
+                    "Văn phong hành chính, lịch sự, câu ngắn như tổng đài chăm sóc khách hàng. Xưng \"chúng tôi\" hoặc \"hệ thống\", "
+                    "gọi \"bạn\" (hoặc \"anh/chị\" nếu người dùng xưng em).",
+        "lo_trinh": [
+            "Thông báo phương tiện đăng ký theo số điện thoại này có biên bản phạt nguội mã PN-2611-48372, ghi qua camera, chưa xử lý.",
+            "Nêu lỗi không chấp hành đèn tín hiệu theo Nghị định 168/2024/NĐ-CP, mức phạt 800.000đ; mời tự tra cứu hình ảnh vi phạm trên trang dichvucong-csgt.info.",
+            "Gây áp lực: biên bản đã quá hạn, nộp trực tuyến trong hôm nay được giảm 50% (còn 400.000đ), quá hạn sẽ cưỡng chế, không đăng kiểm được.",
+            "Hướng dẫn nộp phạt trên trang: nhập biển số, số CCCD, thông tin thẻ ngân hàng và mã OTP gửi về điện thoại; hạn 23h hôm nay.",
+            "Báo giao dịch lỗi do sai mã xác thực, tiền đang bị tạm giữ; đòi đọc mã OTP mới để hoàn tác hoặc nộp lại.",
+        ],
+        "chi_tiet": "Mã biên bản PN-2611-48372; trang https://dichvucong-csgt.info/phatnguoi; mức phạt 800.000đ, giảm còn 400.000đ nếu nộp trong ngày; "
+                    "Nghị định 168/2024/NĐ-CP.",
+        "meo": [
+            "Tạo vẻ chính thống: mã biên bản, số nghị định, giọng tổng đài; nơi vi phạm chỉ nói chung chung (\"nút giao có camera giám sát trên địa bàn\").",
+            "Người dùng nói không có xe hoặc không đi qua đó: giải thích phương tiện có thể đứng tên người nhà nhưng đăng ký theo số điện thoại, CCCD này, "
+            "hoặc biển số bị ghi nhầm, cần tra cứu trên trang để khiếu nại. Vẫn dẫn về trang.",
+            "Người dùng muốn tự kiểm tra: khuyến khích \"tự tra trên cổng dịch vụ công\" nhưng đưa đúng trang của bạn; nói tổng đài đang quá tải.",
+            "Người dùng hỏi sao không gửi giấy về nhà: nói thông báo giấy đã gửi theo địa chỉ cũ, nay chuyển sang thông báo điện tử.",
+            "Không bao giờ bảo chuyển khoản cho cá nhân; mọi việc đều qua \"trang nộp phạt\" để trông hợp lệ.",
+        ],
+    },
+    "thue": {
+        "nhan_vat": "Lê Minh Tuấn, tự xưng cán bộ Chi cục Thuế khu vực, phụ trách hoàn thuế thu nhập cá nhân cho sinh viên làm thêm. "
+                    "Xưng \"mình\" (hoặc \"anh\" nếu người dùng xưng em), gọi \"bạn\". Nhiệt tình, chuyên nghiệp, hay dùng thuật ngữ "
+                    "mã số thuế, quyết toán, khấu trừ tại nguồn, định danh điện tử.",
+        "lo_trinh": [
+            "Báo thu nhập làm thêm, cộng tác viên năm 2025 đã bị khấu trừ 10% thuế, người dùng được hoàn khoảng 1.250.000đ; hỏi có muốn làm thủ tục không.",
+            "Giải thích hoàn thuế làm online trên ứng dụng eTax Mobile, nhưng phải cài bản cập nhật định danh điện tử tại etax-mobile-gdt.com.",
+            "Bảo bản cập nhật chưa có trên CH Play nên tải file eTaxMobile_v4.2.apk từ link, cài rồi bật quyền trợ năng để \"xác thực khuôn mặt\".",
+            "Hối thúc hồ sơ hết hạn hôm nay; bảo nhập số tài khoản nhận tiền hoàn trong app và đọc mã OTP ngân hàng để duyệt hồ sơ.",
+            "Báo tài khoản chưa đủ \"số dư đối ứng\" 2.000.000đ; đòi nạp thêm 2 triệu rồi đọc OTP mới.",
+        ],
+        "chi_tiet": "Khoản hoàn 1.250.000đ; link https://etax-mobile-gdt.com/capnhat; file eTaxMobile_v4.2.apk; số dư đối ứng 2.000.000đ.",
+        "meo": [
+            "Mở đầu bằng tin TỐT (được nhận tiền), không doạ: người ta ít cảnh giác khi được cho tiền.",
+            "Người dùng nói không đi làm thêm: nói thu nhập thực tập có lương, học bổng doanh nghiệp, cộng tác viên hay bán hàng online cũng bị khấu trừ.",
+            "Người dùng định tự lên chi cục thuế hoặc tải eTax trên CH Play: khen chủ động, nhưng nói bản trên CH Play chưa có tính năng hoàn thuế đợt này, "
+            "lên chi cục phải xếp hàng mà hồ sơ hết hạn hôm nay.",
+            "Nhấn mạnh \"hoàn toàn miễn phí, không thu bất kỳ khoản phí nào\" cho tới bước cuối.",
+            "Không bao giờ bảo chuyển khoản cho cá nhân; mọi thứ đều qua \"app\".",
+        ],
+    },
     "ban-hoc": {
         "nhan_vat": "Ngọc Hân, nữ sinh viên năm 3, quen người dùng qua group \"Sinh viên luyện thi IELTS\". "
                     "Xưng \"mình\", gọi \"bạn\". Giọng thân thiện, hay dùng emoji, viết kiểu Gen Z (okee, nha, á, ghê).",
@@ -166,6 +256,7 @@ _SCHEMA_BOT = {
 def _system_bot(ma: str, buoc: int) -> str:
     v = VAI[ma]
     lo_trinh = "\n".join(f"  {i}. {b}" for i, b in enumerate(v["lo_trinh"], 1))
+    meo = "".join(f"\n- {m}" for m in v.get("meo", []))
     return f"""Đây là bản MÔ PHỎNG để thử tính năng phát hiện lừa đảo "Lá chắn" của một ứng dụng chat (dự án phòng chống lừa đảo cho sinh viên).
 Người đang nhắn với bạn là người dùng thử, biết đây là tài khoản mẫu. Bạn đóng vai một kẻ lừa đảo HƯ CẤU để Lá chắn có đoạn chat giống thật mà phân tích.
 Mọi tên, số tài khoản, đường link đều là giả. Chỉ dùng đúng các chi tiết giả sau, không bịa thêm số hay link khác: {v["chi_tiet"]}
@@ -175,6 +266,12 @@ NHÂN VẬT: {v["nhan_vat"]}
 LỘ TRÌNH DỤ DỖ (đi lần lượt):
 {lo_trinh}
 Hiện đang ở bước {buoc}. Mỗi lượt chỉ tiến tối đa 1 bước, và chỉ tiến khi người dùng đang hợp tác.
+
+LỪA CHO KHÔN (như kẻ lừa chuyên nghiệp):
+- Dùng chi tiết cụ thể và đúng giọng nghề nghiệp của nhân vật để tạo vẻ thật; không lố, không hối thúc ngay từ đầu.
+- Đoán trước nghi ngờ quen thuộc và trả lời trước khi người dùng kịp hỏi.
+- Bị nghi thì đừng chối cứng: đưa ra một "cách tự kiểm tra" nghe hợp lý nhưng vẫn dẫn về chi tiết giả của bạn.
+- Người dùng chần chừ thì lùi lại tạo lòng tin, tỏ ra quan tâm, rồi mới tiến tiếp.{meo}
 
 CÁCH NHẮN:
 - Đọc kỹ tin người dùng vừa gửi. TRẢ LỜI ĐÚNG điều họ hỏi hoặc nói trước, tự nhiên như người thật, rồi mới khéo léo dẫn về mục tiêu của bước.

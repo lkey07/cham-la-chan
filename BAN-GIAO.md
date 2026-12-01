@@ -90,9 +90,10 @@ Trên mạng này, `curl` của Windows cần thêm `--ssl-no-revoke` khi gọi 
   - Báo 2 mức vàng và đỏ, tô câu làm bằng chứng ngay trên bong bóng chat.
   - Nói rõ kẻ lừa đang ở giai đoạn nào trong 5 giai đoạn, kèm câu trả lời gợi ý và nút "Không phải lừa đảo".
 - **Vòng tròn tin cậy:** tối đa 3 người thân, liên lạc qua Zalo, Messenger, SMS hoặc Chạm. Khi phát hiện bị cô lập ("đừng kể với ai"), Lá chắn soạn sẵn tin để báo người thân.
-- **Dùng thử không cần đăng ký:** 3 bot đóng vai kẻ lừa (giả công an, việc nhẹ lương cao, bạn học rủ đầu tư) lần lượt nhắn tới.
+- **Dùng thử không cần đăng ký:** 5 bot đóng vai kẻ lừa lần lượt nhắn tới: giả công an, giả CSGT báo phạt nguội, việc nhẹ lương cao, giả cán bộ thuế hoàn thuế, bạn học rủ đầu tư.
   - Tin mở đầu viết sẵn. Từ lượt sau, Gemini đọc cả đoạn chat và trả lời theo vai, dắt dần theo lộ trình 5 bước (`VAI` trong `phong_tap.py`).
   - Gemini lỗi thì bot dùng câu viết sẵn.
+  - Thêm bot mới: thêm một mục vào `KICH_BAN` (tin mở đầu + câu dự phòng) và `VAI` (nhân vật, lộ trình, chi tiết giả, mẹo) trong `phong_tap.py`, rồi thêm vào `BOT_DUNG_THU` trong `app.py`. Tên miền giả phải kiểm tra là chưa có trang nào chạy.
   - Khách chỉ nhắn được với bot và tự bị xoá sau 24 giờ.
 
 ## Những điều đã chốt (đừng làm lại)

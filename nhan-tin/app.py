@@ -52,7 +52,7 @@ NGAY_GIU = 7
 PHIEN_NGAY = 30
 GIO_KHACH = 24
 # Bot nhắn tới tài khoản dùng thử: (kịch bản, mili giây chờ trước tin đầu), lệch nhau để tin đến lần lượt.
-BOT_DUNG_THU = [("cong-an", 2000), ("viec-nhe", 9000), ("ban-hoc", 16000)]
+BOT_DUNG_THU = [("cong-an", 2000), ("phat-nguoi", 8000), ("viec-nhe", 14000), ("thue", 20000), ("ban-hoc", 26000)]
 TEN_COOKIE = "cham_phien"
 MUC = {"an_toan": 0, "can_than": 1, "nguy_hiem": 2}
 THE = {k["id"]: k for k in KHO["kich_ban"]}

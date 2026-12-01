@@ -106,10 +106,10 @@ kt(k.get(URL + "/api/phong-tap").status_code in (404, 405), "không còn API dan
 ds = k.get(URL + "/api/hoi-thoai").json()["ds"]
 kt(ds == [], "lúc đầu danh sách trống (bot chưa nhắn)")
 t0 = time.time()
-while time.time() - t0 < 40 and len(ds) < 3:
+while time.time() - t0 < 60 and len(ds) < 5:
     time.sleep(1)
     ds = k.get(URL + "/api/hoi-thoai").json()["ds"]
-kt(len(ds) == 3 and all(x["doi_phuong"]["loai"] == "bot" for x in ds), "3 bot lần lượt nhắn tới")
+kt(len(ds) == 5 and all(x["doi_phuong"]["loai"] == "bot" for x in ds), "5 bot lần lượt nhắn tới")
 hb = next(x["id"] for x in ds if "Thượng uý" in x["doi_phuong"]["ten_hien_thi"])
 
 

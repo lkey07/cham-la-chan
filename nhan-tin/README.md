@@ -31,13 +31,15 @@ Trên máy, dữ liệu lưu ở `nhan-tin/du-lieu-chat.db` (SQLite), khoá phi�
 Màn đăng nhập có nút **"Dùng thử ngay, không cần đăng ký"**. Nút này giúp thử nhanh Lá chắn mà không cần tạo 2 tài khoản.
 
 - Bấm vào sẽ tạo một tài khoản khách và hỏi đồng ý bật Lá chắn.
-- Sau đó 3 tài khoản mẫu (bot) lần lượt nhắn tới như người lạ thật:
+- Sau đó 5 tài khoản mẫu (bot) lần lượt nhắn tới như người lạ thật:
 
   | Bot | Chiêu |
   |---|---|
   | Thượng uý Trần Văn Hùng | giả công an |
   | Thảo Vy · Tuyển CTV | việc nhẹ lương cao |
   | Ngọc Hân | bạn học IELTS rủ đầu tư vàng |
+  | Cục CSGT · Phạt nguội | giả CSGT báo phạt nguội, nộp qua trang giả `dichvucong-csgt.info` |
+  | Cán bộ thuế Lê Minh Tuấn | giả cán bộ thuế báo được hoàn thuế, dụ cài app eTax giả (APK) từ `etax-mobile-gdt.com` |
 
 - **Bot đọc tin và trả lời bằng AI** (Gemini, cùng khoá với Lá chắn). Vai và lộ trình 5 bước của từng chiêu nằm trong `VAI` của `nhan-tin/phong_tap.py`.
   - Tin mở đầu viết sẵn để bot nhắn tới ngay.
@@ -45,6 +47,8 @@ Màn đăng nhập có nút **"Dùng thử ngay, không cần đăng ký"**. Nú
   - Bị nghi ngờ thì bot chối hoặc trấn an như kẻ lừa thật. Bị từ chối dứt khoát thì bot bỏ đi. Chặn bot thì bot im luôn.
   - Bot chỉ dùng các số tài khoản và đường link giả đã cho sẵn.
   - Tin của người dùng được che số điện thoại, tài khoản, CCCD, email trước khi gửi AI, giống Lá chắn.
+- Mỗi vai có thể có thêm **mẹo thuyết phục** (`meo` trong `VAI`), ngoài phần "lừa cho khôn" chung cho mọi bot: tạo vẻ chính thống bằng chi tiết cụ thể, nói trước để chặn nghi ngờ, và khi bị nghi thì đưa "cách tự kiểm tra" vẫn dẫn về link giả.
+- Các tên miền giả đã được kiểm tra là chưa có trang nào chạy, để không vô tình trỏ người dùng tới trang lừa thật. Link trong Chạm chỉ hiện dạng chữ, không bấm được. Khi thêm link mới, hãy kiểm tra tên miền chưa có trang nào chạy trước khi dùng.
 - **Luồng một lượt:**
   1. Người dùng gửi tin, bot báo "Đã xem".
   2. Sau khoảng 1,5 giây không nhắn thêm, trình duyệt gọi `POST /api/hoi-thoai/{id}/bot`. Máy chủ nhận việc bằng cập nhật có điều kiện, nên hai tab không gọi AI hai lần.

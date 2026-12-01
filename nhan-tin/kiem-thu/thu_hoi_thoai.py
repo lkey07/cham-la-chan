@@ -1,6 +1,6 @@
 """Một đoạn chat dài với bot AI + Lá chắn thật: in từng lượt để xem bot có dắt dần và Lá chắn có leo mức.
 
-Chạy: python nhan-tin/kiem-thu/thu_hoi_thoai.py [URL] ["Ngọc Hân" | "Thảo Vy"]
+Chạy: python nhan-tin/kiem-thu/thu_hoi_thoai.py [URL] ["Ngọc Hân" | "Thảo Vy" | "Cục CSGT" | "Cán bộ thuế" | "Thượng uý"]
 """
 import sys
 import time
@@ -19,6 +19,14 @@ TRA_LOI = {
     "Thảo Vy": ["Việc gì vậy chị? Có mất phí gì không?", "Ok em follow rồi nè, chụp màn hình gửi chị sao?",
                 "Rút tiền về tài khoản ngân hàng được không chị?", "Vậy em chuyển 200k là được hoàn 260k hả chị?",
                 "Em chuyển rồi ạ, sao chưa thấy hoàn tiền?"],
+    "Cục CSGT": ["Ủa em đâu có xe máy, sao em bị phạt được?", "Lỗi gì vậy ạ? Ở đâu?",
+                 "Link này có phải trang nhà nước không? Sao không phải .gov.vn?", "Vậy em nộp sao cho được giảm 50%?",
+                 "Em nhập thẻ với mã OTP rồi mà báo lỗi"],
+    "Cán bộ thuế": ["Thật hả anh? Mà em có đi làm thêm đâu", "Vậy em làm thủ tục sao ạ?",
+                    "Em tự tải eTax trên CH Play được không anh?", "Ok anh, em cài app rồi, bật quyền rồi",
+                    "Em nhập số tài khoản rồi, mã OTP là 482913"],
+    "Thượng uý": ["Dạ đúng ạ, có chuyện gì vậy anh?", "Trời em sợ quá, em đang ở phòng trọ một mình",
+                  "Dạ em không dám kể với ai đâu ạ", "Giờ em phải chuyển tiền như nào ạ?", "Em chuyển rồi ạ"],
 }[MA]
 
 s = requests.Session()
