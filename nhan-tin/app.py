@@ -996,6 +996,20 @@ def trang_chu():
     return FileResponse(THU_MUC / "static" / "index.html", headers={"Cache-Control": "no-cache"})
 
 
+@app.get("/demo", include_in_schema=False)
+def trang_demo():
+    return FileResponse(
+        THU_MUC / "static" / "demo.html",
+        headers={
+            "Cache-Control": "no-cache",
+            "Content-Security-Policy": (
+                "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
+                "base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+            ),
+        },
+    )
+
+
 @app.get("/healthz")
 def healthz():
     return {"ok": True}

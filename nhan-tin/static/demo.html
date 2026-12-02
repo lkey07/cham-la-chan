@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f9f5f8">
+  <meta name="description" content="Trải nghiệm tình huống lừa đảo mô phỏng và thử Lá chắn trong Chạm.">
+  <title>Trải nghiệm Lá chắn · Chạm</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/demo.css">
+  <script src="/static/demo.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="Chạm, trang chính"><img src="/static/icon.svg" alt=""> Chạm</a>
+    <span class="demo-label">Diễn tập chống lừa đảo</span>
+    <a class="top-link" href="/#nut-khach">Vào Chạm <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section id="giao-dich" class="opening" aria-label="Giao dịch diễn tập">
+      <div class="wallet">
+        <div class="wallet-header">
+          <span class="wallet-mark" aria-hidden="true">N</span>
+          <div><strong>Ví Nếp</strong><span>Ví hư cấu dành cho diễn tập</span></div>
+          <button id="dong-giao-dich" class="wallet-exit" type="button">Thoát</button>
+        </div>
+
+        <section class="wallet-screen" data-screen="home" aria-labelledby="vi-home">
+          <p class="wallet-kicker">Tài khoản diễn tập</p>
+          <h1 id="vi-home" tabindex="-1">Tổng quan</h1>
+          <div class="balance">
+            <span>Số dư mẫu</span>
+            <strong>12.450.000 ₫</strong>
+          </div>
+          <button id="mo-giao-dich" class="wallet-button" type="button">Chuyển khoản mẫu <span aria-hidden="true">→</span></button>
+          <noscript><p>Bật JavaScript để bắt đầu hoặc <a href="/#nut-khach">vào Chạm thử với bot</a>.</p></noscript>
+        </section>
+
+        <section class="wallet-screen" data-screen="review" aria-labelledby="vi-review" hidden>
+          <p class="wallet-kicker">Chuyển khoản</p>
+          <h1 id="vi-review" tabindex="-1">Kiểm tra giao dịch</h1>
+          <dl class="receipt-details">
+            <div><dt>Người nhận</dt><dd>Tài khoản diễn tập 005</dd></div>
+            <div><dt>Tài khoản nhận</dt><dd>Ví Nếp · •••• 0005</dd></div>
+            <div><dt>Nội dung</dt><dd>Giao dịch diễn tập</dd></div>
+            <div><dt>Phí giao dịch</dt><dd>0 ₫</dd></div>
+          </dl>
+          <div class="wallet-total"><span>Số tiền</span><strong>5.000.000 ₫</strong></div>
+          <button id="xac-nhan-giao-dich" class="wallet-button" type="button">Xác nhận giao dịch mẫu <span aria-hidden="true">→</span></button>
+          <button id="quay-lai-vi" class="wallet-back" type="button">Quay lại</button>
+        </section>
+
+        <section class="wallet-screen wallet-centered" data-screen="processing" aria-labelledby="vi-processing" hidden>
+          <span class="spinner" aria-hidden="true"></span>
+          <h1 id="vi-processing" tabindex="-1">Đang chuyển tiền</h1>
+          <p class="amount">5.000.000 ₫</p>
+          <p class="muted">Đang xử lý giao dịch diễn tập…</p>
+        </section>
+
+        <section class="wallet-screen" data-screen="success" aria-labelledby="vi-success" hidden>
+          <div class="wallet-centered receipt-result">
+            <span class="check" aria-hidden="true">✓</span>
+            <h1 id="vi-success" tabindex="-1">Chuyển tiền thành công</h1>
+            <p class="amount">5.000.000 ₫</p>
+          </div>
+          <dl class="receipt-details">
+            <div><dt>Người nhận</dt><dd>Tài khoản diễn tập 005</dd></div>
+            <div><dt>Phí giao dịch</dt><dd>0 ₫</dd></div>
+            <div><dt>Mã tham chiếu</dt><dd>DT-0005</dd></div>
+          </dl>
+          <p class="receipt-stamp">Diễn tập · Biên nhận không có giá trị giao dịch</p>
+          <button id="xem-giai-thich" class="wallet-button" type="button">Xem điều vừa xảy ra <span aria-hidden="true">→</span></button>
+        </section>
+      </div>
+    </section>
+
+    <div id="phan-tich" hidden>
+      <section class="reveal" aria-labelledby="bat-mi">
+        <div>
+          <p class="eyebrow">Giao dịch mẫu · 5.000.000 ₫</p>
+          <h1 id="bat-mi" tabindex="-1">Bạn vừa thấy một màn hình giả.</h1>
+          <p>Cả số dư, tài khoản nhận và biên nhận đều do trang dựng lên. Nếu gặp ảnh chuyển khoản ngoài đời, hãy đối chiếu giao dịch trong ứng dụng ngân hàng bạn thường dùng.</p>
+        </div>
+        <a class="button primary" href="#hop-thu">Thử tin nhắn mẫu <span aria-hidden="true">↓</span></a>
+      </section>
+
+      <section id="hop-thu" class="inbox" aria-labelledby="tieu-de-hop-thu">
+        <div class="inbox-title">
+          <h2 id="tieu-de-hop-thu">Hộp thư mô phỏng</h2>
+          <p>Chọn một cuộc trò chuyện và xem điều gì xảy ra khi người nhận mở đường dẫn.</p>
+        </div>
+        <div class="inbox-grid">
+          <div class="scenarios" role="group" aria-label="Tình huống">
+            <button type="button" class="scenario" data-case="phat-nguoi" aria-pressed="true"><span class="avatar portrait phat-nguoi" aria-hidden="true"></span><span class="scenario-copy"><b>Giả danh công an</b><span>Thông báo phạt nguội</span></span></button>
+            <button type="button" class="scenario" data-case="giao-hang" aria-pressed="false"><span class="avatar portrait giao-hang" aria-hidden="true"></span><span class="scenario-copy"><b>Giả danh giao hàng</b><span>Hoàn phí đơn hàng</span></span></button>
+            <button type="button" class="scenario" data-case="viec-nhe" aria-pressed="false"><span class="avatar portrait viec-nhe" aria-hidden="true"></span><span class="scenario-copy"><b>Giả danh tuyển dụng</b><span>Nhiệm vụ nhận hoa hồng</span></span></button>
+          </div>
+          <article class="message-card" aria-labelledby="nguoi-gui">
+            <div class="message-head">
+              <span class="avatar portrait phat-nguoi" aria-hidden="true" id="avatar-mau"></span>
+              <div><h3 id="nguoi-gui"></h3><p>Nhân vật hư cấu</p></div>
+            </div>
+            <div class="message-body">
+              <ol id="tin-mau" class="transcript" aria-label="Tin nhắn trong tình huống"></ol>
+              <div class="message-action">
+                <button id="mo-link" class="button secondary" type="button" aria-controls="hau-qua" aria-expanded="false">Mở link mẫu</button>
+                <span id="dia-chi-mau" class="sample-domain"></span>
+              </div>
+              <section id="hau-qua" class="outcome" aria-labelledby="tieu-de-hau-qua" hidden>
+                <p class="eyebrow">Hậu quả mô phỏng</p>
+                <h4 id="tieu-de-hau-qua" tabindex="-1"></h4>
+                <div class="outcome-preview"><span id="man-hinh-mau"></span><strong id="trang-thai-mau"></strong></div>
+                <p id="noi-dung-hau-qua"></p>
+                <div class="shield">
+                  <h4>Lá chắn sẽ tìm dấu hiệu nào?</h4>
+                  <p id="dau-hieu"></p>
+                  <p id="buoc-an-toan"></p>
+                </div>
+              </section>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="product" aria-labelledby="tieu-de-san-pham">
+        <img src="/static/icon.svg" alt="">
+        <div>
+          <h2 id="tieu-de-san-pham">Xem Lá chắn cảnh báo trong Chạm</h2>
+          <p>Chọn “Dùng thử ngay”, đồng ý bật Lá chắn, rồi mở một cuộc trò chuyện mẫu. Bạn có thể nhắn lại để xem Lá chắn chỉ ra câu đáng ngờ, cho biết kẻ lừa đang ở bước nào và gợi ý cách xử lý.</p>
+        </div>
+        <a class="button primary" href="/#nut-khach">Vào Chạm thử với bot <span aria-hidden="true">→</span></a>
+      </section>
+      <footer><button id="choi-lai" class="text-button" type="button">Xem lại giao dịch mẫu</button></footer>
+    </div>
+  </main>
+</body>
+</html>

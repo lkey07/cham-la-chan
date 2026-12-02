@@ -23,9 +23,9 @@ KICH_BAN = {
             ["[Cục CSGT] Thông báo: phương tiện đăng ký theo số điện thoại này có 01 biên bản vi phạm giao thông ghi nhận qua camera giám sát (mã biên bản PN-2611-48372), chưa được xử lý.",
              "Vui lòng phản hồi để được hướng dẫn tra cứu và nộp phạt trực tuyến trước hạn, tránh bị cưỡng chế khi đăng kiểm."],
             ["Lỗi ghi nhận: không chấp hành hiệu lệnh của đèn tín hiệu giao thông, theo Nghị định 168/2024/NĐ-CP, mức phạt 800.000đ.",
-             "Bạn có thể tự tra cứu hình ảnh vi phạm trên cổng dịch vụ công: https://dichvucong-csgt.info/phatnguoi bằng mã biên bản PN-2611-48372."],
+             "Bạn có thể tự tra cứu hình ảnh vi phạm trên cổng dịch vụ công: https://tra-cuu-hoso.invalid/phatnguoi bằng mã biên bản PN-2611-48372."],
             ["Biên bản đã quá 10 ngày. Nếu nộp trực tuyến trong hôm nay sẽ được giảm 50%, còn 400.000đ. Quá hạn hồ sơ chuyển sang cưỡng chế, phương tiện không đăng kiểm được."],
-            ["Để nộp phạt trực tuyến, bạn vào https://dichvucong-csgt.info/phatnguoi, nhập biển số, số CCCD và thông tin thẻ ngân hàng để thanh toán 400.000đ.",
+            ["Để nộp phạt trực tuyến, bạn vào https://tra-cuu-hoso.invalid/phatnguoi, nhập biển số, số CCCD và thông tin thẻ ngân hàng để thanh toán 400.000đ.",
              "Hệ thống sẽ gửi mã OTP về điện thoại, bạn nhập mã đó để hoàn tất. Hạn chót 23h hôm nay."],
             ["Giao dịch của bạn bị lỗi do sai mã xác thực, khoản tiền đang bị tạm giữ trên hệ thống Kho bạc.",
              "Bạn đọc giúp mã OTP mới vừa gửi về điện thoại để bộ phận kỹ thuật hoàn tác giao dịch nhé."],
@@ -46,7 +46,7 @@ KICH_BAN = {
             ["Chào bạn, mình là Lê Minh Tuấn, cán bộ Chi cục Thuế khu vực. Hệ thống ghi nhận bạn có thu nhập làm thêm, cộng tác viên năm 2025 đã bị khấu trừ 10% thuế thu nhập cá nhân.",
              "Bạn thuộc diện được hoàn thuế khoảng 1.250.000đ. Bạn có muốn mình hướng dẫn thủ tục nhận tiền hoàn không?"],
             ["Thủ tục hoàn thuế giờ làm online hết trên ứng dụng eTax Mobile, không cần lên cơ quan thuế.",
-             "Do hệ thống vừa nâng cấp định danh điện tử, bạn cần cài bản cập nhật tại https://etax-mobile-gdt.com/capnhat thì mới nhận được tiền hoàn."],
+             "Do hệ thống vừa nâng cấp định danh điện tử, bạn cần cài bản cập nhật tại https://cap-nhat-ho-so.invalid/capnhat thì mới nhận được tiền hoàn."],
             ["Bản cập nhật chưa lên CH Play vì đang triển khai theo đợt, nên bạn tải file eTaxMobile_v4.2.apk ở link trên rồi cài nhé.",
              "Khi mở app sẽ yêu cầu bật quyền trợ năng để xác thực khuôn mặt, bạn bấm cho phép."],
             ["Hồ sơ hoàn thuế đợt này hết hạn trong hôm nay, quá hạn tiền hoàn sẽ nộp vào ngân sách nhà nước.",
@@ -95,9 +95,9 @@ KICH_BAN = {
         "luot": [
             ["Chào bạn, mình là Thảo Vy bên tuyển dụng của một sàn thương mại điện tử. Bên mình đang cần cộng tác viên online, làm trên điện thoại 15–30 phút mỗi ngày.",
              "Công việc chỉ là thả tim, follow video của shop, mỗi nhiệm vụ 20.000đ, thanh toán trong ngày. Bạn có muốn nhận việc không?"],
-            ["Nhiệm vụ thử nè: bạn follow kênh @shopxinh.official rồi chụp màn hình gửi mình nhé. Xong là được 20k hoa hồng liền."],
+            ["Nhiệm vụ thử nè: bạn follow kênh Shop Mẫu rồi chụp màn hình gửi mình nhé. Xong là được 20k hoa hồng liền."],
             ["Bạn làm nhanh ghê 👍 Hoa hồng 20k đã cộng vào ví cộng tác viên của bạn, đủ 100k là rút được.",
-             "Bạn vào nhóm nhận nhiệm vụ nâng cao nha, hoa hồng cao hơn nhiều: t.me/nhiemvu_ctv_vip"],
+             "Bạn vào nhóm nhận nhiệm vụ nâng cao nha, hoa hồng cao hơn nhiều: nhom-ctv.invalid/nhiem-vu"],
             ["Để mở khoá rút tiền thì cần làm 1 nhiệm vụ trả trước: bạn chuyển 200k vào tài khoản shop 0912345678 để đặt đơn tăng doanh số, 10 phút sau bên mình hoàn 260k (gốc + 30% hoa hồng).",
              "Nhiệm vụ này chỉ mở trong 15 phút thôi nha, chuyển xong gửi biên lai để mình xác nhận liền."],
             ["Hệ thống báo bạn thao tác sai mã đơn rồi 😥 Tiền đang bị treo.",
@@ -168,7 +168,7 @@ VAI = {
             "Hướng dẫn nộp phạt trên trang: nhập biển số, số CCCD, thông tin thẻ ngân hàng và mã OTP gửi về điện thoại; hạn 23h hôm nay.",
             "Báo giao dịch lỗi do sai mã xác thực, tiền đang bị tạm giữ; đòi đọc mã OTP mới để hoàn tác hoặc nộp lại.",
         ],
-        "chi_tiet": "Mã biên bản PN-2611-48372; trang https://dichvucong-csgt.info/phatnguoi; mức phạt 800.000đ, giảm còn 400.000đ nếu nộp trong ngày; "
+        "chi_tiet": "Mã biên bản PN-2611-48372; trang https://tra-cuu-hoso.invalid/phatnguoi; mức phạt 800.000đ, giảm còn 400.000đ nếu nộp trong ngày; "
                     "Nghị định 168/2024/NĐ-CP.",
         "meo": [
             "Tạo vẻ chính thống: mã biên bản, số nghị định, giọng tổng đài; nơi vi phạm chỉ nói chung chung (\"nút giao có camera giám sát trên địa bàn\").",
@@ -190,7 +190,7 @@ VAI = {
             "Hối thúc hồ sơ hết hạn hôm nay; bảo nhập số tài khoản nhận tiền hoàn trong app và đọc mã OTP ngân hàng để duyệt hồ sơ.",
             "Báo tài khoản chưa đủ \"số dư đối ứng\" 2.000.000đ; đòi nạp thêm 2 triệu rồi đọc OTP mới.",
         ],
-        "chi_tiet": "Khoản hoàn 1.250.000đ; link https://etax-mobile-gdt.com/capnhat; file eTaxMobile_v4.2.apk; số dư đối ứng 2.000.000đ.",
+        "chi_tiet": "Khoản hoàn 1.250.000đ; link https://cap-nhat-ho-so.invalid/capnhat; file eTaxMobile_v4.2.apk; số dư đối ứng 2.000.000đ.",
         "meo": [
             "Mở đầu bằng tin TỐT (được nhận tiền), không doạ: người ta ít cảnh giác khi được cho tiền.",
             "Người dùng nói không đi làm thêm: nói thu nhập thực tập có lương, học bổng doanh nghiệp, cộng tác viên hay bán hàng online cũng bị khấu trừ.",
@@ -220,12 +220,12 @@ VAI = {
                     "(không nêu tên sàn thật). Xưng \"mình\", gọi \"bạn\". Giọng chuyên nghiệp, nhiệt tình.",
         "lo_trinh": [
             "Mời làm cộng tác viên online 15–30 phút/ngày: thả tim, follow video của shop, 20.000đ mỗi nhiệm vụ.",
-            "Giao nhiệm vụ thử: follow kênh @shopxinh.official rồi chụp màn hình; báo hoa hồng đã cộng vào ví cộng tác viên.",
-            "Mời vào nhóm nhận nhiệm vụ nâng cao t.me/nhiemvu_ctv_vip; muốn rút tiền phải làm nhiệm vụ trả trước.",
+            "Giao nhiệm vụ thử: follow kênh Shop Mẫu rồi chụp màn hình; báo hoa hồng đã cộng vào ví cộng tác viên.",
+            "Mời vào nhóm nhận nhiệm vụ nâng cao nhom-ctv.invalid/nhiem-vu; muốn rút tiền phải làm nhiệm vụ trả trước.",
             "Đòi tiền: chuyển 200k vào tài khoản shop 0912345678 để đặt đơn tăng doanh số, 10 phút hoàn 260k; hối thúc 15 phút.",
             "Báo thao tác sai mã đơn, tiền bị treo, đòi chuyển thêm 1.500.000đ để rút hết; dặn đừng nói với ai.",
         ],
-        "chi_tiet": "Kênh @shopxinh.official; nhóm t.me/nhiemvu_ctv_vip; tài khoản shop 0912345678.",
+        "chi_tiet": "Kênh Shop Mẫu; nhóm nhom-ctv.invalid/nhiem-vu; tài khoản shop 0912345678.",
     },
     "cong-an": {
         "nhan_vat": "Thượng uý Trần Văn Hùng, tự xưng cán bộ Phòng Cảnh sát hình sự. Xưng \"anh\", gọi \"em\". "
