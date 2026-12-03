@@ -4,7 +4,7 @@ Chạm là ứng dụng nhắn tin trên web. **Lá chắn** đi kèm Chạm: kh
 
 - **Sản phẩm chạy thật:** https://cham-la-chan.vercel.app (mở trên trình duyệt laptop hoặc điện thoại)
 - **Tài khoản dùng thử:** A (người dùng, đã bật Lá chắn) `0900000011`, B (đóng vai kẻ lừa) `0900000022`, mật khẩu `cham2026`. Hoặc bấm **“Dùng thử ngay, không cần đăng ký”** để chat với bot.
-- **Hướng dẫn sử dụng:** `bao-cao/huong-dan-su-dung.pdf`
+- **Hướng dẫn sử dụng:** file PDF nộp kèm bài thi.
 
 ## Cấu trúc thư mục
 
@@ -12,11 +12,9 @@ Chạm là ứng dụng nhắn tin trên web. **Lá chắn** đi kèm Chạm: kh
 |---|---|
 | `nhan-tin/` | App Chạm + Lá chắn (FastAPI + HTML/CSS/JS thuần): tài khoản, nhắn tin, bạn bè, chặn/báo cáo, Lá chắn, Vòng tròn tin cậy, bot dùng thử, trang giới thiệu (`static/demo.*`) |
 | `nhan-tin/kiem-thu/` | Bộ kiểm thử API và giao diện (Playwright) |
+| `nhan-tin/demo_hai_man_hinh.py` | Mở 2 cửa sổ (kẻ lừa và nạn nhân) chạy một kịch bản mẫu để xem demo, có thể quay lại thành video |
 | `soi-kich-ban/` | Lõi phân tích: prompt, gọi Gemini, che thông tin cá nhân, đánh giá trên bộ dữ liệu |
 | `du-lieu/` | Kho 28 thẻ chiêu lừa (có nguồn), bộ ca dev và bộ ca kiểm thử, script kiểm tra dữ liệu |
-| `web/` | Bản web đầu tiên “dán đoạn chat để kiểm tra” (tiền thân của Lá chắn, giữ lại để tham khảo) |
-| `bao-cao/` | Báo cáo nghiên cứu, tài liệu luồng UX, hướng dẫn sử dụng |
-| `video-demo/` | Script và dữ liệu hư cấu dùng để quay demo |
 
 ## Cách chạy trên máy
 
@@ -55,7 +53,7 @@ python soi-kich-ban/danh_gia.py          # chấm lõi phân tích trên bộ ca
 - **Cơ sở dữ liệu:** SQLite khi chạy trên máy, PostgreSQL (Neon) khi chạy thật.
 - **AI:** Google Gemini API qua thư viện `google-genai`, trả kết quả dạng JSON theo schema cố định.
 - **Hạ tầng:** Vercel (serverless Python, vùng Singapore), Neon Postgres.
-- **Kiểm thử, quay demo:** Playwright với Microsoft Edge, FFmpeg.
+- **Kiểm thử, demo:** Playwright với Microsoft Edge.
 
 **Cách Lá chắn hoạt động:**
 1. Máy của người được bảo vệ báo có tin mới. Máy chủ tự đọc tối đa 30 tin gần nhất từ cơ sở dữ liệu, không tin dữ liệu do trình duyệt gửi lên.
@@ -77,7 +75,7 @@ python soi-kich-ban/danh_gia.py          # chấm lõi phân tích trên bộ ca
 | psycopg 3 | Kết nối PostgreSQL | LGPL-3.0 |
 | Playwright | Kiểm thử giao diện, quay demo | Apache-2.0 |
 | requests | Gọi API trong kiểm thử | Apache-2.0 |
-| imageio-ffmpeg, FFmpeg | Ghép video demo | BSD-2-Clause, LGPL/GPL |
+| imageio-ffmpeg, FFmpeg | Quay video trong script demo (tuỳ chọn) | BSD-2-Clause, LGPL/GPL |
 | Phông chữ Be Vietnam Pro (Google Fonts) | Phông chữ giao diện | SIL Open Font License 1.1 |
 
 Đội dùng các thư viện ở dạng phụ thuộc (cài qua pip), không sửa mã nguồn của chúng.
@@ -86,7 +84,7 @@ python soi-kich-ban/danh_gia.py          # chấm lõi phân tích trên bộ ca
 
 | Công cụ | Dùng ở đâu | Cách dùng |
 |---|---|---|
-| Google Gemini API (`gemini-3.5-flash-lite`, dự phòng `gemini-3.5-flash`, `gemini-3.1-flash-lite`) | Trong sản phẩm | Lõi phân tích của Lá chắn; đóng vai kẻ lừa cho bot dùng thử; chép lại nội dung ảnh chụp màn hình ở bản web đầu tiên |
+| Google Gemini API (`gemini-3.5-flash-lite`, dự phòng `gemini-3.5-flash`, `gemini-3.1-flash-lite`) | Trong sản phẩm | Lõi phân tích của Lá chắn; đóng vai kẻ lừa cho bot dùng thử |
 | Claude Code (Anthropic) | Trong quá trình phát triển | Trợ lý lập trình: viết và sửa mã, giao diện, bộ kiểm thử, script quay demo; hỗ trợ soạn tài liệu và bản nháp dữ liệu. Đội thi định hướng sản phẩm, kiểm tra kết quả và chịu trách nhiệm toàn bộ nội dung nộp |
 
 ## Tài sản có sẵn
