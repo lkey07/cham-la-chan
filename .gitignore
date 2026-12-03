@@ -36,3 +36,6 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# File nộp bài
+nop-bai/

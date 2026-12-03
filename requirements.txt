@@ -1,0 +1,12 @@
+# Chạy app Chạm + Lá chắn (nhan-tin/) và lõi phân tích (soi-kich-ban/)
+fastapi>=0.115
+uvicorn[standard]>=0.30
+google-genai>=1.0
+python-dotenv>=1.0
+pyyaml>=6
+# Chỉ cần khi dùng Postgres (đặt DATABASE_URL); chạy trên máy thì SQLite có sẵn trong Python
+psycopg[binary]>=3.2
+
+# Chỉ cần để chạy bộ kiểm thử và script quay demo
+playwright>=1.45
+requests>=2.31
