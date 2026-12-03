@@ -8,6 +8,9 @@
   <meta name="description" content="Trải nghiệm tình huống lừa đảo mô phỏng và thử Lá chắn trong Chạm.">
   <title>Trải nghiệm Lá chắn · Chạm</title>
   <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="/static/demo.css">
   <script src="/static/demo.js" defer></script>
 </head>
@@ -15,11 +18,12 @@
   <header class="top">
     <a class="brand" href="/app" aria-label="Chạm, trang chính"><img src="/static/icon.svg" alt=""> Chạm</a>
     <span class="demo-label">Diễn tập chống lừa đảo</span>
-    <a class="top-link" href="/app#nut-khach">Vào Chạm <span aria-hidden="true">↗</span></a>
+    <a class="top-link" href="/app#nut-khach">Vào Chạm <span aria-hidden="true">→</span></a>
   </header>
 
   <main>
     <section id="giao-dich" class="opening" aria-label="Giao dịch diễn tập">
+      <p class="opening-lead">Bắt đầu bằng một việc quen thuộc: chuyển tiền.</p>
       <div class="wallet">
         <div class="wallet-header">
           <span class="wallet-mark" aria-hidden="true">N</span>
@@ -32,7 +36,7 @@
           <h1 id="vi-home" tabindex="-1">Tổng quan</h1>
           <div class="balance">
             <span>Số dư mẫu</span>
-            <strong>12.450.000 ₫</strong>
+            <strong>12.450.000đ</strong>
           </div>
           <button id="mo-giao-dich" class="wallet-button" type="button">Chuyển khoản mẫu <span aria-hidden="true">→</span></button>
           <noscript><p>Bật JavaScript để bắt đầu hoặc <a href="/app#nut-khach">vào Chạm thử với bot</a>.</p></noscript>
@@ -45,9 +49,9 @@
             <div><dt>Người nhận</dt><dd>Tài khoản diễn tập 005</dd></div>
             <div><dt>Tài khoản nhận</dt><dd>Ví Nếp · •••• 0005</dd></div>
             <div><dt>Nội dung</dt><dd>Giao dịch diễn tập</dd></div>
-            <div><dt>Phí giao dịch</dt><dd>0 ₫</dd></div>
+            <div><dt>Phí giao dịch</dt><dd>0đ</dd></div>
           </dl>
-          <div class="wallet-total"><span>Số tiền</span><strong>5.000.000 ₫</strong></div>
+          <div class="wallet-total"><span>Số tiền</span><strong>5.000.000đ</strong></div>
           <button id="xac-nhan-giao-dich" class="wallet-button" type="button">Xác nhận giao dịch mẫu <span aria-hidden="true">→</span></button>
           <button id="quay-lai-vi" class="wallet-back" type="button">Quay lại</button>
         </section>
@@ -55,7 +59,7 @@
         <section class="wallet-screen wallet-centered" data-screen="processing" aria-labelledby="vi-processing" hidden>
           <span class="spinner" aria-hidden="true"></span>
           <h1 id="vi-processing" tabindex="-1">Đang chuyển tiền</h1>
-          <p class="amount">5.000.000 ₫</p>
+          <p class="amount">5.000.000đ</p>
           <p class="muted">Đang xử lý giao dịch diễn tập…</p>
         </section>
 
@@ -63,11 +67,11 @@
           <div class="wallet-centered receipt-result">
             <span class="check" aria-hidden="true">✓</span>
             <h1 id="vi-success" tabindex="-1">Chuyển tiền thành công</h1>
-            <p class="amount">5.000.000 ₫</p>
+            <p class="amount">5.000.000đ</p>
           </div>
           <dl class="receipt-details">
             <div><dt>Người nhận</dt><dd>Tài khoản diễn tập 005</dd></div>
-            <div><dt>Phí giao dịch</dt><dd>0 ₫</dd></div>
+            <div><dt>Phí giao dịch</dt><dd>0đ</dd></div>
             <div><dt>Mã tham chiếu</dt><dd>DT-0005</dd></div>
           </dl>
           <p class="receipt-stamp">Diễn tập · Biên nhận không có giá trị giao dịch</p>
@@ -79,7 +83,7 @@
     <div id="phan-tich" hidden>
       <section class="reveal" aria-labelledby="bat-mi">
         <div>
-          <p class="eyebrow">Giao dịch mẫu · 5.000.000 ₫</p>
+          <p class="eyebrow">Giao dịch mẫu · 5 triệu đồng</p>
           <h1 id="bat-mi" tabindex="-1">Bạn vừa thấy một màn hình giả.</h1>
           <p>Cả số dư, tài khoản nhận và biên nhận đều do trang dựng lên. Nếu gặp ảnh chuyển khoản ngoài đời, hãy đối chiếu giao dịch trong ứng dụng ngân hàng bạn thường dùng.</p>
         </div>
@@ -114,9 +118,9 @@
                 <div class="outcome-preview"><span id="man-hinh-mau"></span><strong id="trang-thai-mau"></strong></div>
                 <p id="noi-dung-hau-qua"></p>
                 <div class="shield">
-                  <h4>Lá chắn sẽ tìm dấu hiệu nào?</h4>
+                  <h4><img src="/static/icon.svg" alt=""> Lá chắn sẽ tìm dấu hiệu nào?</h4>
                   <p id="dau-hieu"></p>
-                  <p id="buoc-an-toan"></p>
+                  <p><b>Nên làm:</b> <span id="buoc-an-toan"></span></p>
                 </div>
               </section>
             </div>

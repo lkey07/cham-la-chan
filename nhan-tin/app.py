@@ -1011,7 +1011,8 @@ def trang_demo():
         headers={
             "Cache-Control": "no-cache",
             "Content-Security-Policy": (
-                "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; "
+                "default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; "
+                "font-src https://fonts.gstatic.com; img-src 'self'; "
                 "base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
             ),
         },
