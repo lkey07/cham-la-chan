@@ -86,6 +86,7 @@ python soi-kich-ban/danh_gia.py          # chấm lõi phân tích trên bộ ca
 |---|---|---|
 | Google Gemini API (`gemini-3.5-flash-lite`, dự phòng `gemini-3.5-flash`, `gemini-3.1-flash-lite`) | Trong sản phẩm | Lõi phân tích của Lá chắn; đóng vai kẻ lừa cho bot dùng thử |
 | Claude Code (Anthropic) | Trong quá trình phát triển | Trợ lý lập trình: viết và sửa mã, giao diện, bộ kiểm thử, script quay demo; hỗ trợ soạn tài liệu và bản nháp dữ liệu. Đội thi định hướng sản phẩm, kiểm tra kết quả và chịu trách nhiệm toàn bộ nội dung nộp |
+| Công cụ AI tạo ảnh | Trong trang giới thiệu | Tạo 3 ảnh đại diện cho nhân vật hư cấu (`demo-avatars.jpg`) |
 
 ## Tài sản có sẵn
 
@@ -94,7 +95,7 @@ Toàn bộ mã nguồn trong repo do đội viết trong thời gian cuộc thi.
 - Các thư viện mã nguồn mở và phông chữ ở mục trên.
 - Dịch vụ của bên thứ ba: Google Gemini API, Vercel, Neon (gói miễn phí).
 - Kiến thức về chiêu lừa: tổng hợp từ báo chí và cảnh báo công khai của cơ quan chức năng, có ghi nguồn từng thẻ (xem mục Dữ liệu).
-- Ảnh đại diện 3 nhân vật hư cấu trong trang giới thiệu (`nhan-tin/static/demo-avatars.jpg`), do thành viên đội bổ sung.
+- Ảnh đại diện 3 nhân vật hư cấu trong trang giới thiệu (`nhan-tin/static/demo-avatars.jpg`): do thành viên đội tạo bằng công cụ AI tạo ảnh, không phải ảnh người thật.
 
 Biểu tượng ứng dụng, giao diện, ví “Ví Nếp” và mọi nhân vật, tên, số tài khoản, đường link trong demo và bot đều do đội tự tạo và là hư cấu. Đường link mẫu dùng đuôi `.invalid` nên không trỏ tới trang thật nào.
 
