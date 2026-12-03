@@ -992,7 +992,15 @@ def phan_tich(hid: int, uid: int = Depends(nguoi_dung_hien_tai)):
 
 # ───────────────────────── Trang ─────────────────────────
 @app.get("/")
-def trang_chu():
+def trang_chu(req: Request):
+    """Chưa đăng nhập: mở phần demo trước, nút trong demo dẫn vào /app. Đã đăng nhập: vào thẳng app."""
+    if _doc_phien(req.cookies.get(TEN_COOKIE)) is None:
+        return trang_demo()
+    return trang_app()
+
+
+@app.get("/app")
+def trang_app():
     return FileResponse(THU_MUC / "static" / "index.html", headers={"Cache-Control": "no-cache"})
 
 

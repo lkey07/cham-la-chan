@@ -33,7 +33,7 @@ def theo_doi(trang, ten):
 
 
 def dang_ky(trang, so, ten):
-    trang.goto(URL + "/")
+    trang.goto(URL + "/app")
     trang.click("#tab-dk")
     trang.fill("[name=so_dien_thoai]", so)
     trang.fill("[name=ten_hien_thi]", ten)
@@ -55,7 +55,7 @@ with sync_playwright() as pw:
     print("A. Dùng thử: khách + bot (390px)")
     dt = br.new_context(viewport={"width": 390, "height": 780}, is_mobile=True, has_touch=True, device_scale_factor=2, locale="vi-VN").new_page()
     theo_doi(dt, "khách")
-    dt.goto(URL + "/")
+    dt.goto(URL + "/app")
     dt.click("#nut-khach")
     dt.locator("#hop-thoai").wait_for(state="visible")
     dt.get_by_role("button", name="Đồng ý và bật").click()

@@ -72,7 +72,7 @@ def noi(trang, text: str):
 
 
 def dang_ky(trang, so: str, ten: str, bat_la_chan: bool):
-    trang.goto(URL + "/")
+    trang.goto(URL + "/app")
     trang.click("#tab-dk")
     trang.locator("[name=so_dien_thoai]").press_sequentially(so, delay=GO)
     trang.locator("[name=ten_hien_thi]").press_sequentially(ten, delay=GO)
@@ -249,7 +249,7 @@ def main():
         br_lua = pw.chromium.launch(channel="msedge", headless=a.an,
                                     args=chung + ["--window-position=0,0", f"--window-size={rong_lua},{cao}"])
         lua = br_lua.new_context(no_viewport=True, locale="vi-VN").new_page()
-        nn.goto(URL + "/"); lua.goto(URL + "/")
+        nn.goto(URL + "/app"); lua.goto(URL + "/app")
 
         if a.quay:
             vung = xep_cua_so(lua, nn, rong_lua) if sys.platform == "win32" else None

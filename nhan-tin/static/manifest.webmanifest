@@ -2,7 +2,7 @@
   "name": "Chạm",
   "short_name": "Chạm",
   "description": "Nhắn tin với bạn bè, có Lá chắn tự nhận ra dấu hiệu lừa đảo.",
-  "start_url": "/",
+  "start_url": "/app",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#9d0a5b",

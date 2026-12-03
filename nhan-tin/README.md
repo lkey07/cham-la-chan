@@ -125,9 +125,9 @@ Lưu ý khi chạy trên Vercel:
 
 ## Demo dành cho ban giám khảo
 
-Link demo public cho BGK: [Trải nghiệm Chạm và Lá chắn](https://cham-la-chan.vercel.app/demo). Demo nằm chung trang web với app Chạm, nút **Vào Chạm thử với bot** chuyển sang trang chính trên cùng trang web.
+Link cho BGK: [Trải nghiệm Chạm và Lá chắn](https://cham-la-chan.vercel.app). Chưa đăng nhập thì trang chủ `/` mở phần demo trước; nút **Vào Chạm thử với bot** dẫn vào app tại `/app`. Đã đăng nhập (kể cả khách dùng thử) thì `/` vào thẳng app. `/demo` luôn mở phần demo; màn hình đăng nhập có link **Xem lại phần giới thiệu** quay về đó.
 
-Mở `http://127.0.0.1:8770/demo` khi chạy local.
+Khi chạy local: `http://127.0.0.1:8770` (demo) và `http://127.0.0.1:8770/app` (app).
 
 1. Từ tổng quan Ví Nếp, bấm **Chuyển khoản mẫu** → **Xác nhận giao dịch mẫu**. Sau khi biên nhận 5.000.000 ₫ hiện ra, bấm **Xem điều vừa xảy ra** để mở phần giải thích. Nút **Thoát** mở phần giải thích ngay từ bất kỳ bước nào.
 2. Trong **Hộp thư mô phỏng**, thử các tình huống mạo danh công an báo phạt nguội, giao hàng báo hoàn phí và tuyển cộng tác viên. Nút **Mở link mẫu** chỉ mở phần mô tả hậu quả và dấu hiệu nhận biết trong cùng trang.
@@ -135,6 +135,6 @@ Mở `http://127.0.0.1:8770/demo` khi chạy local.
 
 Tin mời BGK có thể gửi cùng link:
 
-> Kính mời Ban Giám khảo trải nghiệm demo Chạm và Lá chắn tại https://cham-la-chan.vercel.app/demo. Phần mở đầu có một tình huống giao dịch mô phỏng. Sau đó, Quý Ban có thể dùng thử Lá chắn cùng các bot mà không cần đăng ký tài khoản.
+> Kính mời Ban Giám khảo trải nghiệm demo Chạm và Lá chắn tại https://cham-la-chan.vercel.app. Phần mở đầu có một tình huống giao dịch mô phỏng. Sau đó, Quý Ban có thể dùng thử Lá chắn cùng các bot mà không cần đăng ký tài khoản.
 
 Các tình huống trong hộp thư dựa trên cảnh báo công khai về [mạo danh công an báo phạt nguội](https://www.bocongan.gov.vn/bai-viet/canh-bao-thu-doan-gia-danh-co-quan-cong-an-gui-tin-nhan-phat-nguoi-kem-duong-link-gia-mao-de-lua-dao-chiem-doat-tai-san-1788945012), [lừa đảo trong giao dịch mua hàng online](https://hvktcnan.bocongan.gov.vn/TrangChu/tin-tuc/2175-tinh-trang-lua-dao-truc-tuyen-hien-nay-va-nhung-van-de-dat-ra-doi-voi-luc-luong-cong-an-trong-cong-tac-phong-chong-toi-pham-lua-dao-truc-tuyen.html) và [tuyển cộng tác viên online](https://congan.vinhlong.gov.vn/canh-bao-phuong-thuc-thu-doan-cua-toi-pham/canh-giac-voi-thu-doan-lua-dao-tuyen-cong-tac-vien-online-7497.html).

@@ -300,6 +300,7 @@ a.nut{text-decoration:none;color:var(--ink)}
 .mo-ta-buoc{font-weight:600;margin:0 0 8px!important}
 
 /* ───── Dùng thử (màn đăng nhập) ───── */
+.ve-demo{display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--mute)}
 .hoac{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:16px 0 14px}
 .hoac::before,.hoac::after{content:"";flex:1;height:1px;background:var(--line)}
 .nut-thu{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px dashed var(--plum);background:var(--tint);color:var(--ink);border-radius:14px;padding:12px 14px}
