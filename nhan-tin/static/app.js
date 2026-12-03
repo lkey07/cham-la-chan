@@ -2,7 +2,7 @@
 /* Chạm: nhắn tin 1–1 bằng polling, Lá chắn tự phân tích khi có tin mới (chỉ khi người dùng đã đồng ý). */
 
 const $ = (s, r = document) => r.querySelector(s);
-const TEN_BUOC = ["Tiếp cận", "Tạo niềm tin", "Gây áp lực", "Đòi tiền, mã, link", "Đã làm theo"];
+const TEN_BUOC = ["Tiếp cận", "Tạo lòng tin", "Gây áp lực", "Đòi tiền, mã, link", "Đã làm theo"];
 // Nói bằng lời thường, theo việc kẻ lừa đang làm với người dùng (thay cho "bước 4/5").
 const BUOC_NGAN = ["Làm quen", "Tạo lòng tin", "Gây áp lực", "Đòi tiền/mã", "Bạn đã làm theo"];
 const BUOC_GON = ["Đang làm quen", "Đang tạo lòng tin", "Đang gây áp lực", "Đang đòi tiền/mã", "Bạn đã làm theo"];
@@ -396,7 +396,7 @@ async function lamLai(hid) {
 /* ───────── khung chat ───────── */
 function moHoiThoai(id, themLichSu = true) {
   S.the++; clearTimeout(S.hen); clearTimeout(S.henBot); S.henBot = null;
-  Object.assign(S, { htId: id, tin: [], cho: [], lastId: 0, cb: 0, canhBao: null, dangPhanTich: false, loiPhanTich: false, hen: null, luiDen: 0, dangTai: false, thuGon: false,
+  Object.assign(S, { htId: id, tin: [], cho: [], lastId: 0, cb: 0, canhBao: null, dangPhanTich: false, loiPhanTich: false, soLanLoi: 0, hen: null, luiDen: 0, dangTai: false, thuGon: false,
     qh: null, phongTap: null });
   const h = S.ds.find((x) => x.id === id);
   S.doiPhuong = h ? { ...h.doi_phuong, da_doc_den: 0 } : null;
@@ -502,14 +502,19 @@ async function chayPhanTich() {
   try {
     const r = await api(`/api/hoi-thoai/${id}/phan-tich`, { method: "POST" });
     if (the !== S.the) return;
-    S.loiPhanTich = false;
+    S.loiPhanTich = false; S.soLanLoi = 0;
     if (r.canh_bao) {
       const cu = S.canhBao;
       S.canhBao = r.canh_bao; S.cb = r.canh_bao.id;
       veTin(); veCanhBao(cu);
     } else if (r.bo_qua === "nhanh") S.luiDen = Date.now() + 15000;
   } catch {
-    if (the === S.the) { S.loiPhanTich = true; S.luiDen = Date.now() + 20000; }
+    if (the === S.the) {
+      // AI quá tải: tự thử lại sau ~20 giây, tối đa 3 lần liên tiếp (tin mới tới vẫn kích hoạt lại).
+      S.loiPhanTich = true; S.luiDen = Date.now() + 20000;
+      S.soLanLoi = (S.soLanLoi || 0) + 1;
+      if (S.soLanLoi <= 3) { clearTimeout(S.hen); S.hen = setTimeout(chayPhanTich, 20500); }
+    }
   } finally {
     if (the === S.the) { S.dangPhanTich = false; veChip(); }
   }
@@ -525,6 +530,7 @@ function veChip() {
   let cls = "", ic = IC.khienTat, chu = "Lá chắn tắt";
   if (S.laChan.tai_khoan && S.laChan.hoi_thoai) {
     if (S.dangPhanTich) { cls = "bat dang-xem"; ic = IC.khien; chu = "Đang xem…"; }
+    else if (S.loiPhanTich && !canhBaoHien()) { cls = "bat dang-xem"; ic = IC.khien; chu = "Đang thử lại…"; }
     else if (canhBaoHien()) { cls = S.canhBao.muc_do; ic = IC.khienCanh; chu = S.canhBao.muc_do === "nguy_hiem" ? "Nguy hiểm" : "Cần để ý"; }
     else { cls = "bat"; ic = IC.khienOk; chu = "Lá chắn bật"; }
   }
@@ -649,7 +655,8 @@ function veKhoaSoan() {
 function chuoiBuoc(cb) {
   // "Làm quen → Gây áp lực → Đòi tiền/mã": các giai đoạn Lá chắn đã thấy, theo thời gian.
   const ds = [];
-  for (const x of cb.lich_su || []) if (x.buoc > 0 && ds[ds.length - 1] !== x.buoc) ds.push(x.buoc);
+  // Chỉ ghi khi giai đoạn tăng lên: kết quả AI giữa các lần có thể dao động, "leo thang" không đi lùi.
+  for (const x of cb.lich_su || []) if (x.buoc > 0 && (!ds.length || x.buoc > ds[ds.length - 1])) ds.push(x.buoc);
   return ds.length > 1 ? ds.slice(-4).map((b) => BUOC_NGAN[b - 1]).join(" → ") : "";
 }
 function veCanhBao(cu) {

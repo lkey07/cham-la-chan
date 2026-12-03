@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Chạm và Lá chắn · Hướng dẫn sử dụng</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+  @page { size: A4; margin: 8mm 10mm; }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; font: 8.1pt/1.32 "Be Vietnam Pro", system-ui, sans-serif; color: #17131c; }
+  h1, h2, h3, p, ol, ul { margin: 0; }
+  .dau { display: flex; align-items: center; gap: 10px; padding-bottom: 6px; border-bottom: 2px solid #9d0a5b; }
+  .dau img { width: 34px; height: 34px; }
+  .dau h1 { font-size: 15pt; line-height: 1.1; letter-spacing: -.02em; }
+  .dau p { color: #655d6e; font-size: 8.4pt; margin-top: 2px; }
+  .vao { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 7px; }
+  .o { padding: 5px 10px; border-radius: 8px; }
+  .o.link { background: #fbe6f0; }
+  .o.link > a { color: #9d0a5b; font-size: 12pt; font-weight: 800; display: block; text-decoration: underline; text-underline-offset: 2px; }
+  .o.link > a small { font-size: 8pt; font-weight: 600; text-decoration: none; display: inline-block; margin-left: 6px; color: #4b3d4b; }
+  .o.link span { color: #4b3d4b; }
+  .o.tk { border: 1.5px solid #e7bfd3; }
+  .o.tk div { display: flex; flex-wrap: wrap; gap: 0 12px; }
+  .o.tk code { font: 700 9pt "Be Vietnam Pro", sans-serif; }
+  .cot { display: grid; grid-template-columns: 1fr 1fr; gap: 0 6mm; }
+  h2 { font-size: 9.6pt; color: #9d0a5b; margin: 6px 0 2px; display: flex; align-items: center; gap: 6px; }
+  .cot > div > h2:first-child { margin-top: 0; }
+  h2 .so { display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; border-radius: 50%; background: #9d0a5b; color: #fff; font-size: 7.8pt; }
+  h3 { font-size: 8.4pt; margin: 4px 0 1px; }
+  ol, ul { padding-left: 14px; }
+  li { margin: 1.5px 0; }
+  li::marker { color: #9d0a5b; font-weight: 700; }
+  .nut { font-weight: 700; color: #9d0a5b; }
+  .muc { display: inline-block; padding: 0 5px; border-radius: 4px; font-weight: 700; }
+  .vang { background: #fff1c9; color: #7a5200; }
+  .do { background: #fde3e7; color: #b3122f; }
+  .buoc { display: flex; gap: 2px; margin: 2px 0 1px; }
+  .buoc span { flex: 1; text-align: center; padding: 1px 2px; border-radius: 4px; background: #f6ecf1; font-size: 7.3pt; line-height: 1.25; }
+  .buoc b { display: block; color: #9d0a5b; }
+  .luu-y { margin-top: 6px; padding: 5px 9px; border-left: 3px solid #9d0a5b; background: #faf6f9; border-radius: 0 6px 6px 0; }
+</style>
+</head>
+<body>
+  <header class="dau">
+    <img src="../nhan-tin/static/icon.svg" alt="">
+    <div>
+      <h1>Chạm và Lá chắn · Hướng dẫn sử dụng</h1>
+      <p>Chạm là ứng dụng nhắn tin. Lá chắn đi kèm Chạm: tự đọc cuộc trò chuyện, nhận ra dấu hiệu lừa đảo và cảnh báo riêng cho người dùng.</p>
+    </div>
+  </header>
+
+  <div class="vao">
+    <div class="o link">
+      <a href="https://cham-la-chan.vercel.app">https://cham-la-chan.vercel.app</a>
+      <span><b>Bấm vào link để mở web.</b> Dùng trên trình duyệt laptop hoặc điện thoại, không cần cài đặt. Trên điện thoại, bấm <b>‹</b> để quay lại danh sách chat.</span>
+    </div>
+    <div class="o tk">
+      <b>Tài khoản dùng thử</b>
+      <div><span>A (người dùng, đã bật Lá chắn): <code>0900000011</code></span></div>
+      <div><span>B (đóng vai kẻ lừa): <code>0900000022</code></span><span>Mật khẩu chung: <code>cham2026</code></span></div>
+    </div>
+  </div>
+
+  <div class="cot">
+    <div>
+      <h2><span class="so">1</span>Trang giới thiệu</h2>
+      <p>Mở link khi chưa đăng nhập sẽ vào trang giới thiệu, bạn đóng vai <b>người nhận tin lừa</b>:</p>
+      <ul>
+        <li><b>Chiêu “chuyển nhầm tiền”:</b> người lạ nhắn đã chuyển nhầm 5.000.000đ, gửi ảnh biên nhận, hối thúc trả lại. Chọn <span class="nut">Mở Ví Nếp</span> (ví hư cấu) để chuyển trả, hoặc <span class="nut">Không chuyển, chặn người này</span>.</li>
+        <li><b>Kết quả theo lựa chọn:</b> chuyển trả là mất tiền (tiền chưa từng về, biên nhận là ảnh dựng), từ chối là giữ được tiền; kèm 3 dấu hiệu nhận biết.</li>
+        <li><b>Nếu có Lá chắn:</b> cùng đoạn chat trong Chạm; bật công tắc <span class="nut">Lá chắn</span> để xem cảnh báo, câu đáng ngờ được tô và gợi ý trả lời.</li>
+        <li><b>4 cuộc trò chuyện khác</b> (3 lừa đảo, 1 lớp trưởng thu quỹ lớp, an toàn): bật Lá chắn để xem nó phân biệt, thử bấm link. Cuối trang bấm <span class="nut">Vào Chạm thử với bot</span>.</li>
+      </ul>
+
+      <h2><span class="so">2</span>Thử nhanh với bot, không cần đăng ký</h2>
+      <ol>
+        <li>Ở màn đăng nhập, bấm <span class="nut">Dùng thử ngay, không cần đăng ký</span>, rồi <span class="nut">Đồng ý và bật</span> Lá chắn.</li>
+        <li>Lần lượt <b>5 tài khoản mẫu (bot)</b> nhắn tới: Thượng uý Trần Văn Hùng (giả công an), Cục CSGT · Phạt nguội, Thảo Vy · Tuyển CTV (việc nhẹ lương cao), Cán bộ thuế Lê Minh Tuấn (hoàn thuế, cài app giả), Ngọc Hân (bạn học rủ đầu tư).</li>
+        <li>Mở một cuộc trò chuyện và <b>trả lời như bình thường</b>. Từ tin thứ hai, bot do AI đóng vai nên đáp theo đúng câu bạn nhắn và dẫn dần tới bước đòi tiền, mã OTP. Mọi tên, số tài khoản, đường link bot đưa ra đều là giả.</li>
+        <li>Muốn chơi lại: menu <b>⋮</b> → <span class="nut">Bắt đầu lại đoạn chat</span>. Dữ liệu dùng thử tự xoá sau 24 giờ, hoặc xoá ngay bằng <b>Cài đặt</b> → <span class="nut">Thoát dùng thử</span>.</li>
+      </ol>
+
+      <h2><span class="so">3</span>Thử bằng 2 tài khoản: kẻ lừa và người dùng</h2>
+      <ol>
+        <li>Mở <b>2 trình duyệt</b> (hoặc 1 cửa sổ thường và 1 cửa sổ ẩn danh), <b>đăng nhập A và B</b>. Nếu B được hỏi bật Lá chắn, chọn <span class="nut">Để sau</span>.</li>
+        <li>Ở B, nhập <b>đủ số điện thoại</b> của A (<b>0900000011</b>) vào ô tìm kiếm rồi bấm <span class="nut">Nhắn tin</span>. B nhắn như kẻ lừa (ví dụ giả công an đòi chuyển tiền), A trả lời bình thường.</li>
+        <li>Cảnh báo <b>chỉ hiện bên A</b>. B không thấy gì và không biết A đang bật Lá chắn.</li>
+        <li>Tự tạo tài khoản: tab <span class="nut">Tạo tài khoản</span>, nhập số điện thoại, tên hiển thị, mật khẩu từ 6 ký tự. Bản thử nghiệm chưa xác minh số bằng OTP nên dùng số bất kỳ cũng được.</li>
+      </ol>
+
+      <h2><span class="so">4</span>Đọc cảnh báo của Lá chắn</h2>
+      <p>Mỗi khi có tin mới, Lá chắn tự đọc các tin gần nhất của cuộc trò chuyện. Khi thấy dấu hiệu, một <b>bảng cảnh báo</b> hiện ngay dưới tên người nhắn:</p>
+      <ul>
+        <li><b>Mức độ:</b> <span class="muc vang">Cần để ý</span> hoặc <span class="muc do">Có dấu hiệu lừa đảo</span>. Ở danh sách chat và đầu khung chat cũng có biểu tượng khiên tương ứng.</li>
+        <li><b>Tên chiêu lừa</b> (ví dụ “Giống chiêu Tin nhắn nộp phạt nguội giao thông”), hoặc “Chiêu lừa mới, chưa có trong kho”.</li>
+        <li><b>Thanh 5 vạch</b> cho biết kẻ lừa đã dẫn tới đâu, kèm dòng “Leo thang” khi tình hình xấu đi:</li>
+      </ul>
+      <div class="buoc">
+        <span><b>1</b>Làm quen</span><span><b>2</b>Tạo lòng tin</span><span><b>3</b>Gây áp lực, bắt giữ bí mật</span><span><b>4</b>Đòi tiền, OTP, bấm link, cài app</span><span><b>5</b>Bạn đã làm theo</span>
+      </div>
+      <ul>
+        <li><b>Lý do</b> trong một câu; <b>câu đáng ngờ được tô đỏ</b> trong khung chat; <b>gợi ý trả lời</b> hiện trên ô soạn tin, bấm để điền sẵn.</li>
+        <li>Nút <span class="nut">Chặn và báo cáo</span> (ở mức đỏ) và <span class="nut">Không phải lừa đảo</span> để ẩn cảnh báo; Lá chắn sẽ báo lại nếu tình hình xấu hơn.</li>
+        <li>Bấm <b>˄</b> để thu bảng thành một dòng; bảng tự mở lại khi mức độ hoặc giai đoạn tăng.</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2><span class="so">5</span>Xem chi tiết cảnh báo</h2>
+      <p>Bấm <span class="nut">Xem chi tiết</span> trên bảng cảnh báo hoặc biểu tượng khiên ở đầu khung chat để mở:</p>
+      <ul>
+        <li><b>Họ đang làm gì với bạn:</b> 5 giai đoạn, giai đoạn hiện tại và các bước đã qua trong suốt cuộc trò chuyện.</li>
+        <li><b>Vì sao</b> và <b>Dấu hiệu trong tin nhắn:</b> trích câu kèm giải thích; bấm vào để nhảy tới đúng tin đó.</li>
+        <li><b>Họ có thể làm tiếp</b> và <b>Việc nên làm ngay</b> (ví dụ tự tra cứu trên cổng chính thức, không bấm link lạ).</li>
+        <li><b>Câu trả lời gợi ý</b> với nút <span class="nut">Dùng câu này</span>, và nút <span class="nut">Báo cho người thân</span>.</li>
+        <li>Công tắc <b>Lá chắn cho cuộc trò chuyện này</b>: tắt riêng với người bạn tin tuyệt đối, ví dụ bố mẹ.</li>
+      </ul>
+
+      <h2><span class="so">6</span>Vòng tròn tin cậy</h2>
+      <ol>
+        <li>Vào <b>Cài đặt</b> (bấm tên mình ở góc trên) → <span class="nut">+ Thêm người</span>. Thêm tối đa <b>3 người thân</b>: tên gọi, số điện thoại, kênh họ hay dùng (Zalo, Messenger, SMS, hoặc Chạm) và cách bạn xưng hô. Người thân không cần có tài khoản Chạm. Nút <span class="nut">Gửi thử</span> giúp kiểm tra trước.</li>
+        <li>Khi kẻ lừa dặn <b>giữ bí mật</b> (“chuyện này đừng kể với ai”), bảng cảnh báo có thêm nút <span class="nut">Gọi</span> (trên điện thoại) và <span class="nut">Nhắn … cho</span> người thân với <b>tin soạn sẵn</b> tóm tắt chuyện đang xảy ra. <span class="nut">Cách khác</span> cho chọn người và kênh khác.</li>
+        <li>Theo kênh: Zalo sao chép tin rồi mở khung chat để dán; SMS mở app Tin nhắn có sẵn nội dung; Messenger mở bảng chia sẻ; Chạm gửi ngay trong app. Liên lạc xong, cảnh báo ghi “✓ Đã liên lạc …”.</li>
+        <li>Nếu chưa có ai trong vòng tròn, cảnh báo gợi ý <span class="nut">Thêm người thân (30 giây)</span>. Số của kẻ đang bị cảnh báo không thêm được vào vòng tròn.</li>
+      </ol>
+
+      <h2><span class="so">7</span>Nhắn tin, bạn bè, chặn và báo cáo</h2>
+      <ul>
+        <li><b>Tìm người:</b> nhập đủ số điện thoại, rồi <span class="nut">Kết bạn</span> hoặc <span class="nut">Nhắn tin</span>. Số của người khác luôn hiện dạng che (090•••567).</li>
+        <li><b>Tab Bạn bè:</b> lời mời đến (Đồng ý, Xoá), lời mời đã gửi (Thu hồi), danh sách bạn (Huỷ kết bạn), danh sách đã chặn (Bỏ chặn).</li>
+        <li><b>Người lạ</b> (chưa là bạn bè) nhắn tới sẽ có thanh vàng: “Người lạ”, tài khoản tạo khi nào, bao nhiêu người đã báo cáo lừa đảo.</li>
+                <li>Khung chat hiện số tin chưa đọc, “đang soạn tin”, “Đã xem”. <b>Menu ⋮:</b> Trang cá nhân, Ghim lên đầu, Tắt thông báo (Lá chắn vẫn cảnh báo khi mở chat), Xoá cuộc trò chuyện (chỉ phía bạn), Chặn, Báo cáo lừa đảo. Bị chặn thì người đó không nhắn, mời kết bạn hay tìm thấy bạn được nữa; báo cáo là chặn kèm đánh dấu lừa đảo, người khác nhận tin từ tài khoản đó sẽ thấy số lần bị báo cáo.</li>
+      </ul>
+
+      <h2><span class="so">8</span>Cài đặt và quyền riêng tư</h2>
+      <ul>
+        <li><b>Lá chắn chống lừa đảo:</b> bật hoặc tắt cho cả tài khoản. Lần đầu bật cần đồng ý; tắt đi cũng là rút lại đồng ý.</li>
+        <li><b>Tài khoản:</b> đổi tên hiển thị, đổi mật khẩu, đăng xuất, xoá tài khoản (xoá vĩnh viễn cả tin nhắn, bạn bè và vòng tròn).</li>
+        <li>Trước khi phân tích, số điện thoại, số tài khoản, CCCD và email trong tin được che đi. Số của người thân không bao giờ gửi cho AI. Tin nhắn và kết quả phân tích tự xoá sau 7 ngày.</li>
+      </ul>
+
+      <p class="luu-y"><b>Lưu ý:</b> Lá chắn có thể nhầm. Hãy coi cảnh báo là lời nhắc, không phải kết luận cuối cùng. Mỗi lần phân tích mất vài giây.</p>
+    </div>
+  </div>
+</body>
+</html>

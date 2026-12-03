@@ -34,7 +34,8 @@ MODEL = os.getenv("GEMINI_MODEL", "gemini-3.8-flash")
 # Gemini miễn phí hay quá tải: model chính trước, các bản lite làm dự phòng.
 CHUOI_GEMINI = [MODEL] + [m for m in os.getenv("GEMINI_DU_PHONG", "gemini-3.5-flash-lite,gemini-3.1-flash-lite").split(",") if m and m != MODEL]
 GIAY_TOI_DA = int(os.getenv("GEMINI_GIAY_TOI_DA", "90"))  # serverless (Vercel) nên đặt thấp hơn, vd. 25
-GIAY_BO_QUA = 120  # model vừa quá tải thì bỏ qua trong khoảng này
+GIAY_BO_QUA = int(os.getenv("GEMINI_GIAY_BO_QUA", "120"))  # model vừa quá tải thì bỏ qua trong khoảng này
+NGHI_GIUA_VONG = float(os.getenv("GEMINI_NGHI_GIUA_VONG", "10"))
 _bo_qua_den: dict[str, float] = {}
 
 
@@ -92,7 +93,7 @@ def _goi_gemini(contents, system: str | None = None, schema: dict | None = None)
                 _bo_qua_den[model] = time.time() + GIAY_BO_QUA
         if r is not None:
             break
-        time.sleep(10)
+        time.sleep(NGHI_GIUA_VONG)
     if r is None:
         raise LoiSoi(f"mọi model Gemini đều không trả lời (lần cuối: {loi_cuoi})")
     if not r.text:

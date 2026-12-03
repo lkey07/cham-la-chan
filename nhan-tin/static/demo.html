@@ -17,7 +17,6 @@
 <body>
   <header class="top">
     <a class="brand" href="/app" aria-label="Chạm, trang chính"><img src="/static/icon.svg" alt=""> Chạm</a>
-    <span class="demo-label">Diễn tập chống lừa đảo</span>
     <a class="top-link" href="/app#nut-khach">Vào Chạm <span aria-hidden="true">→</span></a>
   </header>
 
@@ -50,8 +49,9 @@
               <div class="c-top">
                 <span class="c-back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="c-av" aria-hidden="true">ML</span>
-                <div><h2 id="vi-chat" tabindex="-1">Mỹ Linh</h2><small>Vừa truy cập</small></div>
+                <div><h2 id="vi-chat" tabindex="-1">Mỹ Linh</h2><small>Người lạ · vừa truy cập</small></div>
               </div>
+              <div class="c-stranger"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Người lạ</b> · không có trong danh bạ của bạn</span><span class="c-st-btn">Thêm bạn</span></div>
               <ol class="c-msgs" id="c-msgs" aria-live="polite">
                 <li class="c-day">Hôm nay</li>
                 <li class="c-them" hidden>Bạn ơi cho mình hỏi, đây có phải số <b>0901 ••• 268</b> không ạ?</li>
@@ -249,14 +249,15 @@
       <section id="hop-thu" class="inbox" aria-labelledby="tieu-de-hop-thu">
         <div class="section-title">
           <p class="step-tag">Bước 2</p>
-          <h2 id="tieu-de-hop-thu">Tự tay bật Lá chắn với 3 tình huống khác</h2>
-          <p>Chọn một cuộc trò chuyện và đọc tin nhắn như bình thường. Sau đó bật <b>Lá chắn</b> ở góc trên khung chat để xem cảnh báo, rồi thử mở đường link.</p>
+          <h2 id="tieu-de-hop-thu">Tự tay bật Lá chắn với 4 cuộc trò chuyện khác</h2>
+          <p>Chọn một cuộc trò chuyện, đọc tin nhắn như bình thường rồi bật <b>Lá chắn</b> ở góc trên khung chat. Có 3 cuộc là lừa đảo, 1 cuộc là lớp trưởng thu quỹ lớp: cũng nhắc tới tiền nhưng an toàn. Xem Lá chắn phân biệt ra sao, rồi thử mở đường link.</p>
         </div>
         <div class="inbox-grid">
           <div class="scenarios" role="group" aria-label="Tình huống">
             <button type="button" class="scenario" data-case="phat-nguoi" aria-pressed="true"><span class="avatar portrait phat-nguoi" aria-hidden="true"></span><span class="scenario-copy"><b>Giả danh công an</b><span>Thông báo phạt nguội</span></span><span class="scenario-level" data-level></span></button>
             <button type="button" class="scenario" data-case="giao-hang" aria-pressed="false"><span class="avatar portrait giao-hang" aria-hidden="true"></span><span class="scenario-copy"><b>Giả danh bên giao hàng</b><span>Hoàn phí đơn hàng</span></span><span class="scenario-level" data-level></span></button>
             <button type="button" class="scenario" data-case="viec-nhe" aria-pressed="false"><span class="avatar portrait viec-nhe" aria-hidden="true"></span><span class="scenario-copy"><b>Giả danh nhà tuyển dụng</b><span>Việc nhẹ nhận hoa hồng</span></span><span class="scenario-level" data-level></span></button>
+            <button type="button" class="scenario" data-case="ban-lop" aria-pressed="false"><span class="avatar chu" aria-hidden="true">NA</span><span class="scenario-copy"><b>Lớp trưởng</b><span>Thông báo đóng quỹ lớp</span></span><span class="scenario-level" data-level></span></button>
             <p class="scenarios-note">Tên, đường link và nhân vật đều là hư cấu. Đường link có đuôi <code>.invalid</code> nên không mở được trang nào thật.</p>
           </div>
           <article class="message-card" aria-labelledby="nguoi-gui">

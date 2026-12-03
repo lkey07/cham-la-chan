@@ -38,7 +38,10 @@ sys.path.insert(0, str(GOC / "soi-kich-ban"))
 # Chat cần trả lời nhanh: dùng thẳng flash-lite (cũng là model đã đo số liệu đánh giá),
 # không chờ gemini-3.8-flash hay quá tải; mỗi lần gọi tối đa 30 giây. Biến môi trường vẫn ghi đè được.
 os.environ.setdefault("GEMINI_MODEL", "gemini-3.5-flash-lite")
-os.environ.setdefault("GEMINI_DU_PHONG", "gemini-3.1-flash-lite")
+# Gemini miễn phí hay quá tải theo từng model: thêm bản flash làm dự phòng, model lỗi chỉ bỏ qua 15 giây.
+os.environ.setdefault("GEMINI_DU_PHONG", "gemini-3.5-flash,gemini-3.1-flash-lite")
+os.environ.setdefault("GEMINI_GIAY_BO_QUA", "15")
+os.environ.setdefault("GEMINI_NGHI_GIUA_VONG", "3")
 os.environ.setdefault("GEMINI_GIAY_TOI_DA", "30")
 import phong_tap as PT  # noqa: E402
 from db import phien  # noqa: E402

@@ -641,3 +641,16 @@ footer { text-align: center; padding-top: 20px; }
 .reveal.giu .primary { background: #d1fae5; color: #064e3b; }
 .reveal.giu .reveal-head p:not(.eyebrow) , .reveal.giu .tips span { color: #d1fae5; }
 @media (max-width: 480px) { .ket-qua strong { font-size: 1.6rem; } }
+
+.c-top small { color: #6b7280; }
+.c-stranger { display: flex; align-items: center; gap: 8px; padding: 7px 14px; background: #f9fafb; border-bottom: 1px solid #eef0f3; color: #4b5563; font-size: .74rem; }
+.c-stranger svg { width: 16px; height: 16px; flex: none; color: #9ca3af; }
+.c-stranger > span:nth-child(2) { flex: 1; }
+.c-st-btn { padding: 3px 10px; border-radius: 999px; background: #e5edff; color: #2563eb; font-weight: 700; font-size: .7rem; }
+
+/* tình huống an toàn */
+.avatar.chu { background: linear-gradient(135deg, #93c5fd, #3b82f6); color: #fff; }
+.scenario-level.an_toan { background: #dcf5e9; color: #0f6b4b; }
+.alert.an_toan { background: #e7f7ef; border-color: #9fdcbf; }
+.alert.an_toan > svg, .alert.an_toan strong { color: #0f7a55; }
+@media (max-width: 700px) { .scenarios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

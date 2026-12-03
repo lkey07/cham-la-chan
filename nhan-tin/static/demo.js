@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 /* Mỗi tình huống: tin nhắn (kèm cụm đáng ngờ để tô khi bật Lá chắn), cảnh báo giống trong Chạm, và hậu quả nếu mở link. */
 const scenarios = {
   "phat-nguoi": {
-    sender: "Hùng · Tra cứu phạt nguội",
+    sender: "Dũng · Tra cứu phạt nguội",
     messages: [
       ["them", "Chào bạn, phương tiện đăng ký theo số điện thoại này có 1 biên bản vi phạm giao thông ghi qua camera, chưa được xử lý.", ["có 1 biên bản vi phạm giao thông"]],
       ["me", "Tôi kiểm tra biên bản ở đâu được?"],
@@ -75,6 +75,22 @@ const scenarios = {
   },
 };
 
+scenarios["ban-lop"] = {
+  sender: "Ngọc Ánh · Lớp trưởng K21",
+  initials: "NA",
+  friend: true,
+  messages: [
+    ["them", "Thông báo cả lớp: quỹ lớp học kỳ này là 100.000đ/bạn, để in tài liệu ôn thi và liên hoan cuối kỳ nha. Hạn đến hết thứ Sáu tuần sau."],
+    ["me", "Mình chuyển vào đâu vậy Ánh?"],
+    ["them", "Vẫn tài khoản quỹ lớp như đầu năm, có ghim trong nhóm lớp á. Hoặc đưa tiền mặt cho mình ở lớp cũng được. Ai nộp rồi mình cập nhật vào file chung."],
+  ],
+  alert: {
+    level: "an_toan",
+    reason: "Có nhắc tới tiền, nhưng là bạn trong danh sách bạn bè, số tiền nhỏ và có mục đích rõ, hạn thoải mái, dùng tài khoản cả lớp đã biết từ trước, nộp trực tiếp cũng được, không gửi link lạ.",
+    next: "nếu tài khoản nhận tiền bỗng đổi khác hoặc bị hối thúc chuyển gấp, hãy hỏi lại trực tiếp lớp trưởng trước khi chuyển.",
+  },
+};
+
 const STEP_TEXT = [
   "Họ đang làm quen, tiếp cận bạn",
   "Họ đang tạo lòng tin với bạn",
@@ -85,7 +101,9 @@ const STEP_TEXT = [
 const LEVEL = {
   nguy_hiem: { title: "Cuộc trò chuyện này có dấu hiệu lừa đảo", short: "Nguy hiểm" },
   can_than: { title: "Có điểm cần để ý trong cuộc trò chuyện này", short: "Cần để ý" },
+  an_toan: { title: "Chưa thấy dấu hiệu lừa đảo", short: "An toàn" },
 };
+const daQuet = new Set();
 
 const el = (tag, cls, text) => {
   const n = document.createElement(tag);
@@ -149,13 +167,25 @@ function renderAlert() {
   const a = sample.alert;
   $("goi-y-bat").hidden = shieldOn;
   shieldSwitch.setAttribute("aria-checked", String(shieldOn));
+  if (shieldOn) daQuet.add(currentCase);
   for (const b of scenarioButtons) {
     const tag = b.querySelector("[data-level]");
     const lv = scenarios[b.dataset.case].alert.level;
-    tag.className = "scenario-level" + (shieldOn ? " " + lv : "");
-    tag.textContent = shieldOn ? LEVEL[lv].short : "";
+    const hien = daQuet.has(b.dataset.case);
+    tag.className = "scenario-level" + (hien ? " " + lv : "");
+    tag.textContent = hien ? LEVEL[lv].short : "";
   }
   if (!shieldOn) { box.hidden = true; reply.hidden = true; return; }
+
+  if (a.level === "an_toan") {
+    box.className = "alert an_toan";
+    const ok = svgShield(); ok.lastChild.setAttribute("d", "m8.5 12 2.4 2.4L15.5 10");
+    const tt = el("p", "alert-next"); tt.append(el("b", null, "Thói quen an toàn: "), document.createTextNode(a.next));
+    const vt = el("p", "alert-private", "Lá chắn vẫn theo dõi các tin mới và chỉ lên tiếng khi có điều đáng ngờ.");
+    box.replaceChildren(ok, el("strong", null, LEVEL.an_toan.title), el("p", null, a.reason), tt, vt);
+    box.hidden = false; reply.hidden = true;
+    return;
+  }
 
   box.className = "alert " + a.level;
   const bars = el("span", "bars");
@@ -193,9 +223,13 @@ function selectScenario(button) {
   for (const control of scenarioButtons) {
     control.setAttribute("aria-pressed", String(control === button));
   }
-  $("avatar-mau").className = "avatar portrait " + currentCase;
+  const av = $("avatar-mau");
+  av.className = sample.initials ? "avatar chu" : "avatar portrait " + currentCase;
+  av.textContent = sample.initials || "";
+  document.querySelector(".message-card:not(.replay-card) .stranger").hidden = !!sample.friend;
+  document.querySelector(".message-card:not(.replay-card) .message-action").hidden = !sample.domain;
   $("nguoi-gui").textContent = sample.sender;
-  $("dia-chi-mau").textContent = sample.domain;
+  $("dia-chi-mau").textContent = sample.domain || "";
   $("tieu-de-hau-qua").textContent = sample.title;
   $("man-hinh-mau").textContent = sample.screen;
   $("trang-thai-mau").textContent = sample.state;
@@ -227,7 +261,7 @@ shieldSwitch.addEventListener("click", () => {
   shieldOn = !shieldOn;
   shieldSwitch.setAttribute("aria-checked", String(shieldOn));
   $("goi-y-bat").hidden = shieldOn;
-  if (!shieldOn) { $("quet-1").hidden = true; renderMessages(); renderAlert(); return; }
+  if (!shieldOn) { daQuet.clear(); $("quet-1").hidden = true; renderMessages(); renderAlert(); return; }
   $("canh-bao-mau").hidden = true; $("tra-loi-mau").hidden = true;
   scanTimer = quet("quet-1", () => { renderMessages(); renderAlert(); });
 });
@@ -399,6 +433,7 @@ function start(replay = false) {
   tuChoi = false;
   if (sw2.getAttribute("aria-checked") === "true") sw2.click();
   shieldOn = false;
+  daQuet.clear();
   selectScenario(scenarioButtons[0]);
   datTien(0);
   $("loi-nhan").value = "Trả lại tiền chuyển nhầm";
