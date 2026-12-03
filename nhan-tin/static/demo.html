@@ -22,92 +22,259 @@
   </header>
 
   <main>
-    <section id="giao-dich" class="opening" aria-label="Giao dịch diễn tập">
-      <p class="opening-lead">Bắt đầu bằng một việc quen thuộc: chuyển tiền.</p>
-      <div class="wallet">
-        <div class="wallet-header">
-          <span class="wallet-mark" aria-hidden="true">N</span>
-          <div><strong>Ví Nếp</strong><span>Ví hư cấu dành cho diễn tập</span></div>
-          <button id="dong-giao-dich" class="wallet-exit" type="button">Bỏ qua</button>
-        </div>
-
-        <section class="wallet-screen" data-screen="home" aria-labelledby="vi-home">
-          <p class="wallet-kicker">Tài khoản diễn tập</p>
-          <h1 id="vi-home" tabindex="-1">Tổng quan</h1>
-          <div class="balance">
-            <span>Số dư mẫu</span>
-            <strong>12.450.000đ</strong>
-          </div>
-          <button id="mo-giao-dich" class="wallet-button" type="button">Chuyển khoản mẫu <span aria-hidden="true">→</span></button>
-          <noscript><p>Bật JavaScript để bắt đầu hoặc <a href="/app#nut-khach">vào Chạm thử với bot</a>.</p></noscript>
-        </section>
-
-        <section class="wallet-screen" data-screen="review" aria-labelledby="vi-review" hidden>
-          <p class="wallet-kicker">Chuyển khoản</p>
-          <h1 id="vi-review" tabindex="-1">Kiểm tra giao dịch</h1>
-          <dl class="receipt-details">
-            <div><dt>Người nhận</dt><dd>Tài khoản diễn tập 005</dd></div>
-            <div><dt>Tài khoản nhận</dt><dd>Ví Nếp · •••• 0005</dd></div>
-            <div><dt>Nội dung</dt><dd>Giao dịch diễn tập</dd></div>
-            <div><dt>Phí giao dịch</dt><dd>0đ</dd></div>
-          </dl>
-          <div class="wallet-total"><span>Số tiền</span><strong>5.000.000đ</strong></div>
-          <button id="xac-nhan-giao-dich" class="wallet-button" type="button">Xác nhận giao dịch mẫu <span aria-hidden="true">→</span></button>
-          <button id="quay-lai-vi" class="wallet-back" type="button">Quay lại</button>
-        </section>
-
-        <section class="wallet-screen wallet-centered" data-screen="processing" aria-labelledby="vi-processing" hidden>
-          <span class="spinner" aria-hidden="true"></span>
-          <h1 id="vi-processing" tabindex="-1">Đang chuyển tiền</h1>
-          <p class="amount">5.000.000đ</p>
-          <p class="muted">Đang xử lý giao dịch diễn tập…</p>
-        </section>
-
-        <section class="wallet-screen" data-screen="success" aria-labelledby="vi-success" hidden>
-          <div class="wallet-centered receipt-result">
-            <span class="check" aria-hidden="true">✓</span>
-            <h1 id="vi-success" tabindex="-1">Chuyển tiền thành công</h1>
-            <p class="amount">5.000.000đ</p>
-          </div>
-          <dl class="receipt-details">
-            <div><dt>Người nhận</dt><dd>Tài khoản diễn tập 005</dd></div>
-            <div><dt>Phí giao dịch</dt><dd>0đ</dd></div>
-            <div><dt>Mã tham chiếu</dt><dd>DT-0005</dd></div>
-          </dl>
-          <p class="receipt-stamp">Diễn tập · Biên nhận không có giá trị giao dịch</p>
-          <button id="xem-giai-thich" class="wallet-button" type="button">Xem điều vừa xảy ra <span aria-hidden="true">→</span></button>
-        </section>
+    <!-- Mở đầu + bước 1: ví mẫu -->
+    <section id="giao-dich" class="opening" aria-labelledby="tieu-de-chinh">
+      <div class="opening-copy">
+        <p class="eyebrow pill">Bước 1/3 · Bạn là người nhận tin</p>
+        <h1 id="tieu-de-chinh" class="opening-lead"><em>“Mình lỡ chuyển nhầm tiền cho bạn…”</em></h1>
+        <p class="opening-sub">Một người lạ nhắn cho bạn. Bạn là <b>Minh Anh</b>: hãy xử lý như bạn vẫn làm hằng ngày.</p>
       </div>
-    </section>
 
-    <div id="phan-tich" hidden>
-      <section class="reveal" aria-labelledby="bat-mi">
-        <div>
-          <p class="eyebrow">Giao dịch mẫu · 5 triệu đồng</p>
-          <h1 id="bat-mi" tabindex="-1">Bạn vừa thấy một màn hình giả.</h1>
-          <p>Không có đồng nào được chuyển đi: số dư, người nhận và biên nhận đều do trang này tự dựng. Kẻ lừa cũng dựng được màn hình y như vậy, nên ảnh “đã chuyển khoản” người khác gửi bạn không chứng minh được gì. Hãy kiểm tra số dư trong ứng dụng ngân hàng của chính bạn.</p>
+      <div class="stage">
+        <!-- trang trí, chỉ để nhìn -->
+        <div class="deco" aria-hidden="true">
+          <span class="blob b1"></span><span class="blob b2"></span><span class="ring"></span>
+          <div class="float f1"><span class="f-av">T</span><div><b>Tuấn · Giao hàng</b><p>Đơn COD 450.000đ, bạn chuyển khoản trước giúp em nha</p></div></div>
+          <div class="float f2"><span class="f-ok">✓</span><div><b>Chuyển tiền thành công</b><p>Ảnh chụp màn hình · 5.000.000đ</p></div></div>
+          <div class="float f3"><span class="f-av shop">S</span><div><b>Shop Mẫu</b><p>Bạn chuyển cọc trước 30 phút để giữ hàng nha</p></div></div>
+          <div class="float f4"><span class="f-bell">!</span><div><b>Thông báo</b><p>Tài khoản của bạn sắp bị khoá</p></div></div>
         </div>
-        <a class="button primary" href="#hop-thu">Thử tin nhắn mẫu <span aria-hidden="true">↓</span></a>
+
+        <div class="device">
+          <div class="toast" id="toast" aria-live="polite" hidden><span class="c-av sm" aria-hidden="true">ML</span><span><b>Mỹ Linh</b><small>Nhận được rồi, cảm ơn bạn nhiều nha ❤️</small></span></div>
+          <div class="status" aria-hidden="true"><span id="gio-may">9:41</span><span class="notch"></span><span class="sig"><i></i><i></i><i></i><b></b></span></div>
+          <div class="wallet">
+
+            <!-- Tin nhắn từ "Mỹ Linh" -->
+            <section class="wallet-screen chat" data-screen="chat" aria-labelledby="vi-chat">
+              <div class="c-top">
+                <span class="c-back" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="c-av" aria-hidden="true">ML</span>
+                <div><h2 id="vi-chat" tabindex="-1">Mỹ Linh</h2><small>Vừa truy cập</small></div>
+              </div>
+              <ol class="c-msgs" id="c-msgs" aria-live="polite">
+                <li class="c-day">Hôm nay</li>
+                <li class="c-them" hidden>Bạn ơi cho mình hỏi, đây có phải số <b>0901 ••• 268</b> không ạ?</li>
+                <li class="c-them" hidden>Mình lỡ <b>chuyển nhầm 5.000.000đ</b> vào Ví Nếp của bạn 😭 Tiền học phí của mình á</li>
+                <li class="c-them c-img" hidden>
+                  <span class="mini-receipt" role="img" aria-label="Ảnh chụp biên nhận: Chuyển tiền thành công 5.000.000đ tới 0901 ••• 268">
+                    <span class="mr-ok">✓</span><b>Chuyển tiền thành công</b><strong>5.000.000đ</strong>
+                    <span class="mr-row"><i>Tới</i><i>Minh Anh · 0901 ••• 268</i></span>
+                    <span class="mr-row"><i>Thời gian</i><i id="bn-gio">19:02 · Hôm nay</i></span>
+                    <span class="mr-row"><i>Mã GD</i><i id="bn-ma">NEP2612039107</i></span>
+                  </span>
+                </li>
+                <li class="c-them" hidden>Bạn chuyển lại giúp mình vào ví <b>0987 ••• 219 (Lê Mỹ Linh)</b> nha. Trong 10 phút giúp mình với, trường sắp khoá sổ học phí rồi 🙏</li>
+                <li class="c-typing" hidden aria-label="Mỹ Linh đang soạn tin"><i></i><i></i><i></i></li>
+              </ol>
+              <div class="c-actions" id="c-actions" hidden>
+                <button type="button" class="wallet-button pink" id="mo-vi">Mở Ví Nếp <span aria-hidden="true">→</span></button>
+                <button type="button" class="c-no" id="tu-choi">Không chuyển, chặn người này</button>
+              </div>
+            </section>
+
+            <!-- Trang chủ ví -->
+            <section class="wallet-screen home" data-screen="home" aria-labelledby="vi-home">
+              <div class="w-top">
+                <span class="w-av" aria-hidden="true">MA</span>
+                <div><small id="loi-chao">Chào buổi tối,</small><b>Minh Anh</b></div>
+                <span class="w-bell" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15L6 16Zm4 4a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><i></i></span>
+              </div>
+              <h2 id="vi-home" tabindex="-1" class="sr-only">Trang chủ Ví Nếp</h2>
+              <div class="balance">
+                <span>Số dư ví <button id="an-so-du" type="button" class="eye" aria-pressed="false" aria-label="Ẩn số dư"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></span>
+                <strong id="so-du">12.450.000đ</strong>
+                <small>Ví Nếp · 0901 ••• 268</small>
+              </div>
+              <div class="wallet-shortcuts">
+                <button type="button" class="on" id="mo-giao-dich"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Chuyển tiền</button>
+                <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Quét mã</span>
+                <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Nạp tiền</span>
+                <span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Lịch sử</span>
+              </div>
+              <div class="recent" aria-label="Giao dịch gần đây">
+                <p>Giao dịch gần đây</p>
+                <div><span class="r-ic in" aria-hidden="true">+</span><span><b>Nhận từ Trần Quốc Bảo</b><small>Hôm qua, 20:12</small></span><em class="in">+500.000đ</em></div>
+                <div><span class="r-ic" aria-hidden="true">−</span><span><b>Cơm tấm Cô Ba</b><small>Hôm qua, 12:05</small></span><em>−45.000đ</em></div>
+                <div><span class="r-ic" aria-hidden="true">−</span><span><b>Nạp tiền điện thoại</b><small>3 ngày trước</small></span><em>−50.000đ</em></div>
+              </div>
+              <button type="button" class="promo" id="mo-giao-dich-2"><span class="promo-ic" aria-hidden="true">⇄</span><span><b>Chuyển tiền miễn phí</b><small>Tới mọi ví, mọi ngân hàng, nhận ngay trong vài giây</small></span><span class="promo-go" aria-hidden="true">→</span></button>
+              <noscript><p>Bật JavaScript để bắt đầu hoặc <a href="/app#nut-khach">vào Chạm thử với bot</a>.</p></noscript>
+            </section>
+
+            <!-- Nhập thông tin chuyển -->
+            <section class="wallet-screen" data-screen="form" aria-labelledby="vi-form" hidden>
+              <div class="w-bar"><button type="button" class="w-back" data-ve="home" aria-label="Quay lại"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="vi-form" tabindex="-1">Chuyển tiền</h2></div>
+              <p class="w-label">Người nhận</p>
+              <div class="payee"><span class="payee-av c1" aria-hidden="true">ML</span><span><b>Lê Mỹ Linh</b><small>Ví Nếp · 0987 ••• 219</small></span><span class="tick" aria-hidden="true">✓</span></div>
+              <p class="w-hint">Tên tài khoản khớp với số ví bạn nhập.</p>
+              <label class="w-label" for="so-tien">Số tiền</label>
+              <div class="money"><input id="so-tien" inputmode="numeric" autocomplete="off" placeholder="0"><span>đ</span></div>
+              <div class="quick" aria-label="Chọn nhanh số tiền">
+                <button type="button" data-tien="500000">500.000</button><button type="button" data-tien="1000000">1.000.000</button><button type="button" data-tien="5000000">5.000.000</button>
+              </div>
+              <p class="w-hint" id="goi-y-tien">Số dư khả dụng: 12.450.000đ</p>
+              <label class="w-label" for="loi-nhan">Lời nhắn</label>
+              <input id="loi-nhan" class="w-input" maxlength="60" value="Trả lại tiền chuyển nhầm">
+              <button id="tiep-tuc" class="wallet-button" type="button" disabled>Tiếp tục <span aria-hidden="true">→</span></button>
+            </section>
+
+            <!-- Xác nhận -->
+            <section class="wallet-screen" data-screen="review" aria-labelledby="vi-review" hidden>
+              <div class="w-bar"><button type="button" class="w-back" data-ve="form" aria-label="Quay lại" id="quay-lai-vi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><h2 id="vi-review" tabindex="-1">Xác nhận giao dịch</h2></div>
+              <div class="confirm-amount"><span>Số tiền chuyển</span><strong class="js-tien">5.000.000đ</strong></div>
+              <dl class="receipt-details card">
+                <div><dt>Người nhận</dt><dd>Lê Mỹ Linh</dd></div>
+                <div><dt>Số ví</dt><dd>0987 ••• 219</dd></div>
+                <div><dt>Nguồn tiền</dt><dd>Ví Nếp</dd></div>
+                <div><dt>Lời nhắn</dt><dd class="js-nhan">Trả lại tiền chuyển nhầm</dd></div>
+                <div><dt>Phí giao dịch</dt><dd class="free">Miễn phí</dd></div>
+              </dl>
+              <button id="xac-nhan-giao-dich" class="wallet-button" type="button">Xác nhận <span aria-hidden="true">→</span></button>
+            </section>
+
+            <!-- Xác thực vân tay -->
+            <section class="wallet-screen wallet-centered auth" data-screen="auth" aria-labelledby="vi-auth" hidden>
+              <h2 id="vi-auth" tabindex="-1">Xác thực giao dịch</h2>
+              <p class="muted">Chạm vào cảm biến để xác nhận chuyển <b class="js-tien">5.000.000đ</b></p>
+              <button id="van-tay" type="button" class="finger" aria-label="Chạm để xác thực bằng vân tay">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 4.8A8 8 0 0 1 20 11.5M4 11.5a8 8 0 0 1 1.3-4.4M12 7.5a4 4 0 0 1 4 4v1.5M8 11.5a4 4 0 0 1 1.2-2.8M12 11.5v3a7 7 0 0 0 1.4 4.2M8 11.5v2.5a10 10 0 0 0 1.5 5.2M16 15.5a13 13 0 0 1-.6 3.5M4.2 15a12 12 0 0 0 1.3 3.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <i></i>
+              </button>
+              <p class="finger-hint" id="vt-trang-thai">Chạm để xác thực</p>
+            </section>
+
+            <!-- Đang xử lý -->
+            <section class="wallet-screen wallet-centered processing" data-screen="processing" aria-labelledby="vi-processing" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <h2 id="vi-processing" tabindex="-1">Đang chuyển tiền</h2>
+              <p class="amount js-tien">5.000.000đ</p>
+              <ol class="proc-steps" aria-live="polite">
+                <li data-b="1">Kiểm tra số dư</li>
+                <li data-b="2">Kết nối ví người nhận</li>
+                <li data-b="3">Hoàn tất giao dịch</li>
+              </ol>
+            </section>
+
+            <!-- Thành công -->
+            <section class="wallet-screen success" data-screen="success" aria-labelledby="vi-success" hidden>
+              <div class="ticket">
+                <div class="wallet-centered receipt-result">
+                  <span class="check" aria-hidden="true">✓</span>
+                  <h2 id="vi-success" tabindex="-1">Chuyển tiền thành công</h2>
+                  <p class="amount js-tien">5.000.000đ</p>
+                  <small class="muted" id="thoi-gian-gd">20:15 · 03/12/2026</small>
+                </div>
+                <dl class="receipt-details">
+                  <div><dt>Người nhận</dt><dd>Lê Mỹ Linh</dd></div>
+                  <div><dt>Lời nhắn</dt><dd class="js-nhan">Trả lại tiền chuyển nhầm</dd></div>
+                  <div><dt>Phí giao dịch</dt><dd class="free">Miễn phí</dd></div>
+                  <div><dt>Mã giao dịch</dt><dd id="ma-gd">NEP2612038841</dd></div>
+                </dl>
+                <div class="r-actions" aria-hidden="true"><span>Chia sẻ</span><span>Lưu ảnh</span><span>Chuyển thêm</span></div>
+              </div>
+              <button id="xem-giai-thich" class="wallet-button" type="button">Xem điều vừa xảy ra <span aria-hidden="true">→</span></button>
+            </section>
+          </div>
+        </div>
+      </div>
+      <button id="dong-giao-dich" class="skip" type="button">Bỏ qua phần này <span aria-hidden="true">→</span></button>
+    </section>
+    <div id="phan-tich" hidden>
+      <!-- Bật mí -->
+      <section class="reveal" aria-labelledby="bat-mi">
+        <div class="reveal-head">
+          <div>
+            <p class="eyebrow" id="bat-mi-tien">Điều vừa xảy ra</p>
+            <p class="ket-qua" id="ket-qua" hidden><strong id="ket-qua-so"></strong><span id="ket-qua-phu"></span></p>
+            <h1 id="bat-mi" tabindex="-1">Bạn vừa chuyển 5.000.000đ cho kẻ lừa.</h1>
+            <p id="bat-mi-mo-ta">Mỹ Linh chưa từng chuyển đồng nào cho bạn. Tấm ảnh “Chuyển tiền thành công” trong tin nhắn là ảnh dựng, ai cũng làm được trong vài phút. Lúc bạn mở ví, số dư vẫn là 12.450.000đ và lịch sử không có khoản 5 triệu nào được nhận.</p>
+          </div>
+          <a class="button primary" href="#neu-co-la-chan">Nếu có Lá chắn thì sao? <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="tips-title">3 dấu hiệu trong đoạn chat vừa rồi</p>
+        <ul class="tips">
+          <li><span class="t-so">1</span><b>Người lạ nhắn trước</b><span>Biết sẵn số điện thoại của bạn và mở lời bằng một khoản tiền “nhầm”.</span></li>
+          <li><span class="t-so">2</span><b>Chỉ có ảnh, không có tiền</b><span>Ảnh biên nhận sửa được. Chỉ số dư trong ví, ngân hàng của chính bạn là thật.</span></li>
+          <li><span class="t-so">3</span><b>Hối thúc và đánh vào lòng tốt</b><span>“Trong 10 phút”, “tiền học phí”, “trường sắp khoá sổ” để bạn không kịp kiểm tra.</span></li>
+        </ul>
       </section>
 
+      <!-- Cùng đoạn chat, có Lá chắn -->
+      <section id="neu-co-la-chan" class="replay" aria-labelledby="tieu-de-replay">
+        <div class="replay-copy">
+          <p class="step-tag">Nếu có Lá chắn</p>
+          <h2 id="tieu-de-replay">Cùng đoạn chat đó, nhưng nhận trong Chạm</h2>
+          <p>Lá chắn đọc tin nhắn ngay khi tới và cảnh báo <b>trước khi bạn mở ví</b>. Bạn không cần tự nghi ngờ, không cần sao chép hay chụp màn hình gửi đi đâu.</p>
+          <ul class="replay-points">
+            <li><b>Nhận ra chiêu lừa</b> và tô đỏ đúng những câu đáng ngờ.</li>
+            <li><b>Cho biết kẻ lừa đang ở bước nào</b>: ở đây là bước 4/5, đang đòi tiền.</li>
+            <li><b>Nói rõ nên làm gì</b> và gợi ý sẵn câu trả lời an toàn.</li>
+            <li><b>Chỉ bạn thấy cảnh báo.</b> “Mỹ Linh” không hề biết.</li>
+          </ul>
+          <p class="replay-try">👉 Bật công tắc <b>Lá chắn</b> trên khung chat để xem.</p>
+        </div>
+        <article class="message-card replay-card" aria-label="Minh hoạ: đoạn chat với Mỹ Linh trong Chạm. Bật Lá chắn để xem cảnh báo.">
+          <div class="message-head">
+            <span class="avatar ml" aria-hidden="true">ML</span>
+            <div class="message-who"><h3>Mỹ Linh</h3><p>Người lạ · tài khoản mới tạo 3 ngày trước</p></div>
+            <button id="bat-la-chan-2" class="shield-switch" type="button" role="switch" aria-checked="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/></svg>
+                <span>Lá chắn</span><i aria-hidden="true"></i>
+              </button>
+          </div>
+          <p class="switch-hint" id="goi-y-bat-2">Bật <b>Lá chắn</b> ở góc trên để xem đoạn chat này được cảnh báo ra sao.</p>
+          <div class="scan" id="quet-2" hidden><span class="scan-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/></svg><i></i></span><span><b>Lá chắn đang đọc cuộc trò chuyện…</b><small>Đối chiếu với 28 chiêu lừa phổ biến</small></span></div>
+          <div class="alert nguy_hiem" id="canh-bao-2" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/><path d="M12 7.5v5M12 15.6h.01" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <strong>Cuộc trò chuyện này có dấu hiệu lừa đảo</strong>
+            <p class="alert-card">Giống chiêu “Cố tình chuyển nhầm tiền rồi đòi lại”</p>
+            <span class="bars"><i class="qua"></i><i class="qua"></i><i class="qua"></i><i class="dang"></i><i></i></span>
+            <p class="alert-step"><b>Họ đang đòi tiền, mã OTP, bấm link hoặc cài app</b> (giai đoạn 4/5)</p>
+            <p>Người lạ báo chuyển nhầm, chỉ gửi ảnh biên nhận rồi hối thúc bạn chuyển trả vào một ví khác trong 10 phút.</p>
+            <p class="alert-next"><b>Việc nên làm ngay:</b> mở ví của chính bạn xem số dư. Nếu có tiền về thật, gọi tổng đài ví để tra soát và hoàn trả đúng quy trình, không chuyển theo tin nhắn.</p>
+          </div>
+          <div class="message-body">
+            <ol class="transcript" id="tin-2">
+              <li class="bubble nguy_hiem">Mình lỡ <mark>chuyển nhầm 5.000.000đ</mark> vào Ví Nếp của bạn 😭 Tiền học phí của mình á</li>
+              <li class="bubble nguy_hiem img-bubble"><span class="mini-receipt sm"><span class="mr-ok">✓</span><b>Chuyển tiền thành công</b><strong>5.000.000đ</strong><span class="mr-row"><i>Tới</i><i>Minh Anh · 0901 ••• 268</i></span></span><mark>Ảnh biên nhận, không phải tiền đã về ví</mark></li>
+              <li class="bubble nguy_hiem">Bạn <mark>chuyển lại giúp mình vào ví 0987 ••• 219</mark> nha. <mark>Trong 10 phút</mark> giúp mình với, trường sắp khoá sổ học phí rồi 🙏</li>
+            </ol>
+            <div class="reply-chip" id="tra-loi-2" hidden><small>Gợi ý trả lời</small><button type="button" tabindex="-1">Mình chưa thấy tiền về. Bạn liên hệ tổng đài ví để tra soát nhé.</button></div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Bước 2: hộp thư -->
       <section id="hop-thu" class="inbox" aria-labelledby="tieu-de-hop-thu">
-        <div class="inbox-title">
-          <h2 id="tieu-de-hop-thu">Hộp thư mô phỏng</h2>
-          <p>Chọn một cuộc trò chuyện, đọc tin nhắn rồi thử mở đường link để xem chuyện gì có thể xảy ra.</p>
+        <div class="section-title">
+          <p class="step-tag">Bước 2</p>
+          <h2 id="tieu-de-hop-thu">Tự tay bật Lá chắn với 3 tình huống khác</h2>
+          <p>Chọn một cuộc trò chuyện và đọc tin nhắn như bình thường. Sau đó bật <b>Lá chắn</b> ở góc trên khung chat để xem cảnh báo, rồi thử mở đường link.</p>
         </div>
         <div class="inbox-grid">
           <div class="scenarios" role="group" aria-label="Tình huống">
-            <button type="button" class="scenario" data-case="phat-nguoi" aria-pressed="true"><span class="avatar portrait phat-nguoi" aria-hidden="true"></span><span class="scenario-copy"><b>Giả danh công an</b><span>Thông báo phạt nguội</span></span></button>
-            <button type="button" class="scenario" data-case="giao-hang" aria-pressed="false"><span class="avatar portrait giao-hang" aria-hidden="true"></span><span class="scenario-copy"><b>Giả danh bên giao hàng</b><span>Hoàn phí đơn hàng</span></span></button>
-            <button type="button" class="scenario" data-case="viec-nhe" aria-pressed="false"><span class="avatar portrait viec-nhe" aria-hidden="true"></span><span class="scenario-copy"><b>Giả danh nhà tuyển dụng</b><span>Việc nhẹ nhận hoa hồng</span></span></button>
+            <button type="button" class="scenario" data-case="phat-nguoi" aria-pressed="true"><span class="avatar portrait phat-nguoi" aria-hidden="true"></span><span class="scenario-copy"><b>Giả danh công an</b><span>Thông báo phạt nguội</span></span><span class="scenario-level" data-level></span></button>
+            <button type="button" class="scenario" data-case="giao-hang" aria-pressed="false"><span class="avatar portrait giao-hang" aria-hidden="true"></span><span class="scenario-copy"><b>Giả danh bên giao hàng</b><span>Hoàn phí đơn hàng</span></span><span class="scenario-level" data-level></span></button>
+            <button type="button" class="scenario" data-case="viec-nhe" aria-pressed="false"><span class="avatar portrait viec-nhe" aria-hidden="true"></span><span class="scenario-copy"><b>Giả danh nhà tuyển dụng</b><span>Việc nhẹ nhận hoa hồng</span></span><span class="scenario-level" data-level></span></button>
+            <p class="scenarios-note">Tên, đường link và nhân vật đều là hư cấu. Đường link có đuôi <code>.invalid</code> nên không mở được trang nào thật.</p>
           </div>
           <article class="message-card" aria-labelledby="nguoi-gui">
             <div class="message-head">
               <span class="avatar portrait phat-nguoi" aria-hidden="true" id="avatar-mau"></span>
-              <div><h3 id="nguoi-gui"></h3><p>Nhân vật hư cấu</p></div>
+              <div class="message-who"><h3 id="nguoi-gui"></h3><p>Nhân vật hư cấu</p></div>
+              <button id="bat-la-chan" class="shield-switch" type="button" role="switch" aria-checked="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/></svg>
+                <span>Lá chắn</span><i aria-hidden="true"></i>
+              </button>
             </div>
+            <div class="stranger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><b>Người lạ</b>, không có trong danh sách bạn bè. <em>Tài khoản mới tạo 2 ngày trước</em></span></div>
+            <p id="goi-y-bat" class="switch-hint">Đọc xong? Bật <b>Lá chắn</b> ở góc trên để xem cảnh báo.</p>
+            <div class="scan" id="quet-1" hidden><span class="scan-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/></svg><i></i></span><span><b>Lá chắn đang đọc cuộc trò chuyện…</b><small>Đối chiếu với 28 chiêu lừa phổ biến</small></span></div>
+            <div id="canh-bao-mau" class="alert" hidden aria-live="polite"></div>
             <div class="message-body">
               <ol id="tin-mau" class="transcript" aria-label="Tin nhắn trong tình huống"></ol>
+              <div id="tra-loi-mau" class="reply-chip" hidden></div>
               <div class="message-action">
                 <button id="mo-link" class="button secondary" type="button" aria-controls="hau-qua" aria-expanded="false">Mở link mẫu</button>
                 <span id="dia-chi-mau" class="sample-domain"></span>
@@ -118,7 +285,7 @@
                 <div class="outcome-preview"><span id="man-hinh-mau"></span><strong id="trang-thai-mau"></strong></div>
                 <p id="noi-dung-hau-qua"></p>
                 <div class="shield">
-                  <h4><img src="/static/icon.svg" alt=""> Lá chắn sẽ tìm dấu hiệu nào?</h4>
+                  <h4><img src="/static/icon.svg" alt=""> Dấu hiệu để nhận ra</h4>
                   <p id="dau-hieu"></p>
                   <p><b>Nên làm:</b> <span id="buoc-an-toan"></span></p>
                 </div>
@@ -128,15 +295,68 @@
         </div>
       </section>
 
-      <section class="product" aria-labelledby="tieu-de-san-pham">
-        <img src="/static/icon.svg" alt="">
-        <div>
-          <h2 id="tieu-de-san-pham">Xem Lá chắn cảnh báo trong Chạm</h2>
-          <p>Ngoài đời, kẻ lừa không dừng ở một tin nhắn. Trong Chạm, bấm “Dùng thử ngay” rồi đồng ý bật Lá chắn: vài tài khoản mẫu đóng vai kẻ lừa sẽ lần lượt nhắn cho bạn. Cứ trả lời như bình thường, Lá chắn sẽ chỉ ra câu đáng ngờ, cho biết kẻ lừa đang dẫn bạn tới bước nào và gợi ý cách xử lý.</p>
+      <!-- Lá chắn làm gì -->
+      <section class="how" aria-labelledby="tieu-de-cach">
+        <div class="section-title">
+          <p class="step-tag">Lá chắn hoạt động thế nào</p>
+          <h2 id="tieu-de-cach">Kịch bản lừa nào cũng đi qua các bước. Lá chắn báo từ sớm.</h2>
+          <p>Kẻ lừa hiếm khi đòi tiền ngay từ tin đầu. Họ dẫn bạn đi từng bước. Lá chắn đọc cả cuộc trò chuyện để biết họ đang ở bước nào và họ sẽ làm gì tiếp theo.</p>
         </div>
-        <a class="button primary" href="/app#nut-khach">Vào Chạm thử với bot <span aria-hidden="true">→</span></a>
+        <ol class="ladder" aria-label="5 bước của một kịch bản lừa">
+          <li><span>1</span><b>Làm quen</b><small>Nhắn nhầm, tự giới thiệu là cơ quan, shop, nhà tuyển dụng</small></li>
+          <li><span>2</span><b>Tạo lòng tin</b><small>Đưa “giấy tờ”, trả thưởng nhỏ, nói đúng vài thông tin của bạn</small></li>
+          <li class="hot"><span>3</span><b>Gây áp lực</b><small>Dọa cưỡng chế, hối thúc “trong hôm nay”, dặn đừng kể với ai</small></li>
+          <li class="hot"><span>4</span><b>Đòi tiền, mã OTP</b><small>Bấm link, cài app, chuyển “tiền xác minh”, nạp để rút</small></li>
+          <li class="hot"><span>5</span><b>Bạn đã làm theo</b><small>Họ sẽ còn đòi thêm. Đây là lúc dừng lại và báo ngay</small></li>
+        </ol>
+        <div class="features">
+          <div class="feature"><span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Tự đọc tin mới</b><p>Không cần sao chép hay chụp màn hình. Mỗi tin mới tới, Lá chắn đọc lại các tin gần nhất trong cuộc trò chuyện.</p></div>
+          <div class="feature"><span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18h3v-5H4v5Zm6 0h3V9h-3v9Zm6 0h3V5h-3v13Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><b>Biết chiêu và giai đoạn</b><p>So với 28 chiêu lừa phổ biến ở Việt Nam, chỉ ra câu đáng ngờ, bước hiện tại và bước kẻ lừa có thể làm tiếp.</p></div>
+          <div class="feature"><span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.4" fill="currentColor"/></svg></span><b>Chỉ bạn thấy</b><p>Người đang nhắn không biết bạn bật Lá chắn. Số điện thoại, số tài khoản, CCCD được che trước khi phân tích.</p></div>
+          <div class="feature"><span class="f-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 19c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5M14 15c2.4-.4 4.6.8 5.5 3.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><b>Báo người thân</b><p>Khi bị dặn “đừng kể với ai”, cảnh báo có nút gọi hoặc nhắn ngay cho người thân, kèm tin soạn sẵn.</p></div>
+        </div>
       </section>
-      <footer><button id="choi-lai" class="text-button" type="button">Xem lại giao dịch mẫu</button></footer>
+
+      <!-- Bước 3: vào Chạm -->
+      <section class="product" aria-labelledby="tieu-de-san-pham">
+        <div class="product-copy">
+          <p class="step-tag light">Bước 3</p>
+          <h2 id="tieu-de-san-pham">Giờ đến lượt bạn bị “lừa” thật trong Chạm</h2>
+          <p>Ngoài đời, kẻ lừa không dừng ở một tin nhắn. Trong Chạm, bấm <b>“Dùng thử ngay”</b> rồi đồng ý bật Lá chắn: 5 tài khoản mẫu đóng vai kẻ lừa sẽ lần lượt nhắn cho bạn. Bot do AI đóng vai nên đáp theo đúng câu bạn trả lời. Cứ nhắn như bình thường và xem Lá chắn lên tiếng lúc nào.</p>
+          <ul class="bots" aria-label="Các tài khoản mẫu">
+            <li>Giả công an</li><li>Phạt nguội CSGT</li><li>Tuyển CTV việc nhẹ</li><li>Hoàn thuế, cài app</li><li>Bạn học rủ đầu tư</li>
+          </ul>
+          <a class="button primary big" href="/app#nut-khach">Vào Chạm thử với bot <span aria-hidden="true">→</span></a>
+          <small class="product-note">Không cần đăng ký. Dữ liệu dùng thử tự xoá sau 24 giờ.</small>
+        </div>
+        <div class="phone" role="img" aria-label="Minh hoạ: trong Chạm, Lá chắn hiện cảnh báo đỏ ngay trên cuộc trò chuyện với tài khoản giả Cục CSGT, kèm gợi ý trả lời.">
+          <div class="ph-top"><span class="ph-av">N</span><div><b>Cục CSGT · Phạt nguội</b><small>Tài khoản mẫu (bot)</small></div><span class="ph-chip">Nguy hiểm</span></div>
+          <div class="ph-wrap"><div class="ph-alert">
+            <b>Cuộc trò chuyện này có dấu hiệu lừa đảo</b>
+            <small>Giống chiêu “Tin nhắn nộp phạt nguội giao thông”</small>
+            <span class="bars b4"><i></i><i></i><i></i><i></i><i></i></span>
+            <em>Họ đang đòi tiền, mã OTP, bấm link hoặc cài app</em>
+            <span class="ph-btns"><u>Xem chi tiết</u><u>Chặn và báo cáo</u></span>
+          </div></div>
+          <div class="ph-msgs">
+            <p class="them">Anh/chị bấm vào <mark>đường dẫn</mark> để xem hình ảnh camera ghi lại xe của mình nhé.</p>
+            <p class="me">Vậy tôi nhập số thẻ với mã OTP vào trang đó hả?</p>
+            <p class="them">Nộp <mark>trong hôm nay</mark> được <mark>giảm còn 400.000đ</mark> ạ.</p>
+          </div>
+          <div class="ph-reply"><small>Gợi ý trả lời</small><span>Tôi sẽ tự tra cứu trên Cổng Dịch vụ công.</span></div>
+        </div>
+      </section>
+
+      <!-- Ghi nhớ -->
+      <section class="remember" aria-labelledby="tieu-de-nho">
+        <h2 id="tieu-de-nho">Nhớ 3 việc, kể cả khi không có Lá chắn</h2>
+        <ol>
+          <li><span>1</span><div><b>Dừng lại</b><p>Bị hối thúc, dọa nạt hay hứa lời to là lúc nên chậm lại. Không ai thật sự cần bạn chuyển tiền trong 5 phút.</p></div></li>
+          <li><span>2</span><div><b>Tự kiểm tra</b><p>Không bấm link được gửi tới. Tự mở ứng dụng, trang chính thức hoặc gọi số tổng đài bạn tự tra.</p></div></li>
+          <li><span>3</span><div><b>Báo người thân</b><p>Bị dặn “đừng kể với ai” là dấu hiệu rõ nhất. Hãy gọi ngay cho một người bạn tin.</p></div></li>
+        </ol>
+      </section>
+      <footer><button id="choi-lai" class="text-button" type="button">Xem lại từ đầu</button></footer>
     </div>
   </main>
 </body>
