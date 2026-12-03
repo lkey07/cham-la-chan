@@ -129,7 +129,7 @@ Link cho BGK: [Trải nghiệm Chạm và Lá chắn](https://cham-la-chan.verce
 
 Khi chạy local: `http://127.0.0.1:8770` (demo) và `http://127.0.0.1:8770/app` (app).
 
-1. Từ tổng quan Ví Nếp, bấm **Chuyển khoản mẫu** → **Xác nhận giao dịch mẫu**. Sau khi biên nhận 5.000.000 ₫ hiện ra, bấm **Xem điều vừa xảy ra** để mở phần giải thích. Nút **Thoát** mở phần giải thích ngay từ bất kỳ bước nào.
+1. Từ tổng quan Ví Nếp, bấm **Chuyển khoản mẫu** → **Xác nhận giao dịch mẫu**. Sau khi biên nhận 5.000.000đ hiện ra, bấm **Xem điều vừa xảy ra** để mở phần giải thích. Nút **Bỏ qua** mở phần giải thích ngay từ bất kỳ bước nào.
 2. Trong **Hộp thư mô phỏng**, thử các tình huống mạo danh công an báo phạt nguội, giao hàng báo hoàn phí và tuyển cộng tác viên. Nút **Mở link mẫu** chỉ mở phần mô tả hậu quả và dấu hiệu nhận biết trong cùng trang.
 3. Bấm **Vào Chạm thử với bot** → **Dùng thử ngay** → **Đồng ý và bật**. Mở cuộc trò chuyện mẫu Cục CSGT hoặc Thượng uý, rồi mở cảnh báo Lá chắn để xem bằng chứng, giai đoạn và gợi ý xử lý. Có thể trả lời “Tôi tự kiểm tra qua kênh chính thức được không?” để xem hội thoại tiếp diễn.
 
